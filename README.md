@@ -117,6 +117,9 @@ container where only this repo is mounted, `.env` is passed as environment varia
 but hidden as a file, and the container is deleted on exit. See the comments on the
 target in the `Makefile`.
 
+For longer sessions, open the repo in the VS Code dev container (`.devcontainer/`),
+which applies the same isolation to the whole editor. See `docs/BOOTSTRAPPING.md`.
+
 The container is the real security boundary. `masons_special_agent`'s shell
 allowlist only checks a command's first word, and allowed programs such as
 `python3`, `make`, `uv`, `pytest` and `git` can run arbitrary code (for example
