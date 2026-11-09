@@ -59,6 +59,25 @@ READ_ONLY_GIT_SUBCOMMANDS = {"status", "log", "diff", "show"}
 _SHELL_OPERATORS = (";", "&", ">", "<", "`", "$(", "\n")
 
 
+def _pipeline_segments(command: str) -> list[list[str]]:
+    """Split *command* into the words of each pipeline piece.
+
+    Splitting the raw string on "|" would break `grep 'a|b' f.py`, because that
+    `|` is inside quotes and belongs to the regex. `punctuation_chars=True` makes
+    shlex return an unquoted `|` (or `||`) as its own token, while a quoted `|`
+    stays inside its word. Raises ValueError for unbalanced quotes.
+    """
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    segments: list[list[str]] = [[]]
+    for token in lexer:
+        if token in ("|", "||"):
+            segments.append([])  # start the next command in the pipeline
+        else:
+            segments[-1].append(token)
+    return segments
+
+
 def plan_mode_refusal(command: str) -> str | None:
     """Return why *command* is refused in --plan mode, or None if it is read-only.
 
@@ -69,11 +88,11 @@ def plan_mode_refusal(command: str) -> str | None:
         if operator in command:
             return f"--plan mode is read-only; {operator!r} is not allowed in shell commands."
     # `cat a.py | grep def` is fine as long as every piece is read-only.
-    for segment in command.split("|"):
-        try:
-            words = shlex.split(segment)
-        except ValueError as error:
-            return f"could not parse the command: {error}"
+    try:
+        segments = _pipeline_segments(command)
+    except ValueError as error:
+        return f"could not parse the command: {error}"
+    for words in segments:
         if not words:
             return "--plan mode is read-only; empty pipeline segment."
         program = words[0]

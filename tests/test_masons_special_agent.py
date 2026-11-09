@@ -154,6 +154,8 @@ def test_plan_mode_refuses_write_file(tmp_path: Path) -> None:
         "git commit -m x",
         "git diff --output=x",
         "cat a | tee b",
+        "ls || touch x",
+        "grep 'a|b' f.py | tee out",
     ],
 )
 def test_plan_mode_refuses_mutating_shell(tmp_path: Path, command: str) -> None:
@@ -163,7 +165,18 @@ def test_plan_mode_refuses_mutating_shell(tmp_path: Path, command: str) -> None:
     assert list(tmp_path.iterdir()) == []
 
 
-@pytest.mark.parametrize("command", ["pwd", "ls -la", "grep -rn def . | wc -l", "git status"])
+@pytest.mark.parametrize(
+    "command",
+    [
+        "pwd",
+        "ls -la",
+        "grep -rn def . | wc -l",
+        "git status",
+        # A `|` inside quotes is part of a regex, not a pipe (found by running
+        # the agent on its own repo inside the dev container).
+        "grep -n -E 'load_skill|skills_prompt' . -r",
+    ],
+)
 def test_plan_mode_allows_read_only_shell(tmp_path: Path, command: str) -> None:
     output = run_tool(call("shell", {"command": command}), tmp_path, plan_only=True)
 
