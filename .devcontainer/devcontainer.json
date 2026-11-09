@@ -1,0 +1,56 @@
+// VS Code dev container for 590_agents.
+// Open the folder in VS Code, then run "Dev Containers: Reopen in Container".
+// See docs/BOOTSTRAPPING.md for the why and how.
+//
+// This file is JSON with comments (JSONC), so `//` comments are allowed here.
+{
+  "name": "590_agents",
+
+  // Build our own small image (Python 3.12 + uv + git/make). See Dockerfile.
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+
+  // Where the repo appears inside the container. /work matches `make sandbox`.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/work,type=bind",
+  "workspaceFolder": "/work",
+
+  // Runs on your Mac *before* the container starts. `docker run --env-file`
+  // fails if the file is missing, so make an empty .env if there isn't one.
+  // (.env is gitignored; fill it in from .env.example to talk to the model.)
+  "initializeCommand": "test -f .env || touch .env",
+
+  "runArgs": [
+    // Pass your API settings in as environment variables at run time.
+    // They are never copied into the image.
+    "--env-file",
+    "${localWorkspaceFolder}/.env"
+  ],
+
+  "mounts": [
+    // Your Mac's .venv contains macOS binaries that cannot run on Linux.
+    // Mounting a Docker volume over /work/.venv gives the container its own
+    // Linux .venv while leaving the Mac one untouched. It also means the paths
+    // in pyproject.toml ([tool.pyright] venv = ".venv") and
+    // .vscode/settings.json keep working with no changes.
+    "source=agents590-venv-${devcontainerId},target=/work/.venv,type=volume",
+    // Hide the .env *file* inside the container (same trick as `make sandbox`).
+    // The values are still available as environment variables, but an agent
+    // running `cat .env` sees nothing.
+    "source=/dev/null,target=/work/.env,type=bind,readonly"
+  ],
+
+  // Runs once inside the container after it is created: install exactly the
+  // locked dependencies into /work/.venv.
+  "postCreateCommand": "uv sync --locked",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff"
+      ]
+    }
+  }
+}
