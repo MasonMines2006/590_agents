@@ -1,4 +1,7 @@
-How to find and fix a failing test quickly, within the 60-second shell timeout.
+---
+name: fixing-failing-tests
+description: "How to find and fix a failing test quickly, within the 60-second shell timeout."
+---
 
 # Fixing failing tests
 

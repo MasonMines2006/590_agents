@@ -20,7 +20,7 @@ from agents590.masons_special_agent.policy import (
     check_path,
     plan_mode_refusal,
 )
-from agents590.masons_special_agent.skills import load_skill, skills_prompt
+from agents590.masons_special_agent.skills import discover_skills, load_skill, skills_prompt
 from agents590.masons_special_agent.tracing import RunTracer, configure_logging, logger
 from agents590.provider import UNCOpenAISettings
 
@@ -383,7 +383,8 @@ class MasonsSpecialAgent:
             if not isinstance(name, str):
                 return "[error] load_skill needs a 'name' string."
             logger.info("load_skill %s", name)
-            return load_skill(name)
+            # Re-scan each time (it is cheap) so this method needs no saved state.
+            return load_skill(name, discover_skills(cwd))
         if action.name == "delegate":
             if not isinstance(task, str) or not task.strip():
                 return "[error] delegate needs a non-empty 'task' string."
@@ -406,7 +407,8 @@ class MasonsSpecialAgent:
     ) -> str:
         """Run the task with a tracer chosen by the caller (run() or tool_delegate())."""
         instructions = SYSTEM_PROMPT.format(commands=", ".join(ALLOWED_COMMANDS))
-        instructions += skills_prompt()
+        # Agent Skills from the project, the user's home folder, and the agent's bundle.
+        instructions += skills_prompt(discover_skills(context.cwd))
         instructions += project_conventions(context.cwd)
         if context.plan_only:
             instructions += PLAN_MODE_PROMPT.format(commands=", ".join(sorted(READ_ONLY_COMMANDS)))

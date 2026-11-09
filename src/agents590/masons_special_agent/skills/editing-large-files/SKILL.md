@@ -1,4 +1,7 @@
-How to read and safely edit a file longer than 10,000 characters, which read_file cuts off.
+---
+name: editing-large-files
+description: "How to read and safely edit a file longer than 10,000 characters, which read_file cuts off."
+---
 
 # Editing large files
 
