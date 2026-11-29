@@ -32,6 +32,14 @@ ARM_OF_AGENT = {"pivot_a0": "A0", "pivot_a1": "A1", "pivot_a2": "A2", "pivot_b":
 # Which pairs of arms to compare item by item (lost/gained), most important first.
 ARM_PAIRS = [("A1", "B"), ("A0", "A1"), ("A1", "A2"), ("A2", "B"), ("A0", "B")]
 Z_95 = 1.959964  # two-sided 95% normal quantile
+# Harbor exceptions that come from Docker or the network, never from the model.
+# Trials that end with one are counted and reported, but left out of accuracy.
+INFRA_EXCEPTIONS = {
+    "EnvironmentStartTimeoutError",
+    "AgentSetupTimeoutError",
+    "NetworkConnectionError",
+    "RuntimeError",
+}
 
 
 def default_dir(name: str) -> Path:
@@ -256,8 +264,9 @@ def close(value: float, target: float, task: Task) -> bool:
 def classify(trial: Trial, task: Task) -> None:
     """Give every wrong trial ONE error code, and mark stale-key answers.
 
-    Codes (checked in this order): timeout_or_crash, no_answer, flagged_wrongly,
-    wrong_unit (the unit named does not match the asked unit), wrong_value.
+    Codes (checked in this order): infra (Docker or network failed, not scored),
+    timeout_or_crash, no_answer, flagged_wrongly, wrong_unit (the unit named does
+    not match the asked unit), wrong_value.
     """
     value = trial.submitted_value
     is_number = isinstance(value, int | float) and not isinstance(value, bool)
@@ -265,6 +274,9 @@ def classify(trial: Trial, task: Task) -> None:
     # this variant's key, i.e. the model answered from memory of the original.
     if is_number and task.parent_key is not None and not close(task.parent_key, task.answer, task):
         trial.stale_key = close(float(value), task.parent_key, task)  # type: ignore[arg-type]
+    if trial.exception in INFRA_EXCEPTIONS:
+        trial.error_code = "infra"
+        return
     if trial.reward >= 1.0:
         return
     if trial.exception:
@@ -290,6 +302,8 @@ def mean(values: list[float]) -> float:
 
 def cell_summary(trials: list[Trial]) -> dict[str, object]:
     """Accuracy, CI, pass^k, cost and errors for one model x arm cell."""
+    infra_errors = sum(1 for t in trials if t.error_code == "infra")
+    trials = [t for t in trials if t.error_code != "infra"]  # scored trials only
     n = len(trials)
     correct = sum(1 for t in trials if t.reward >= 1.0)
     low, high = wilson_interval(correct, n)
@@ -339,6 +353,7 @@ def cell_summary(trials: list[Trial]) -> dict[str, object]:
         "nudged_runs": sum(1 for t in trials if t.nudges),
         "leaky_runs": sum(1 for t in trials if t.leak),
         "exceptions": sum(1 for t in trials if t.exception),
+        "infra_errors": infra_errors,
     }
 
 
@@ -449,6 +464,8 @@ def main() -> None:
     tasks = load_tasks(args.tasks_dir, args.variants_dir)
     job_glob = args.jobs or str(REPO / "pivot" / "jobs" / f"{args.set}-*")
     trials = [t for t in load_trials(job_glob, tasks) if t.task.startswith(f"pivot-{args.set}-")]
+    # Per-task views (lost/gained, templates) use scored trials only, never infra failures.
+    scored = [t for t in trials if t.error_code != "infra"]
     models = sorted({t.model for t in trials})
     cells: dict[str, object] = {}
     for model in models:
@@ -467,15 +484,15 @@ def main() -> None:
         "n_trials": len(trials),
         "models": models,
         "cells": cells,
-        "lost_gained": {model: lost_and_gained(trials, model) for model in models},
+        "lost_gained": {model: lost_and_gained(scored, model) for model in models},
         "per_task": {
             f"{model}|{arm}": per_task_rate(
-                [t for t in trials if t.model == model and t.arm == arm]
+                [t for t in scored if t.model == model and t.arm == arm]
             )
             for model in models
             for arm in ARMS
         },
-        "templates": template_accuracy(trials),
+        "templates": template_accuracy(scored),
         "tool_vs_grader_gap": {
             "tasks": len(gaps),
             "max_relative": max(gaps, default=0.0),

@@ -138,3 +138,33 @@ def test_lost_and_gained_uses_the_per_task_majority() -> None:
 )
 def test_same_unit_in_other_spellings_is_not_a_wrong_unit(submitted: str, asked: str) -> None:
     assert ap.unit_words(submitted) & ap.unit_words(asked)
+
+
+def test_infrastructure_errors_are_not_model_failures() -> None:
+    trial = make_trial(0.0, None, exception="EnvironmentStartTimeoutError")
+
+    ap.classify(trial, make_task())
+
+    assert trial.error_code == "infra"  # type: ignore[attr-defined]
+
+
+def test_infra_trials_are_reported_but_left_out_of_accuracy() -> None:
+    infra = make_trial(0.0, None, exception="NetworkConnectionError", error_code="infra")
+    trials = [make_trial(1.0, 209.6), make_trial(0.0, 250.0), infra]
+
+    cell = ap.cell_summary(trials)
+
+    assert cell["n"] == 2
+    assert cell["accuracy"] == pytest.approx(0.5)
+    assert cell["infra_errors"] == 1
+
+
+def test_kill_stalled_parses_ps_elapsed_time() -> None:
+    spec = importlib.util.spec_from_file_location("kill_stalled", SCRIPT.parent / "kill_stalled.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    assert module.elapsed_seconds("05:03") == 303
+    assert module.elapsed_seconds("1:00:00") == 3600
+    assert module.elapsed_seconds("2-03:04:05") == 2 * 86400 + 3 * 3600 + 4 * 60 + 5

@@ -51,13 +51,20 @@ PATTERNS="${TASKS:-pivot-$SET-*}"
 TASK_FLAGS=()
 for pattern in $PATTERNS; do TASK_FLAGS+=(--include-task-name "$pattern"); done
 
+# Infrastructure settings, learned the hard way on Nov 28-29 (see pivot/RUNBOOK.md):
+# - Docker's BuildKit builder deadlocked overnight and every new trial hung at
+#   "docker compose build". The classic builder kept working, so use it.
+# - The Mac went to idle sleep and network calls failed. `caffeinate -i` (below)
+#   prevents idle sleep while Harbor runs. It does NOT stop sleep when the lid closes.
+export DOCKER_BUILDKIT=0 COMPOSE_DOCKER_CLI_BUILD=0 COMPOSE_BAKE=false
+
 mkdir -p "$REPO/pivot/jobs"
 for ARM in "$@"; do
   JOB="$SET-$ARM-$MODEL-$(date +%Y%m%d-%H%M%S)"
   echo "== $JOB: $TRIALS trial(s), concurrency $CONCURRENCY"
   (
     cd "$EVALS_DIR"
-    PYTHONPATH="$REPO/pivot/harbor" uv run --locked harbor run \
+    PYTHONPATH="$REPO/pivot/harbor" caffeinate -i uv run --locked harbor run \
       --path "$TASKS_DIR" "${TASK_FLAGS[@]}" \
       --agent pivot_agent:PivotAgent --env docker \
       --ak agent="$ARM" --ak package_path="$REPO" --ak env_file="$ENV_FILE" \

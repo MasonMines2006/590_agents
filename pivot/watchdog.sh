@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Stop PIVOT's Harbor runs at the first rate-limit or quota error.
+# Stop PIVOT's Harbor runs at the first rate-limit or quota error, and unstick
+# Docker steps that hang (see kill_stalled.py).
 #
 #   pivot/watchdog.sh <dev|final> &
 #
@@ -17,6 +18,8 @@ PATTERN='RateLimitError|Error code: 429|insufficient_quota|exceeded your current
 IDLE_CHECKS=0  # minutes in a row with no harbor run (e.g. between two arms)
 while true; do
   sleep 60
+  # Stall guard: kill compose processes stuck for over 20 minutes (logged to STALLS.txt).
+  python3 "$REPO/pivot/kill_stalled.py" "$SET" --minutes 20 >&2 || true
   HIT="$(grep -lE "$PATTERN" "$JOBS"/"$SET"-*/*/agent/stderr.txt 2>/dev/null | head -1)"
   if [ -n "$HIT" ]; then
     {
