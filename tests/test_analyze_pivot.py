@@ -124,3 +124,17 @@ def test_lost_and_gained_uses_the_per_task_majority() -> None:
     assert (row["from"], row["to"]) == ("A1", "B")
     assert row["gained"] == ["t1"]
     assert row["lost"] == ["t2"]
+
+
+@pytest.mark.parametrize(
+    ("submitted", "asked"),
+    [
+        ("ft", "feet (level) or psid (D/P)"),
+        ("psia", "psi (gauge or absolute, as the question asks)"),
+        ("%", "percent"),
+        ("degF, superheated steam", "degF + phase"),
+        ("°F", "degF"),
+    ],
+)
+def test_same_unit_in_other_spellings_is_not_a_wrong_unit(submitted: str, asked: str) -> None:
+    assert ap.unit_words(submitted) & ap.unit_words(asked)

@@ -226,13 +226,27 @@ def read_diagnostics(trial: Trial, path: Path) -> None:
 # --- error codes ------------------------------------------------------------------
 
 
+# Spellings of the same unit, folded to one word so "ft" matches "feet".
+UNIT_SYNONYMS = {
+    "f": "degf",
+    "fahrenheit": "degf",
+    "ft": "feet",
+    "foot": "feet",
+    "psia": "psi",
+    "psig": "psi",
+    "psid": "psi",
+    "lbm": "lbm",
+    "lb": "lbm",
+    "btu": "btu",
+    "pct": "percent",
+}
+
+
 def unit_words(unit: str) -> set[str]:
     """Lower-case unit words, with spelling variants folded together."""
-    text = unit.lower().replace("°", "deg").replace("btu/lbm", "btu").replace("%", "percent")
+    text = unit.lower().replace("°", "deg").replace("%", " percent ")
     words = set(re.findall(r"[a-z]+", text))
-    if words & {"f", "degf", "fahrenheit"}:
-        words |= {"degf"}
-    return words
+    return {UNIT_SYNONYMS.get(word, word) for word in words}
 
 
 def close(value: float, target: float, task: Task) -> bool:
