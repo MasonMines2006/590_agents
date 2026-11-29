@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Run PIVOT arms on the frozen Harbor tasks with one model.
+#
+#   pivot/run_arms.sh <dev|final> <model> <arm> [<arm> ...]
+#   e.g. TRIALS=3 pivot/run_arms.sh dev gpt-5.6-luna pivot_a1 pivot_b
+#
+# Settings (environment variables, all optional):
+#   TRIALS=3          attempts per task (Harbor -k)
+#   CONCURRENCY=6     trials run at once (Harbor -n)
+#   TASKS="glob ..."  task-name globs to include (default: every task in the set)
+#   TASKS_DIR=...     the frozen exports (default: ../../nureth22-gfe-variants/exports/harbor)
+#   EVALS_DIR=...     the course eval repo with Harbor (default: ../../agent_evals)
+#
+# The fixed budget is the same for every arm: 15 model turns and 8,192 output tokens
+# per call (set in the agent), 600 s run limit (agent), 300 s Harbor agent timeout
+# (the tasks say 660 s, so the multiplier below scales them to 300 s).
+set -euo pipefail
+
+if [ "$#" -lt 3 ]; then
+  echo "usage: $0 <dev|final> <model> <arm> [<arm> ...]" >&2
+  exit 2
+fi
+SET="$1"; MODEL="$2"; shift 2
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+TASKS_DIR="${TASKS_DIR:-$REPO/../../../../nureth22-gfe-variants/exports/harbor}"
+EVALS_DIR="${EVALS_DIR:-$REPO/../../../../agent_evals}"
+# Worktrees live three levels below the main checkout; fall back to sibling repos.
+[ -d "$TASKS_DIR" ] || TASKS_DIR="$REPO/../nureth22-gfe-variants/exports/harbor"
+[ -d "$EVALS_DIR" ] || EVALS_DIR="$REPO/../agent_evals"
+TRIALS="${TRIALS:-3}"
+CONCURRENCY="${CONCURRENCY:-6}"
+HARBOR_TIMEOUT_MULTIPLIER="0.4545"  # 660 s task timeout x 0.4545 = 300 s
+ENV_FILE="$REPO/.env"               # read on the host only; never uploaded
+
+case "$SET" in
+  dev) ;;
+  final)
+    # Never run the held-out set on unfrozen code: HEAD must be a pivot-final-* tag
+    # and the working tree must be clean.
+    TAG="$(git -C "$REPO" describe --exact-match --tags --match 'pivot-final-*' 2>/dev/null || true)"
+    if [ -z "$TAG" ] || [ -n "$(git -C "$REPO" status --porcelain)" ]; then
+      echo "refusing the final set: tag HEAD as pivot-final-* and commit everything first" >&2
+      exit 1
+    fi
+    ;;
+  *) echo "set must be dev or final" >&2; exit 2 ;;
+esac
+[ -f "$ENV_FILE" ] || { echo "missing $ENV_FILE (copy .env.example)" >&2; exit 1; }
+
+PATTERNS="${TASKS:-pivot-$SET-*}"
+TASK_FLAGS=()
+for pattern in $PATTERNS; do TASK_FLAGS+=(--include-task-name "$pattern"); done
+
+mkdir -p "$REPO/pivot/jobs"
+for ARM in "$@"; do
+  JOB="$SET-$ARM-$MODEL-$(date +%Y%m%d-%H%M%S)"
+  echo "== $JOB: $TRIALS trial(s), concurrency $CONCURRENCY"
+  (
+    cd "$EVALS_DIR"
+    PYTHONPATH="$REPO/pivot/harbor" uv run --locked harbor run \
+      --path "$TASKS_DIR" "${TASK_FLAGS[@]}" \
+      --agent pivot_agent:PivotAgent --env docker \
+      --ak agent="$ARM" --ak package_path="$REPO" --ak env_file="$ENV_FILE" \
+      --model "openai/$MODEL" \
+      -k "$TRIALS" -n "$CONCURRENCY" \
+      --agent-timeout-multiplier "$HARBOR_TIMEOUT_MULTIPLIER" \
+      --jobs-dir "$REPO/pivot/jobs" --job-name "$JOB"
+  )
+done

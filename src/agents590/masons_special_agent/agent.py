@@ -30,6 +30,7 @@ from agents590.masons_special_agent.pivot import (
     Arm,
     pivot_shell_refusal,
     run_steam_properties,
+    split_python_heredoc,
     steam_libraries_reachable,
     submit_answer,
 )
@@ -119,6 +120,13 @@ PLAN MODE (--plan): this run is read-only. Do not change anything.
   `git status|log|diff|show`. Redirects (>), `;`, `&&` and `$(...)` are refused.
 - Inspect the code, then reply with a step-by-step plan: the files to change,
   what to change in each, and how to verify it."""
+
+
+# Sent once to a PIVOT arm whose reply had neither a tool call nor text.
+EMPTY_REPLY_NUDGE = (
+    "Your last reply had no tool call and no text. If you have your answer, call "
+    "submit_answer now; otherwise continue with your tools."
+)
 
 
 def truncate(text: str, limit: int = MAX_OUTPUT_CHARS) -> str:
@@ -298,8 +306,12 @@ class MasonsSpecialAgent:
     ) -> str:
         if not cmd.strip():
             return "[error] Empty command."
+        # The PIVOT arms may send a multi-line `python3 - <<'EOF'` script. Then only
+        # its first line goes through the one-line check below.
+        heredoc = split_python_heredoc(cmd) if isolate_python else None
+        checked_line = heredoc[0] if heredoc is not None else cmd
         # Checks every program in a pipeline and refuses `;`, `&&`, `$(...)`.
-        refusal = shell_refusal(cmd, set(whitelist))
+        refusal = shell_refusal(checked_line, set(whitelist))
         # The PIVOT arms also refuse installing or downloading packages.
         if refusal is None and isolate_python:
             refusal = pivot_shell_refusal(cmd)
@@ -514,6 +526,7 @@ class MasonsSpecialAgent:
         tracer.record_instruction(instruction)
         if self.arm is not None:
             tracer.extra["arm"] = self.arm.name
+            tracer.extra["nudges"] = 0
             # The leak check: could this run's shell import a steam library?
             # Recorded for every PIVOT run, so the analysis can drop leaky runs.
             reachable = await steam_libraries_reachable(context.cwd)
@@ -561,6 +574,8 @@ class MasonsSpecialAgent:
             default_turns = MAX_LOOPS if self.arm is None else PIVOT_MAX_TURNS
             max_turns = context.max_turns or default_turns
             tool_calls_made = 0
+            # PIVOT arms get ONE reminder after an empty reply (see below).
+            nudges_left = 1 if self.arm is not None else 0
 
             for _turn in range(max_turns):
                 UNC_client_response: Response = await UNC_client.responses.create(
@@ -573,6 +588,11 @@ class MasonsSpecialAgent:
                     max_output_tokens=MAX_OUTPUT_TOKENS,
                     # One tool call per reply keeps each step easy to follow in the trace.
                     parallel_tool_calls=False,
+                    # With store=False the server keeps nothing, so ask for the model's
+                    # (encrypted) reasoning back and replay it next turn. Without it the
+                    # model forgets its own reasoning between tool calls. (Yewon's agent
+                    # does the same.)
+                    include=["reasoning.encrypted_content"],
                 )
                 tracer.record_response(UNC_client_response)
 
@@ -592,8 +612,19 @@ class MasonsSpecialAgent:
 
                 # no pending actions, so were done!
                 if not actions:
+                    if not UNC_client_response.output_text.strip() and nudges_left > 0:
+                        # Seen in the first live A1 trial: the model computed the right
+                        # number, then replied with nothing. One logged reminder gives
+                        # it a chance to submit instead of losing the answer.
+                        nudges_left -= 1
+                        tracer.extra["nudges"] = 1
+                        logger.info("empty model reply; sending one reminder")
+                        items += UNC_client_response.output
+                        items.append({"role": "user", "content": EMPTY_REPLY_NUDGE})
+                        continue
                     if not UNC_client_response.output_text.strip():
-                        logger.info("stopping: empty model reply")
+                        kinds = [getattr(item, "type", "?") for item in UNC_client_response.output]
+                        logger.info("stopping: empty model reply (output items: %s)", kinds)
                         tracer.stop_reason = "empty_reply"
                         return "Stopped: the model returned neither a tool call nor an answer."
                     # For an arm this means it answered in text without submit_answer.

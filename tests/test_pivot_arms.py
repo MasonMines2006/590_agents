@@ -164,6 +164,9 @@ def test_arms_refuse_installing_or_downloading_packages(command: str) -> None:
 def test_arms_allow_plain_python_arithmetic() -> None:
     assert pivot.pivot_shell_refusal("python3 -c 'print(1180.2 - 1031.0)'") is None
     assert pivot.pivot_shell_refusal(f"grep 212 {pivot.STEAM_TABLES_DIR}/x.txt") is None
+    # Inside Harbor the tables live under /installed-agent/...; A2 must be able to read them.
+    tables = "/installed-agent/agents590/source/src/agents590/masons_special_agent/steam_tables"
+    assert pivot.pivot_shell_refusal(f"grep 212 {tables}/saturated_by_temperature.txt") is None
 
 
 def test_shell_environment_drops_the_agents_own_virtualenv() -> None:
@@ -245,3 +248,65 @@ def test_diagnostics_record_tool_calls_tokens_and_stop_reason(
     assert diagnostics["submitted"] == SUBMIT_212
     assert diagnostics["steam_libraries_reachable"] == []
     assert diagnostics["wall_seconds"] >= 0
+
+
+# --- fixes from the first live trial ----------------------------------------------
+
+
+def test_python_heredoc_runs_in_an_arm_shell(tmp_path: Path) -> None:
+    command = "python3 - <<'EOF'\nx = 630\nprint(x - 420.4)\nEOF"
+    action = tool_response(arguments={"command": command}).output[0]
+
+    output = asyncio.run(pivot_a1().handle_tool_call(action, RunContext(cwd=tmp_path)))  # type: ignore[arg-type]
+
+    assert output.startswith("[exit code 0]")
+    assert "209.6" in output
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "python3 - <<'EOF'\nimport urllib.request\nEOF",  # forbidden body
+        "python3 - <<EOF\nprint($HOME)\nEOF",  # unquoted tag: the shell would expand $HOME
+        "cat - <<'EOF'\nhi\nEOF\nls",  # not python3, and a command after the tag
+    ],
+)
+def test_unsafe_heredocs_are_refused(tmp_path: Path, command: str) -> None:
+    action = tool_response(arguments={"command": command}).output[0]
+
+    output = asyncio.run(pivot_a1().handle_tool_call(action, RunContext(cwd=tmp_path)))  # type: ignore[arg-type]
+
+    assert output.startswith("[error]")
+
+
+def test_empty_reply_gets_one_nudge_then_the_run_continues(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    out = tmp_path / "logs" / "trajectory.json"
+    monkeypatch.setenv("AGENTS590_ATIF_PATH", str(out))
+    fake = use_fake_model(
+        monkeypatch, [final_response(""), tool_response("submit_answer", SUBMIT_212)]
+    )
+
+    answer = run(pivot_a1(), RunContext(cwd=tmp_path))
+
+    assert answer.startswith("Submitted:")
+    assert "submit_answer" in json.dumps(fake.requests[1]["input"], default=str)
+    diagnostics = json.loads((out.parent / "pivot_diagnostics.json").read_text())
+    assert diagnostics["nudges"] == 1
+
+
+def test_second_empty_reply_still_stops(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    use_fake_model(monkeypatch, [final_response(""), final_response(" ")])
+
+    answer = run(pivot_a1(), RunContext(cwd=tmp_path))
+
+    assert answer == "Stopped: the model returned neither a tool call nor an answer."
+
+
+def test_arms_replay_encrypted_reasoning(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    fake = use_fake_model(monkeypatch, [tool_response("submit_answer", SUBMIT_212)])
+
+    run(pivot_a1(), RunContext(cwd=tmp_path))
+
+    assert fake.requests[0]["include"] == ["reasoning.encrypted_content"]

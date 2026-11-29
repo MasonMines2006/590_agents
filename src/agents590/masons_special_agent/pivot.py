@@ -55,7 +55,7 @@ PIVOT_ALLOWED_COMMANDS = [
 # containers do not have iapws installed at all (see pivot/harbor/pivot_agent.py).
 _FORBIDDEN_IN_COMMANDS = re.compile(
     r"\bpip\d?\b|ensurepip|urllib|\bhttp|socket|\brequests\b|subprocess|os\.system"
-    r"|site-packages|installed-agent|\bvenv\b",
+    r"|\bvenv\b",
     re.IGNORECASE,
 )
 
@@ -123,6 +123,23 @@ ARMS = {
     "A2": Arm("A2", shell=True, steam_tables=True, steam_tool=False),
     "B": Arm("B", shell=True, steam_tables=False, steam_tool=True),
 }
+
+
+# `python3 - <<'EOF'` ... `EOF`: a multi-line Python script fed on stdin. Only a
+# QUOTED tag is accepted ('EOF'), because then the shell does not expand $VARS or
+# run $(...) inside the script. The script can do nothing `python3 -c` can't.
+_HEREDOC_FIRST_LINE = re.compile(r"^python3 - <<'([A-Za-z_]+)'$")
+
+
+def split_python_heredoc(command: str) -> tuple[str, str] | None:
+    """Return (first line, script) for a python3 heredoc command, else None."""
+    lines = command.strip().split("\n")
+    if len(lines) < 3:
+        return None
+    match = _HEREDOC_FIRST_LINE.match(lines[0].strip())
+    if match is None or lines[-1].strip() != match.group(1):
+        return None
+    return lines[0].strip(), "\n".join(lines[1:-1])
 
 
 def pivot_shell_refusal(command: str) -> str | None:
