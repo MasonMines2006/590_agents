@@ -5,6 +5,52 @@ own package under `src/agents590/`; all share one CLI and typed interface. This
 project owns model configuration and agent logic. The sibling `evals/` project
 owns Harbor tasks and adapters. Harbor is not a dependency of this package.
 
+## PIVOT final project (COMP 590H, Mason Mines and Yewon Song)
+
+**Question:** does a typed IAPWS-IF97 steam-property tool raise an agent's accuracy on
+code-generated variants of NRC GFE thermodynamics questions, for a smaller and a larger
+model, and at what token and time cost? Writeup: [`docs/index.html`](docs/index.html)
+(GitHub Pages) · slides: [`docs/slides/index.html`](docs/slides/index.html) (open
+offline in a browser; `N` = presenter view, `M` = motion on/off).
+
+The same agent (`masons_special_agent`, with Yewon's shell, run limits, redaction and
+diagnostics merged in) runs in four arms, registered as separate agent names:
+
+| Agent name | Arm | Tools |
+|---|---|---|
+| `pivot_a0` | A0 closed book | `submit_answer` |
+| `pivot_a1` | A1 baseline | + `shell` (python3, standard library only) |
+| `pivot_a2` | A2 | A1 + printed IF97 steam tables (`steam_tables/*.txt`) |
+| `pivot_b` | B (PIPE) | A1 + typed `steam_properties` + `steam-properties` skill doc |
+
+Key files: `src/agents590/masons_special_agent/pivot.py` (arms, prompt, `submit_answer`,
+leak check), `pipe.py` (the steam tool), `shell_env.py` (keeps the agent's venv off the
+shell's PATH), `pivot/harbor/pivot_agent.py` (installs `iapws` only for arm B),
+`pivot/run_arms.sh` and `pivot/run_matrix.sh` (runs), `pivot/analyze_pivot.py`
+(metrics), `pivot/build_assets.py` (fills the site and slides), `pivot/results/` (every
+trial's row and the summaries).
+
+### Run the comparison
+
+Needs Docker, `uv`, a UNC key in `.env`, and two sibling checkouts next to this repo:
+`agent_evals` (Harbor) and `nureth22-gfe-variants` (the frozen tasks, branch
+`feat/steam-bank`, `exports/harbor/`).
+
+```bash
+uv sync && make check && make test
+# Dev set: one model, chosen arms, 3 trials each, 6 trials at a time
+TRIALS=3 CONCURRENCY=6 pivot/run_matrix.sh dev gpt-5.6-luna pivot_a0 pivot_a1 pivot_a2 pivot_b
+# Held-out set: refuses to run unless HEAD is a clean pivot-final-* tag
+TRIALS=3 CONCURRENCY=6 pivot/run_matrix.sh final gpt-5.6-terra pivot_a0 pivot_a1 pivot_a2 pivot_b
+python3 pivot/analyze_pivot.py dev
+python3 pivot/analyze_pivot.py final
+python3 pivot/build_assets.py --trace pivot/jobs/<job>/<trial>
+```
+
+Fixed budget for every arm: 15 model turns, 8,192 output tokens per call, 600 s run
+limit, 300 s Harbor agent timeout. `run_matrix.sh` stops a model's runs at the first
+rate-limit or quota error.
+
 ## Setup and usage
 
 ```sh
