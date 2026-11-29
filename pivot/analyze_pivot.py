@@ -32,6 +32,10 @@ ARM_OF_AGENT = {"pivot_a0": "A0", "pivot_a1": "A1", "pivot_a2": "A2", "pivot_b":
 # Which pairs of arms to compare item by item (lost/gained), most important first.
 ARM_PAIRS = [("A1", "B"), ("A0", "A1"), ("A1", "A2"), ("A2", "B"), ("A0", "B")]
 Z_95 = 1.959964  # two-sided 95% normal quantile
+# Trials were run 12 at a time until the laptop was throttled to 2 at a time
+# (Nov 29, ~11:10 EST = 16:10 UTC). Time per run depends on this; accuracy doesn't.
+THROTTLE_UTC = "2026-11-29T16:10:00+00:00"
+CONCURRENCY_BEFORE, CONCURRENCY_AFTER = 12, 2
 # Harbor exceptions that come from Docker or the network, never from the model.
 # Trials that end with one are counted and reported, but left out of accuracy.
 INFRA_EXCEPTIONS = {
@@ -109,6 +113,16 @@ class Trial:
     leak: str = ""
     error_code: str = ""
     stale_key: bool = False
+    concurrency: int = 0
+
+
+def concurrency_at(started_at: str) -> int:
+    """How many trials ran at once when a trial started (see THROTTLE_UTC)."""
+    from datetime import datetime
+
+    start = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
+    switch = datetime.fromisoformat(THROTTLE_UTC)
+    return CONCURRENCY_BEFORE if start < switch else CONCURRENCY_AFTER
 
 
 def first_number(text: str) -> float | None:
@@ -201,6 +215,7 @@ def load_trials(job_glob: str, tasks: dict[str, Task]) -> list[Trial]:
                 reward=float(rewards.get("reward", 0.0)),
                 exception=str((result.get("exception_info") or {}).get("exception_type", "")),
                 agent_seconds=seconds_between(result.get("agent_execution")),
+                concurrency=concurrency_at(str(result.get("started_at") or THROTTLE_UTC)),
                 trial_seconds=seconds_between(result),
             )
             agent_result = result.get("agent_result") or {}
@@ -339,6 +354,11 @@ def cell_summary(trials: list[Trial]) -> dict[str, object]:
         "mean_total_tokens": total_tokens / n if n else 0.0,
         "tokens_per_correct": total_tokens / correct if correct else None,
         "mean_agent_seconds": mean([t.agent_seconds for t in trials]),
+        # Wall time is only comparable within one concurrency setting.
+        "agent_seconds_by_concurrency": {
+            str(level): mean([t.agent_seconds for t in trials if t.concurrency == level])
+            for level in sorted({t.concurrency for t in trials})
+        },
         "mean_trial_seconds": mean([t.trial_seconds for t in trials]),
         "total_tokens": total_tokens,
         "mean_model_calls": mean([t.model_calls for t in trials]),

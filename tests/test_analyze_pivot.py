@@ -168,3 +168,17 @@ def test_kill_stalled_parses_ps_elapsed_time() -> None:
     assert module.elapsed_seconds("05:03") == 303
     assert module.elapsed_seconds("1:00:00") == 3600
     assert module.elapsed_seconds("2-03:04:05") == 2 * 86400 + 3 * 3600 + 4 * 60 + 5
+
+
+def test_concurrency_comes_from_the_trial_start_time() -> None:
+    assert ap.concurrency_at("2026-11-29T03:02:37Z") == 12
+    assert ap.concurrency_at("2026-11-29T17:00:00Z") == 2
+
+
+def test_agent_time_is_reported_per_concurrency_setting() -> None:
+    fast = make_trial(1.0, 209.6, agent_seconds=10.0, concurrency=2)
+    slow = make_trial(1.0, 209.6, agent_seconds=30.0, concurrency=12)
+
+    cell = ap.cell_summary([fast, slow])
+
+    assert cell["agent_seconds_by_concurrency"] == {"2": 10.0, "12": 30.0}

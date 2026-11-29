@@ -26,6 +26,19 @@ For the Nov 28–29 A1 dev jobs only, `AgentTimeoutError` and `NonZeroAgentExitC
 trials were also rerun (`EXTRA_ERRORS=...`), because they happened while the machine
 slept. In a healthy run those are model failures and are **not** rerun.
 
+## Concurrency (changed mid-dev, Nov 29 ~11:15)
+
+- Nov 28 22:04 → Nov 29 ~11:15: two streams (luna, terra) of 6 trials each, 12 at once.
+- From Nov 29 ~11:15: **2 trials at a time in total**, one job after another
+  (`pivot/run_queue.sh`, `CONCURRENCY=2`), because the laptop was overloaded.
+- Concurrency changes only wall time, never the prompt, tools, budget or model, so
+  accuracy and token counts are comparable across the change. **Time is not**: agent
+  seconds per run include API latency and CPU contention, so the analysis reports
+  time per concurrency setting (`concurrency` column in `*_trials.csv`).
+- Interrupted trials (`CancelledError`) were rerun with `harbor job resume`.
+- To save time at 2-at-a-time, dev arms A0 and A2 ran on the stratified 20-task
+  `pivot/dev_subset.txt` (A1 and B ran on all 54 dev tasks).
+
 ## Image builds
 
 Each trial builds its task image (`python:3.12-slim` + `pytest`) under a trial-unique
@@ -37,8 +50,8 @@ is the one cheap step that helps.
 ## Order of operations
 
 ```bash
-make pivot-dev          # dev, both models, all arms (+ watchdog), then metrics + estimate
+make pivot-dev          # dev queue, one job at a time, 2 trials at once (+ watchdog), then metrics + estimate
 git tag pivot-final-v1  # freeze: run_arms.sh refuses the final set without a clean tag
-make pivot-final        # held-out 20-task subset, 5 trials (+ watchdog), metrics, site/deck
+make pivot-final        # held-out 20-task subset, 5 trials, one job at a time (+ watchdog), metrics, site/deck
 pivot/resume_job.sh pivot/jobs/<job>   # only if a job has infra errors
 ```
