@@ -327,7 +327,151 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 </div>
 
 <script id="pivot-data" type="application/json">
-{"placeholder": true}
+{
+ "placeholder": true,
+ "models": [
+  "gpt-5.6-luna",
+  "gpt-5.6-terra"
+ ],
+ "dev": {
+  "gpt-5.6-luna|A1": {
+   "n": 46,
+   "correct": 28,
+   "accuracy": 0.6086956521739131,
+   "ci95": [
+    0.46456843120222024,
+    0.736067750491745
+   ],
+   "tasks": 46,
+   "k": 1,
+   "pass_hat_k": 0.6086956521739131,
+   "pass_at_k": 0.6086956521739131,
+   "mean_input_tokens": 2421.3695652173915,
+   "mean_cached_tokens": 756.8260869565217,
+   "mean_output_tokens": 1408.9130434782608,
+   "mean_total_tokens": 3830.282608695652,
+   "tokens_per_correct": 6292.607142857143,
+   "mean_agent_seconds": 30.295302869565216,
+   "mean_trial_seconds": 106.04850730434782,
+   "total_tokens": 176193,
+   "mean_model_calls": 1.7826086956521738,
+   "tool_calls_per_run": {
+    "submit_answer": 1.0,
+    "shell": 0.7391304347826086
+   },
+   "tool_error_rate": 0.0125,
+   "errors": {
+    "wrong_value": 16,
+    "wrong_unit": 2
+   },
+   "stop_reasons": {
+    "submitted": 46
+   },
+   "stale_key": 4,
+   "stale_key_rate": 0.08695652173913043,
+   "nudged_runs": 2,
+   "leaky_runs": 0,
+   "exceptions": 0
+  },
+  "gpt-5.6-terra|A1": {
+   "n": 47,
+   "correct": 35,
+   "accuracy": 0.7446808510638298,
+   "ci95": [
+    0.6049182435213335,
+    0.8474684602847101
+   ],
+   "tasks": 47,
+   "k": 1,
+   "pass_hat_k": 0.7446808510638298,
+   "pass_at_k": 0.7446808510638298,
+   "mean_input_tokens": 2000.468085106383,
+   "mean_cached_tokens": 561.4042553191489,
+   "mean_output_tokens": 966.8085106382979,
+   "mean_total_tokens": 2967.276595744681,
+   "tokens_per_correct": 3984.6285714285714,
+   "mean_agent_seconds": 29.884704574468085,
+   "mean_trial_seconds": 101.50331331914893,
+   "total_tokens": 139462,
+   "mean_model_calls": 1.553191489361702,
+   "tool_calls_per_run": {
+    "submit_answer": 0.9787234042553191,
+    "shell": 0.5319148936170213
+   },
+   "tool_error_rate": 0.028169014084507043,
+   "errors": {
+    "wrong_value": 11,
+    "no_answer": 1
+   },
+   "stop_reasons": {
+    "submitted": 46,
+    "no_submission": 1
+   },
+   "stale_key": 0,
+   "stale_key_rate": 0.0,
+   "nudged_runs": 1,
+   "leaky_runs": 0,
+   "exceptions": 0
+  }
+ },
+ "gap": {
+  "max_relative": 0.00114229488488271,
+  "tasks": 50
+ },
+ "leak": {
+  "runs": 93,
+  "leaky": 0
+ },
+ "runs": {
+  "dev": 93,
+  "final": 0
+ },
+ "trace": {
+  "title": "One run, step by step",
+  "trial": "dev-pivot_b-gpt-5.6-luna-20261128-220234/pivot-dev-p1275-s22-v0__7wP6n8D",
+  "arm": "B",
+  "model": "gpt-5.6-luna",
+  "reward": 1,
+  "tokens": 4475,
+  "seconds": 12,
+  "steps": [
+   {
+    "k": "q",
+    "t": "For steam at 310 psia and 630\u00b0F, what is the approximate amount of superheat?"
+   },
+   {
+    "k": "call",
+    "t": "load_skill(\"steam-properties\")"
+   },
+   {
+    "k": "out",
+    "t": "steam-properties skill: valid pairs, units, a worked example"
+   },
+   {
+    "k": "call",
+    "t": "steam_properties(pressure=310 psia, quality=1)"
+   },
+   {
+    "k": "out",
+    "t": "phase: saturated vapor \u00b7 temperature_F: 420.3837 \u00b7 pressure_psia: 310.0 \u00b7 specific_enthalpy_Btu_per_lbm: 1203.65 \u00b7 specific_entropy_Btu_per_lbmR: 1.508233 \u00b7 quality: 1.0 \u00b7 saturat\u2026"
+   },
+   {
+    "k": "call",
+    "t": "submit_answer(value=210, unit=\"degF\", flagged=False)"
+   },
+   {
+    "k": "ok",
+    "t": "graded: 210 vs key 209.6 degF \u2192 correct (\u00b11%)"
+   }
+  ]
+ },
+ "notes": {
+  "gap_sentence": "Across 50 tasks the largest IF97 vs IAPWS-95 difference in the key is 0.114%, far inside the 1% grading tolerance, so a correct tool answer is never marked wrong by the formulation gap.",
+  "leak_sentence": "Result: 0 of 93 runs could import a steam library.",
+  "runs_sentence": "93 dev runs and 0 held-out runs.",
+  "baseline_sentence": "A1 scored gpt-5.6-luna 61% (95% CI 46\u201374%) and gpt-5.6-terra 74% (95% CI 60\u201385%)."
+ }
+}
 </script>
 
 <script>

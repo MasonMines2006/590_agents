@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIVOT: does a steam-table tool help an agent pass reactor-operator thermodynamics?</title>
+<meta name="description" content="COMP 590H final project by Mason Mines and Yewon Song: a typed IAPWS-IF97 steam-property tool for an LLM agent, tested on code-generated variants of NRC GFE thermodynamics questions.">
+<style>
+:root{
+  --ink:#0f172a; --ink2:#334155; --mute:#64748b; --faint:#94a3b8; --line:#e2e8f0; --wash:#f8fafc; --surface:#fcfcfb;
+  --a0:#2a78d6; --a1:#eb6834; --a2:#1baf7a; --b:#6250d6; --good:#008300; --bad:#e34948;
+  --display:"Big Shoulders Display","Avenir Next Condensed","Helvetica Neue Condensed","Arial Narrow",sans-serif;
+  --body:"Instrument Sans","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"Martian Mono","SF Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--surface);color:var(--ink2);font:17px/1.65 var(--body)}
+header.hero{background:var(--ink);color:#e2e8f0;padding:72px 24px 56px}
+header.hero .in{max-width:980px;margin:0 auto}
+header.hero .kicker{font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a5b4fc}
+header.hero h1{font:800 clamp(44px,7vw,84px)/.92 var(--display);color:#fff;margin:14px 0 18px;letter-spacing:.005em}
+header.hero h1 span{color:#a5b4fc}
+header.hero p{max-width:720px;font-size:19px;color:#cbd5e1;margin:0}
+header.hero .meta{margin-top:26px;font:13px/1.6 var(--mono);color:#94a3b8}
+header.hero .meta a{color:#c7d2fe}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:980px;margin:-34px auto 0;padding:0 24px;position:relative}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.stat .v{font:800 40px/1 var(--display);color:var(--ink)}
+.stat .k{font:11px/1.4 var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-top:6px}
+main{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+nav.toc{font:13px/1.9 var(--mono);color:var(--mute);border-left:3px solid var(--line);padding-left:14px;margin:10px 0 40px}
+nav.toc a{color:var(--ink2);text-decoration:none}
+nav.toc a:hover,nav.toc a:focus{color:var(--b);text-decoration:underline}
+h2{font:800 38px/1 var(--display);color:var(--ink);margin:64px 0 14px;letter-spacing:.005em}
+h2 .n{font:500 13px var(--mono);color:var(--b);letter-spacing:.12em;display:block;margin-bottom:8px}
+h3{font:700 19px/1.3 var(--body);color:var(--ink);margin:30px 0 8px}
+a{color:var(--b)}
+strong{color:var(--ink)}
+code{font:14px var(--mono);background:#eef2ff;padding:1px 5px;border-radius:4px;color:#3730a3}
+pre{font:13px/1.55 var(--mono);background:#0b1020;color:#cbd5e1;padding:16px 18px;border-radius:12px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}
+blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--b);background:#f5f3ff;color:var(--ink)}
+.wide{width:min(980px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}
+figure{margin:28px 0}
+figcaption{font:12px/1.5 var(--mono);color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:right}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+td .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.tablewrap{overflow-x:auto}
+.ladder{display:grid;gap:10px;margin:22px 0}
+.ladder div{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ladder b{font:800 28px/1 var(--display);color:#fff;border-radius:8px;text-align:center;padding:6px 0}
+.trace{background:#0b1020;color:#cbd5e1;border-radius:14px;padding:18px 20px;font:13px/1.6 var(--mono)}
+.trace .row{display:grid;grid-template-columns:88px 1fr;gap:10px;margin-bottom:6px}
+.trace .who{color:#64748b}.trace .call{color:#c4b5fd}.trace .out{color:#94a3b8}.trace .ok{color:#86efac}.trace .bad{color:#fca5a5}.trace .q{color:#f8fafc}
+.note{font-size:14px;color:var(--mute)}
+.ph{display:none;background:#fef2f2;color:var(--bad);border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font:13px var(--mono);margin:20px 0}
+body.placeholder .ph{display:block}
+svg text{font-family:var(--mono)}
+footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font:12px var(--mono);color:var(--mute)}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="kicker">COMP 590H · AI Engineering with Foundation Models · Fall 2026 · final project</div>
+  <h1>PIV<span>O</span>T: does a steam-table tool help an agent pass reactor-operator thermodynamics?</h1>
+  <p>Physics-Informed Verification Of Tool-use. We gave the same agent four tool setups, from closed book to a typed IAPWS-IF97 steam-property tool, and scored them by physics code on held-out variants of NRC exam questions.</p>
+  <div class="meta">Mason Mines &amp; Yewon Song · <a href="https://github.com/MasonMines2006/590_agents">code</a> · <a href="slides/">slides</a> · <a href="#reproduce">rerun it</a></div>
+</div></header>
+
+<div class="stats" id="stats"></div>
+
+<main>
+<div class="ph">PLACEHOLDER NUMBERS: the held-out results are not in yet. Every number marked here will be replaced by pivot/build_assets.py.</div>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#question">1 · Question, hypothesis, target</a><br>
+  <a href="#harness">2 · Harness choice</a><br>
+  <a href="#baseline">3 · Baseline</a><br>
+  <a href="#change">4 · What we changed</a><br>
+  <a href="#method">5 · How we tested it</a><br>
+  <a href="#results">6 · Results</a><br>
+  <a href="#trace">7 · One execution trace</a><br>
+  <a href="#discussion">8 · What the evidence supports</a><br>
+  <a href="#limits">9 · Limitations</a><br>
+  <a href="#next">10 · Next steps</a><br>
+  <a href="#reproduce">11 · Reproduce</a> · <a href="#credits">credits and AI disclosure</a>
+</nav>
+
+<h2 id="question"><span class="n">01</span>Question, hypothesis, target</h2>
+<p>Every US reactor operator passes the NRC's <strong>Generic Fundamentals Examination</strong> (GFE). Its thermodynamics section is mostly steam-table work: superheat, quality after throttling, turbine expansion, heat balances. The public question bank is online, so a language model may have seen the questions and their printed keys. We wanted a test it can't pass from memory, and a change that could plausibly help: let the agent compute steam properties instead of recalling them.</p>
+<blockquote><strong>Research question.</strong> Does giving the agent a typed IAPWS-IF97 steam-property tool improve its accuracy on code-generated variants of GFE thermodynamics questions, for a smaller and a larger model of the same family, and what does it cost in tokens and time?</blockquote>
+<p><strong>Hypothesis.</strong> The tool raises accuracy most for the smaller model. Our reasoning: its errors on these questions are mainly property lookups and arithmetic, the error class that moving computation into code removed in <em>PAL</em> (Gao et al., 2023) and in clinical calculators (Goodell et al., 2025). The survey we were assigned, Wei et al. (2026), <em>A Survey of Agentic Reasoning for Large Language Models</em>, §3.2.1 "In-Context Tool-integration", frames tools as a way past an LLM's "inability to perform precise calculations". For the larger model we expected a smaller gain and some extra tokens from tool calls.</p>
+<p><strong>Target.</strong> At least <strong>95%</strong> accuracy with the tool on both models, the bar a regulator would want before trusting generated answers, with tokens per correct answer no worse than the baseline. A run is correct only if its single numeric answer is within 1% of the physics key (or a small absolute floor per template). It is graded by code, never by an LLM.</p>
+
+<h2 id="harness"><span class="n">02</span>Harness choice</h2>
+<p>We each had a course harness. Mason's <code>masons_special_agent</code> had multi-tool dispatch, Harbor (ATIF) tracing, skills and path checks. Yewon's <code>yewons_stale_path</code> had the stronger basics: a shell that keeps the <em>start and end</em> of long output (tracebacks end at the bottom), a whole-run time limit, a per-call output-token cap, response-status checks, secret redaction and per-run diagnostics. We used Mason's harness as the base, because the study is "add a tool" and it already dispatches several typed tools and records token use per step, and <strong>merged Yewon's shell, limits, status checks, redaction and diagnostics into it</strong> (commit <code>4a4172f</code>). Every arm below is that one merged harness, so the comparison changes nothing but the tools.</p>
+
+<h2 id="baseline"><span class="n">03</span>Baseline</h2>
+<p>The baseline is arm <strong>A1</strong>: the merged harness as it was, with a shell and Python but no steam data. On the 54 development questions, 3 trials each, with the fixed budget below:</p>
+<div class="tablewrap"><table id="baseline-table"></table></div>
+<p class="note">Development set only. The held-out set was not touched until the code was frozen (git tag <code>pivot-final-v1</code>).</p>
+
+<h2 id="change"><span class="n">04</span>What we changed: four arms, one difference each</h2>
+<div class="ladder">
+  <div><b style="background:var(--a0)">A0</b><span><strong>Closed book.</strong> Only <code>submit_answer(value, unit, flagged)</code>, which writes <code>/app/answer.json</code> and ends the run.</span></div>
+  <div><b style="background:var(--a1)">A1</b><span><strong>+ shell.</strong> A small allowlist (<code>cat grep sed python3 …</code>), Python's standard library only. Installing or downloading packages is refused.</span></div>
+  <div><b style="background:var(--a2)">A2</b><span><strong>+ printed steam tables.</strong> Saturated-by-temperature, saturated-by-pressure and superheated/compressed tables in US units, generated once from IF97 on a standard printed grid: what an exam candidate is handed.</span></div>
+  <div><b style="background:var(--b)">B</b><span><strong>A1 + PIPE.</strong> A typed <code>steam_properties</code> function tool (two of pressure, temperature, quality, enthalpy, entropy, each with a unit) wrapping IAPWS-IF97 via <code>iapws</code>, with <code>pint</code> unit conversion and clear range, unit and pair errors; plus a one-page skill doc (after Hsieh et al., 2023, <em>Tool documentation enables zero-shot tool-usage</em>).</span></div>
+</div>
+<p>B is built on A1, not A2, so <strong>B vs A1 isolates the tool</strong> and A2 vs A1 isolates printed tables. Every arm shares one system prompt; only its last paragraph names the arm's help.</p>
+<h3>Two libraries: the tool never grades itself</h3>
+<p>If the tool and the grader were the same code, arm B would be graded against itself. The tool uses <strong>IAPWS-IF97</strong> (the industrial formulation, Python <code>iapws</code>); the keys were computed with <strong>IAPWS-95</strong> (the scientific reference, via CoolProp) by the frozen question generator. <span data-fill="gap_sentence"></span></p>
+<h3>The leak check: A0–A2 must not reach a steam library</h3>
+<p>The easiest way to fool ourselves would be arm A importing the steam library through the agent's own Python. Three layers stop that: only arm B's container installs <code>iapws</code> and <code>pint</code> (an optional <code>pipe</code> extra); arm shells run without the agent's virtualenv on <code>PATH</code> and refuse <code>pip</code>, <code>uv</code> and downloads; and at the start of every run the agent asks its own shell's <code>python3</code> whether it can import <code>iapws</code>, <code>CoolProp</code>, <code>pyXSteam</code>, <code>thermo</code>, <code>cantera</code> or <code>pyromat</code>, and records the answer. <span data-fill="leak_sentence"></span></p>
+<h3>Fixes from the first live trial (before any measured run)</h3>
+<p>The first A1 trial reconstructed the IAPWS saturation-pressure equation from memory, got the right superheat, and then replied with nothing. It never submitted. Two harness fixes went in for every arm before the dev baseline: (1) arm shells accept a quoted <code>python3 - &lt;&lt;'EOF'</code> heredoc (it had wasted turns on "a second line is not allowed"); (2) the agent replays the model's encrypted reasoning between turns (<code>include=["reasoning.encrypted_content"]</code>, as Yewon's agent did) and gives one logged reminder after an empty reply.</p>
+
+<h2 id="method"><span class="n">05</span>How we tested it</h2>
+<ul>
+  <li><strong>Tasks.</strong> 54 development and 54 held-out Harbor tasks from the frozen generator (<code>nureth22-gfe-variants</code>, branch <code>feat/steam-bank</code>): 29 templates over public GFE parent questions, new numbers per seed, keys recomputed by IAPWS-95. No question appears in both sets. Each task was Docker-checked: the oracle scores 1, doing nothing scores 0.</li>
+  <li><strong>Models.</strong> <code>gpt-5.6-luna</code> (smaller) and <code>gpt-5.6-terra</code> (larger), the same family, through UNC's Azure endpoint.</li>
+  <li><strong>Fixed budget, every arm.</strong> 15 model turns, 8,192 output tokens per call, a 600 s run limit in the agent and a 300 s Harbor agent timeout, one tool call per turn.</li>
+  <li><strong>Trials.</strong> 3 per question per arm per model, on both sets: <span data-fill="runs_sentence"></span></li>
+  <li><strong>Measures.</strong> Accuracy with a Wilson 95% interval; pass^3 (all three trials right); mean tokens and agent seconds per run; tokens per correct answer; one error code per wrong run; the <em>stale-key rate</em> (answering with the parent question's printed key); and the questions each arm gains or loses relative to another. Analysis: <code>pivot/analyze_pivot.py</code>.</li>
+</ul>
+
+<h2 id="results"><span class="n">06</span>Results (held-out set)</h2>
+<div class="ph">Held-out results pending: the chart and table below show placeholder values.</div>
+<figure class="wide">
+  <svg id="chart" viewBox="0 0 980 420" role="img" aria-label="Held-out accuracy by arm and model, with Wilson 95% intervals and the 95% target"></svg>
+  <figcaption>Held-out accuracy by arm for each model. Whiskers: Wilson 95% intervals. Dashed line: the 95% target. Hover a bar for exact values.</figcaption>
+</figure>
+<div class="tablewrap wide"><table id="results-table"></table></div>
+<p class="note">Tokens are input + output per run (cached input included in input). Agent time excludes container setup.</p>
+<h3>Questions gained and lost, A1 → B</h3>
+<div id="flips"></div>
+<h3>Error codes on wrong runs</h3>
+<div class="tablewrap"><table id="errors-table"></table></div>
+
+<h2 id="trace"><span class="n">07</span>One execution trace</h2>
+<p id="trace-intro"></p>
+<div class="trace" id="trace-box"></div>
+
+<h2 id="discussion"><span class="n">08</span>What the evidence supports</h2>
+<div id="discussion-body"><p>Discussion pending the held-out results.</p></div>
+
+<h2 id="limits"><span class="n">09</span>Limitations</h2>
+<ul>
+  <li><strong>One model family, two sizes.</strong> The size effect is two points, not a trend.</li>
+  <li><strong>Thermodynamics only.</strong> 29 templates over the GFE's thermo topics; no reactor theory or components.</li>
+  <li><strong>Three trials per question.</strong> Differences of a few points sit inside the intervals; NURETH will use five.</li>
+  <li><strong>No ill-posed items</strong> made it into this task set, so "missed an ill-posed question" could not be measured; only wrongly flagged answers are counted.</li>
+  <li><strong>Shared source.</strong> The B tool and A2's printed tables both come from IF97 code, so A2 vs B compares interfaces to the same numbers, not different data.</li>
+  <li><strong>Heuristic error codes.</strong> "Wrong unit" means the submitted unit names a different unit than the question asked for; it does not convert units.</li>
+  <li><strong>Leak check is per run, not proof.</strong> It shows the shell's Python could not import a steam library; a model could still recall formulas (A1 did exactly that in our first trial).</li>
+</ul>
+
+<h2 id="next"><span class="n">10</span>Next steps</h2>
+<ul>
+  <li><strong>NURETH-22 (full paper due Jan 31, 2027).</strong> This is its pilot: five trials, more model families, the Steam topic and reactor-theory templates, and an off-the-shelf CoolProp MCP server as a comparison arm.</li>
+  <li><strong>Is simulation overkill?</strong> A planned arm C gives the agent a steady-state plant simulator (TESPy). We expect accuracy to plateau at B while tokens and failures climb.</li>
+  <li><strong>CORA.</strong> The same tool behind NC State's reactor-physics tutor, and the IAPWS-95 grader as a key-checker for its LLM-written quizzes.</li>
+</ul>
+
+<h2 id="reproduce"><span class="n">11</span>Reproduce</h2>
+<pre><code># 1. this repo, with the dev tools (iapws, pint, pytest)
+uv sync
+make check && make test
+
+# 2. sibling checkouts: ../agent_evals (Harbor) and ../nureth22-gfe-variants (tasks)
+#    and a UNC Azure key in .env (see .env.example)
+
+# 3. one model, chosen arms, 3 trials on the dev set
+TRIALS=3 CONCURRENCY=6 pivot/run_matrix.sh dev gpt-5.6-luna pivot_a1 pivot_b
+
+# 4. the held-out set refuses to run unless HEAD is a clean pivot-final-* tag
+TRIALS=3 pivot/run_matrix.sh final gpt-5.6-luna pivot_a0 pivot_a1 pivot_a2 pivot_b
+
+# 5. tables, CIs, error codes, lost/gained; then refresh this page and the slides
+python3 pivot/analyze_pivot.py final
+python3 pivot/build_assets.py</code></pre>
+<p>Every trial's row is in <code>pivot/results/*_trials.csv</code>; summaries in <code>*_summary.json</code>.</p>
+
+<h2 id="credits"><span class="n">··</span>Credits and AI-assistance disclosure</h2>
+<p><strong>Yewon Song</strong> wrote the bounded shell executor, run limits, status checks, secret redaction and per-run diagnostics that were merged into the harness (credited in the module docstrings), and owns the harness and method half of the talk. <strong>Mason Mines</strong> wrote the original harness, the GFE question generator, oracle and grader (separate repo), and owns the physics and results half.</p>
+<p><strong>AI assistance.</strong> We used Claude (Anthropic) as a coding and writing assistant throughout. For this final push it wrote, test-first and under Mason's direction, the arm switch, <code>submit_answer</code>, the PIPE tool port, the printed tables, the leak check, the Harbor adapter and run scripts, the analysis script, this page and the slides, and it ran the evaluations. The research question, hypothesis, target, task generator and grader design are ours. Every number on this page comes from the run logs, not from the assistant. We reviewed the code and the claims, and we are responsible for any errors.</p>
+<p class="note">References: Wei et al. (2026), A Survey of Agentic Reasoning for Large Language Models, arXiv:2601.12538 · Gao et al. (2023), PAL: Program-Aided Language Models, ICML · Goodell et al. (2025), LLM agents can use tools to perform clinical calculations, npj Digital Medicine · Hsieh et al. (2023), Tool documentation enables zero-shot tool-usage with large language models, arXiv:2308.00675 · IAPWS R7-97 (IF97) and IAPWS-95 · NRC PWR GFE question bank.</p>
+</main>
+<footer>PIVOT · COMP 590H · Mason Mines &amp; Yewon Song · built from pivot/results by pivot/build_assets.py</footer>
+
+<script id="pivot-data" type="application/json">
+{
+ "placeholder": true,
+ "models": [
+  "gpt-5.6-luna",
+  "gpt-5.6-terra"
+ ],
+ "dev": {
+  "gpt-5.6-luna|A1": {
+   "n": 46,
+   "correct": 28,
+   "accuracy": 0.6086956521739131,
+   "ci95": [
+    0.46456843120222024,
+    0.736067750491745
+   ],
+   "tasks": 46,
+   "k": 1,
+   "pass_hat_k": 0.6086956521739131,
+   "pass_at_k": 0.6086956521739131,
+   "mean_input_tokens": 2421.3695652173915,
+   "mean_cached_tokens": 756.8260869565217,
+   "mean_output_tokens": 1408.9130434782608,
+   "mean_total_tokens": 3830.282608695652,
+   "tokens_per_correct": 6292.607142857143,
+   "mean_agent_seconds": 30.295302869565216,
+   "mean_trial_seconds": 106.04850730434782,
+   "total_tokens": 176193,
+   "mean_model_calls": 1.7826086956521738,
+   "tool_calls_per_run": {
+    "submit_answer": 1.0,
+    "shell": 0.7391304347826086
+   },
+   "tool_error_rate": 0.0125,
+   "errors": {
+    "wrong_value": 16,
+    "wrong_unit": 2
+   },
+   "stop_reasons": {
+    "submitted": 46
+   },
+   "stale_key": 4,
+   "stale_key_rate": 0.08695652173913043,
+   "nudged_runs": 2,
+   "leaky_runs": 0,
+   "exceptions": 0
+  },
+  "gpt-5.6-terra|A1": {
+   "n": 47,
+   "correct": 35,
+   "accuracy": 0.7446808510638298,
+   "ci95": [
+    0.6049182435213335,
+    0.8474684602847101
+   ],
+   "tasks": 47,
+   "k": 1,
+   "pass_hat_k": 0.7446808510638298,
+   "pass_at_k": 0.7446808510638298,
+   "mean_input_tokens": 2000.468085106383,
+   "mean_cached_tokens": 561.4042553191489,
+   "mean_output_tokens": 966.8085106382979,
+   "mean_total_tokens": 2967.276595744681,
+   "tokens_per_correct": 3984.6285714285714,
+   "mean_agent_seconds": 29.884704574468085,
+   "mean_trial_seconds": 101.50331331914893,
+   "total_tokens": 139462,
+   "mean_model_calls": 1.553191489361702,
+   "tool_calls_per_run": {
+    "submit_answer": 0.9787234042553191,
+    "shell": 0.5319148936170213
+   },
+   "tool_error_rate": 0.028169014084507043,
+   "errors": {
+    "wrong_value": 11,
+    "no_answer": 1
+   },
+   "stop_reasons": {
+    "submitted": 46,
+    "no_submission": 1
+   },
+   "stale_key": 0,
+   "stale_key_rate": 0.0,
+   "nudged_runs": 1,
+   "leaky_runs": 0,
+   "exceptions": 0
+  }
+ },
+ "gap": {
+  "max_relative": 0.00114229488488271,
+  "tasks": 50
+ },
+ "leak": {
+  "runs": 93,
+  "leaky": 0
+ },
+ "runs": {
+  "dev": 93,
+  "final": 0
+ },
+ "trace": {
+  "title": "One run, step by step",
+  "trial": "dev-pivot_b-gpt-5.6-luna-20261128-220234/pivot-dev-p1275-s22-v0__7wP6n8D",
+  "arm": "B",
+  "model": "gpt-5.6-luna",
+  "reward": 1,
+  "tokens": 4475,
+  "seconds": 12,
+  "steps": [
+   {
+    "k": "q",
+    "t": "For steam at 310 psia and 630\u00b0F, what is the approximate amount of superheat?"
+   },
+   {
+    "k": "call",
+    "t": "load_skill(\"steam-properties\")"
+   },
+   {
+    "k": "out",
+    "t": "steam-properties skill: valid pairs, units, a worked example"
+   },
+   {
+    "k": "call",
+    "t": "steam_properties(pressure=310 psia, quality=1)"
+   },
+   {
+    "k": "out",
+    "t": "phase: saturated vapor \u00b7 temperature_F: 420.3837 \u00b7 pressure_psia: 310.0 \u00b7 specific_enthalpy_Btu_per_lbm: 1203.65 \u00b7 specific_entropy_Btu_per_lbmR: 1.508233 \u00b7 quality: 1.0 \u00b7 saturat\u2026"
+   },
+   {
+    "k": "call",
+    "t": "submit_answer(value=210, unit=\"degF\", flagged=False)"
+   },
+   {
+    "k": "ok",
+    "t": "graded: 210 vs key 209.6 degF \u2192 correct (\u00b11%)"
+   }
+  ]
+ },
+ "notes": {
+  "gap_sentence": "Across 50 tasks the largest IF97 vs IAPWS-95 difference in the key is 0.114%, far inside the 1% grading tolerance, so a correct tool answer is never marked wrong by the formulation gap.",
+  "leak_sentence": "Result: 0 of 93 runs could import a steam library.",
+  "runs_sentence": "93 dev runs and 0 held-out runs.",
+  "baseline_sentence": "A1 scored gpt-5.6-luna 61% (95% CI 46\u201374%) and gpt-5.6-terra 74% (95% CI 60\u201385%)."
+ }
+}
+</script>
+<script>
+"use strict";
+// The data block above is written by pivot/build_assets.py from the run results.
+const D = JSON.parse(document.getElementById("pivot-data").textContent);
+if (D.placeholder !== false) document.body.classList.add("placeholder");
+const ARMS = ["A0","A1","A2","B"];
+const COLOR = {A0:"var(--a0)", A1:"var(--a1)", A2:"var(--a2)", B:"var(--b)"};
+const short = m => m.replace("gpt-5.6-","");
+const pct = (x, d=1) => (100*x).toFixed(d) + "%";
+const num = x => x == null ? "–" : Math.round(x).toLocaleString();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.querySelectorAll("[data-fill]").forEach(el => { const v = (D.notes||{})[el.dataset.fill]; if (v) el.textContent = v; });
+
+function cellsTable(table, cells, models, arms){
+  if (!cells || !models) { table.innerHTML = "<tr><td>pending</td></tr>"; return; }
+  let html = "<tr><th>Model</th><th>Arm</th><th>Runs</th><th>Accuracy</th><th>Wilson 95% CI</th><th>pass^3</th><th>Tokens / run</th><th>Tokens / correct</th><th>Agent s / run</th><th>Tool calls / run</th><th>Stale key</th></tr>";
+  models.forEach(m => arms.forEach(a => {
+    const c = cells[`${m}|${a}`]; if (!c) return;
+    const calls = Object.values(c.tool_calls_per_run || {}).reduce((p,q) => p+q, 0);
+    html += `<tr><td>${short(m)}</td><td><span class="sw" style="background:${COLOR[a]}"></span>${a}</td><td>${c.n}</td><td><strong>${pct(c.accuracy)}</strong></td><td>${pct(c.ci95[0])}–${pct(c.ci95[1])}</td><td>${pct(c.pass_hat_k)}</td><td>${num(c.mean_total_tokens)}</td><td>${num(c.tokens_per_correct)}</td><td>${c.mean_agent_seconds.toFixed(1)}</td><td>${calls.toFixed(1)}</td><td>${c.stale_key}</td></tr>`;
+  }));
+  table.innerHTML = html;
+}
+cellsTable(document.getElementById("baseline-table"), D.dev, D.models, ["A1"]);
+cellsTable(document.getElementById("results-table"), D.final, D.models, ARMS);
+
+// Hero stats strip.
+(function(){
+  const box = document.getElementById("stats"), m = (D.models||[])[0], F = D.final || {};
+  const b = F[`${m}|B`], a1 = F[`${m}|A1`];
+  const items = [
+    [b ? pct(b.accuracy,0) : "–", `${m ? short(m) : ""} with the tool (B), held-out`],
+    [a1 ? pct(a1.accuracy,0) : "–", `${m ? short(m) : ""} baseline (A1), held-out`],
+    [((D.runs||{}).dev + (D.runs||{}).final || 0).toLocaleString(), "graded runs, every one kept"],
+    [`${(D.leak||{}).leaky ?? "–"}`, "runs where arms A0–A2 could import a steam library"]];
+  box.innerHTML = items.map(([v,k]) => `<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+})();
+
+// Results chart: grouped bars with Wilson intervals and the target line.
+(function(){
+  const svg = document.getElementById("chart"), NS = "http://www.w3.org/2000/svg";
+  const add = (tag, a, text) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (text != null) n.textContent = text; svg.appendChild(n); return n; };
+  if (!D.final || !D.models) return;
+  const top = 20, base = 350, y = v => base - v*(base-top);
+  [0,.25,.5,.75,1].forEach(v => { add("line", {x1:60,x2:970,y1:y(v),y2:y(v),stroke:"#e2e8f0"}); add("text", {x:52,y:y(v)+4,"text-anchor":"end","font-size":11,fill:"#64748b"}, pct(v,0)); });
+  D.models.forEach((m, gi) => {
+    const x0 = 100 + gi*450;
+    add("text", {x:x0+175, y:base+50, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:"#0f172a"}, short(m));
+    ARMS.forEach((a, i) => {
+      const c = D.final[`${m}|${a}`]; if (!c) return;
+      const x = x0 + i*90, w = 68;
+      const bar = add("rect", {x, y:y(c.accuracy), width:w, height:base-y(c.accuracy), rx:4, fill:COLOR[a]});
+      // A <title> inside the bar is the hover tooltip.
+      const t = document.createElementNS(NS, "title"); t.textContent = `${short(m)} ${a}: ${pct(c.accuracy)} (95% CI ${pct(c.ci95[0])}–${pct(c.ci95[1])}), n=${c.n}`; bar.appendChild(t);
+      add("line", {x1:x+w/2,x2:x+w/2,y1:y(c.ci95[0]),y2:y(c.ci95[1]),stroke:"#0f172a","stroke-width":2});
+      [c.ci95[0], c.ci95[1]].forEach(v => add("line", {x1:x+w/2-8,x2:x+w/2+8,y1:y(v),y2:y(v),stroke:"#0f172a","stroke-width":2}));
+      add("text", {x:x+w/2, y:Math.min(y(c.ci95[1]), y(c.accuracy))-8, "text-anchor":"middle", "font-size":12, "font-weight":700, fill:"#0f172a"}, pct(c.accuracy,0));
+      add("text", {x:x+w/2, y:base+20, "text-anchor":"middle", "font-size":12, fill:"#0f172a"}, a);
+    });
+  });
+  add("line", {x1:60,x2:970,y1:y(.95),y2:y(.95),stroke:"#0f172a","stroke-width":2,"stroke-dasharray":"8 6"});
+  add("text", {x:970, y:y(.95)-6, "text-anchor":"end", "font-size":12, "font-weight":700, fill:"#0f172a"}, "target 95%");
+})();
+
+// Gained / lost lists.
+(function(){
+  const box = document.getElementById("flips"), rows = (D.lost_gained_all || []);
+  if (!rows.length) { box.innerHTML = "<p class='note'>pending</p>"; return; }
+  box.innerHTML = "<div class='tablewrap'><table><tr><th>Model</th><th>Change</th><th>Gained</th><th>Lost</th><th>Both right</th><th>Both wrong</th></tr>" +
+    rows.map(r => `<tr><td>${short(r.model)}</td><td>${r.from} → ${r.to}</td><td style="color:var(--good)"><strong>+${r.gained.length}</strong></td><td style="color:var(--bad)"><strong>−${r.lost.length}</strong></td><td>${r.both_right}</td><td>${r.both_wrong}</td></tr>`).join("") +
+    "</table></div><p class='note'>Per question: right in at least 2 of 3 trials. " + esc(D.notes && D.notes.flip_detail || "") + "</p>";
+})();
+
+// Error codes.
+(function(){
+  const table = document.getElementById("errors-table"); if (!D.final) return;
+  const codes = ["wrong_value","wrong_unit","no_answer","flagged_wrongly","timeout_or_crash"];
+  let html = "<tr><th>Model</th><th>Arm</th>" + codes.map(c => `<th>${c.replace(/_/g," ")}</th>`).join("") + "</tr>";
+  (D.models||[]).forEach(m => ARMS.forEach(a => { const c = D.final[`${m}|${a}`]; if (!c) return;
+    html += `<tr><td>${short(m)}</td><td>${a}</td>` + codes.map(k => `<td>${(c.errors||{})[k] || 0}</td>`).join("") + "</tr>"; }));
+  table.innerHTML = html;
+})();
+
+// Trace.
+(function(){
+  const T = D.trace; if (!T) return;
+  document.getElementById("trace-intro").textContent = T.intro || "";
+  const label = {q:"question", call:"→ tool", out:"← result", ok:"✓ graded", bad:"✗ graded", think:"· model"};
+  document.getElementById("trace-box").innerHTML = T.steps.map(s => `<div class="row"><span class="who">${label[s.k]||s.k}</span><span class="${s.k}">${esc(s.t)}</span></div>`).join("");
+})();
+
+if (D.discussion_html) document.getElementById("discussion-body").innerHTML = D.discussion_html;
+</script>
+</body>
+</html>
