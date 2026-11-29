@@ -7,6 +7,9 @@ TRIALS ?= 3
 FINAL_TRIALS ?= 5
 CONCURRENCY ?= 6
 PIVOT_ARMS = pivot_a1 pivot_b pivot_a0 pivot_a2
+# The final run uses a fixed, stratified 20-task subset (pivot/select_final_subset.py),
+# about 800 runs at 5 trials, chosen before any final result existed.
+FINAL_TASKS := $(shell grep -v '^\#' pivot/final_subset.txt | cut -d' ' -f1 | tr '\n' ' ')
 
 setup:
 	uv sync --locked
@@ -52,17 +55,19 @@ clean:
 # PIVOT dev set: both models at once, every arm; then the metrics and an estimate
 # of the held-out run (tokens and wall time) at FINAL_TRIALS.
 pivot-dev:
+	pivot/watchdog.sh dev & \
 	TRIALS=$(TRIALS) CONCURRENCY=$(CONCURRENCY) pivot/run_matrix.sh dev gpt-5.6-luna $(PIVOT_ARMS) & \
 	TRIALS=$(TRIALS) CONCURRENCY=$(CONCURRENCY) pivot/run_matrix.sh dev gpt-5.6-terra $(PIVOT_ARMS); \
 	wait
 	python3 pivot/analyze_pivot.py dev
-	python3 pivot/estimate.py --trials $(FINAL_TRIALS) --concurrency $$(( 2 * $(CONCURRENCY) ))
+	python3 pivot/estimate.py --final-tasks 20 --trials $(FINAL_TRIALS) --concurrency $$(( 2 * $(CONCURRENCY) ))
 
 # PIVOT held-out set. Freeze first (git tag pivot-final-v1): run_arms.sh refuses
 # the final set unless HEAD is a clean pivot-final-* tag.
 pivot-final:
-	TRIALS=$(FINAL_TRIALS) CONCURRENCY=$(CONCURRENCY) pivot/run_matrix.sh final gpt-5.6-luna $(PIVOT_ARMS) & \
-	TRIALS=$(FINAL_TRIALS) CONCURRENCY=$(CONCURRENCY) pivot/run_matrix.sh final gpt-5.6-terra $(PIVOT_ARMS); \
+	pivot/watchdog.sh final & \
+	TASKS="$(FINAL_TASKS)" TRIALS=$(FINAL_TRIALS) CONCURRENCY=$(CONCURRENCY) pivot/run_matrix.sh final gpt-5.6-luna $(PIVOT_ARMS) & \
+	TASKS="$(FINAL_TASKS)" TRIALS=$(FINAL_TRIALS) CONCURRENCY=$(CONCURRENCY) pivot/run_matrix.sh final gpt-5.6-terra $(PIVOT_ARMS); \
 	wait
 	python3 pivot/analyze_pivot.py final
 	python3 pivot/build_assets.py

@@ -1,0 +1,21 @@
+# 20 of 27 templates, seed 590, lowest variant per template
+pivot-final-p2778-s590-v0  # carnot
+pivot-final-p474-s590-v0  # condenser_pressure
+pivot-final-p7439-s590-v0  # decay_heat_feed
+pivot-final-p1773-s590-v2  # gauge_abs
+pivot-final-b7240-s590-v0  # generator_output
+pivot-final-p1976-s590-v0  # mixture_quality
+pivot-final-b3378-s590-v0  # moisture_removed
+pivot-final-p6939-s590-v0  # pool_boiloff
+pivot-final-p6339-s590-v0  # reheater_exit_temp
+pivot-final-p275-s590-v0  # sat_pressure
+pivot-final-b1484-s590-v0  # subcooling
+pivot-final-p141-s590-v0  # subcooling_margin
+pivot-final-p1275-s590-v0  # superheat
+pivot-final-p2475-s590-v0  # superheat_heat
+pivot-final-p2377-s590-v0  # throttle_temp_phase
+pivot-final-p1277-s590-v0  # throttle_temperature
+pivot-final-p2478-s590-v0  # turbine_ideal
+pivot-final-p1875-s590-v0  # turbine_work
+pivot-final-p2173-s590-v0  # vacuum
+pivot-final-p4739-s590-v0  # vaporize_remaining
