@@ -39,6 +39,17 @@ slept. In a healthy run those are model failures and are **not** rerun.
 - To save time at 2-at-a-time, dev arms A0 and A2 ran on the stratified 20-task
   `pivot/dev_subset.txt` (A1 and B ran on all 54 dev tasks).
 
+## Concurrency schedule (from Nov 29, approved by Mason)
+
+- **6 trials at once from 23:00 to 08:00 ET, 2 otherwise** (`pivot/concurrency_now.sh`).
+- `pivot/run_plan.sh` runs each cell (model × arm) in chunks of up to 10 tasks, one
+  Harbor job per chunk, reading the schedule before each chunk. The switch happens
+  within one chunk (about 10–25 min) of 23:00 and 08:00; no running job is touched.
+- It never uses `harbor job resume`: it counts the scored trials each task already
+  has across every job of the cell and starts a new job for what's missing.
+- Each trial's concurrency is its job's `n_concurrent_trials` (12 for trials started
+  before the 11:10 throttle), and `analyze_pivot.py` reports agent seconds per level.
+
 ## Disk space
 
 Harbor deletes each trial's container (`environment.delete = true`) but keeps the image

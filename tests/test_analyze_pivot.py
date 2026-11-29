@@ -170,9 +170,11 @@ def test_kill_stalled_parses_ps_elapsed_time() -> None:
     assert module.elapsed_seconds("2-03:04:05") == 2 * 86400 + 3 * 3600 + 4 * 60 + 5
 
 
-def test_concurrency_comes_from_the_trial_start_time() -> None:
-    assert ap.concurrency_at("2026-11-29T03:02:37Z") == 12
-    assert ap.concurrency_at("2026-11-29T17:00:00Z") == 2
+def test_concurrency_is_twelve_before_the_throttle_then_the_jobs_own_setting() -> None:
+    # Before Nov 29 16:10 UTC two 6-trial streams ran at once; after it, one job at a time.
+    assert ap.concurrency_at("2026-11-29T03:02:37Z", job_concurrency=6) == 12
+    assert ap.concurrency_at("2026-11-29T17:00:00Z", job_concurrency=2) == 2
+    assert ap.concurrency_at("2026-11-30T04:00:00Z", job_concurrency=6) == 6
 
 
 def test_agent_time_is_reported_per_concurrency_setting() -> None:

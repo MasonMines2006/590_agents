@@ -35,7 +35,7 @@ Z_95 = 1.959964  # two-sided 95% normal quantile
 # Trials were run 12 at a time until the laptop was throttled to 2 at a time
 # (Nov 29, ~11:10 EST = 16:10 UTC). Time per run depends on this; accuracy doesn't.
 THROTTLE_UTC = "2026-11-29T16:10:00+00:00"
-CONCURRENCY_BEFORE, CONCURRENCY_AFTER = 12, 2
+CONCURRENCY_BEFORE = 12
 # Harbor exceptions that come from Docker or the network, never from the model.
 # Trials that end with one are counted and reported, but left out of accuracy.
 INFRA_EXCEPTIONS = {
@@ -116,13 +116,18 @@ class Trial:
     concurrency: int = 0
 
 
-def concurrency_at(started_at: str) -> int:
-    """How many trials ran at once when a trial started (see THROTTLE_UTC)."""
+def concurrency_at(started_at: str, job_concurrency: int) -> int:
+    """How many trials ran at once when a trial started.
+
+    Before THROTTLE_UTC two jobs (one per model) ran side by side, 12 trials in total.
+    After it jobs ran one at a time, so the job's own n_concurrent_trials is the total
+    (2 by day, 6 overnight; see pivot/concurrency_now.sh).
+    """
     from datetime import datetime
 
     start = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
     switch = datetime.fromisoformat(THROTTLE_UTC)
-    return CONCURRENCY_BEFORE if start < switch else CONCURRENCY_AFTER
+    return CONCURRENCY_BEFORE if start < switch else job_concurrency
 
 
 def first_number(text: str) -> float | None:
@@ -196,6 +201,15 @@ def seconds_between(block: object) -> float:
     return (end - start).total_seconds()
 
 
+def job_concurrency(job_dir: str) -> int:
+    """The n_concurrent_trials a Harbor job was started with."""
+    try:
+        config = json.loads((Path(job_dir) / "config.json").read_text())
+    except (OSError, ValueError):
+        return 0
+    return int(config.get("n_concurrent_trials") or 0)
+
+
 def load_trials(job_glob: str, tasks: dict[str, Task]) -> list[Trial]:
     trials: list[Trial] = []
     for job_dir in sorted(glob.glob(job_glob)):
@@ -215,7 +229,9 @@ def load_trials(job_glob: str, tasks: dict[str, Task]) -> list[Trial]:
                 reward=float(rewards.get("reward", 0.0)),
                 exception=str((result.get("exception_info") or {}).get("exception_type", "")),
                 agent_seconds=seconds_between(result.get("agent_execution")),
-                concurrency=concurrency_at(str(result.get("started_at") or THROTTLE_UTC)),
+                concurrency=concurrency_at(
+                    str(result.get("started_at") or THROTTLE_UTC), job_concurrency(job_dir)
+                ),
                 trial_seconds=seconds_between(result),
             )
             agent_result = result.get("agent_result") or {}
