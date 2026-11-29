@@ -1,4 +1,12 @@
-.PHONY: setup check test smoke sandbox clean
+.PHONY: setup check test smoke sandbox clean pivot-dev pivot-final pivot-runs
+
+# ---- PIVOT (COMP 590H final project) -------------------------------------
+# Live runs cost model quota. Each model runs as its own stream at the same time.
+# Override per run, e.g.: make pivot-dev TRIALS=3 CONCURRENCY=6
+TRIALS ?= 3
+FINAL_TRIALS ?= 5
+CONCURRENCY ?= 6
+PIVOT_ARMS = pivot_a1 pivot_b pivot_a0 pivot_a2
 
 setup:
 	uv sync --locked
@@ -40,3 +48,27 @@ clean:
 	rm -rf .pytest_cache .ruff_cache htmlcov build dist
 	rm -f .coverage .coverage.*
 	find src tests -type d \( -name __pycache__ -o -name '*.egg-info' \) -prune -exec rm -rf {} +
+
+# PIVOT dev set: both models at once, every arm; then the metrics and an estimate
+# of the held-out run (tokens and wall time) at FINAL_TRIALS.
+pivot-dev:
+	TRIALS=$(TRIALS) CONCURRENCY=$(CONCURRENCY) pivot/run_matrix.sh dev gpt-5.6-luna $(PIVOT_ARMS) & \
+	TRIALS=$(TRIALS) CONCURRENCY=$(CONCURRENCY) pivot/run_matrix.sh dev gpt-5.6-terra $(PIVOT_ARMS); \
+	wait
+	python3 pivot/analyze_pivot.py dev
+	python3 pivot/estimate.py --trials $(FINAL_TRIALS) --concurrency $$(( 2 * $(CONCURRENCY) ))
+
+# PIVOT held-out set. Freeze first (git tag pivot-final-v1): run_arms.sh refuses
+# the final set unless HEAD is a clean pivot-final-* tag.
+pivot-final:
+	TRIALS=$(FINAL_TRIALS) CONCURRENCY=$(CONCURRENCY) pivot/run_matrix.sh final gpt-5.6-luna $(PIVOT_ARMS) & \
+	TRIALS=$(FINAL_TRIALS) CONCURRENCY=$(CONCURRENCY) pivot/run_matrix.sh final gpt-5.6-terra $(PIVOT_ARMS); \
+	wait
+	python3 pivot/analyze_pivot.py final
+	python3 pivot/build_assets.py
+
+# The whole live sequence in one command: dev, freeze (tag), held-out.
+pivot-runs: pivot-dev
+	git diff --quiet && git diff --cached --quiet || (echo "commit everything first" && exit 1)
+	git tag pivot-final-v1
+	$(MAKE) pivot-final
