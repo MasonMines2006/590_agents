@@ -39,6 +39,17 @@ slept. In a healthy run those are model failures and are **not** rerun.
 - To save time at 2-at-a-time, dev arms A0 and A2 ran on the stratified 20-task
   `pivot/dev_subset.txt` (A1 and B ran on all 54 dev tasks).
 
+## Disk space
+
+Harbor deletes each trial's container (`environment.delete = true`) but keeps the image
+it built (`pivot-<set>-<task>__<id>__env-main`). `pivot/prune_images.sh` removes only
+images named `pivot-*`, with plain `docker rmi` (no `-f`), so images that running trials
+use are skipped and other projects' images (`cora-*`, `postgres`, …) are never listed.
+The watchdog runs it every 10 minutes. These images share almost every layer with
+`python:3.12-slim`, so each one costs only a few MB: the first cleanup (Nov 29) removed
+20 images and freed about 30 MB. PIVOT leaves no volumes. Docker's other ~13 GB of
+images belongs to other projects.
+
 ## Image builds
 
 Each trial builds its task image (`python:3.12-slim` + `pytest`) under a trial-unique

@@ -20,6 +20,9 @@ while true; do
   sleep 60
   # Stall guard: kill compose processes stuck for over 20 minutes (logged to STALLS.txt).
   python3 "$REPO/pivot/kill_stalled.py" "$SET" --minutes 20 >&2 || true
+  # Disk: remove finished trials' pivot-* images every 10 minutes (prune_images.sh).
+  MINUTES=$(( ${MINUTES:-0} + 1 ))
+  [ $(( MINUTES % 10 )) -eq 0 ] && "$REPO/pivot/prune_images.sh" || true
   HIT="$(grep -lE "$PATTERN" "$JOBS"/"$SET"-*/*/agent/stderr.txt 2>/dev/null | head -1)"
   if [ -n "$HIT" ]; then
     {
