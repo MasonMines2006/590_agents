@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIVOT · COMP 590H final talk</title>
+<!--
+  PIVOT talk deck: one self-contained file, no network needed.
+  Keys:  → / Space / click = next step   ← = back   Home/End
+         N = presenter view (notes, next slide, timer)   M = toggle motion
+  Data:  the <script id="pivot-data"> block below is written by pivot/build_assets.py
+         from pivot/results/*_summary.json. "placeholder": true stamps result slides.
+-->
+<style>
+:root{
+  --ink:#0f172a; --ink2:#334155; --mute:#64748b; --faint:#94a3b8; --line:#e2e8f0; --wash:#f8fafc;
+  --surface:#fcfcfb;
+  --a0:#2a78d6; --a1:#eb6834; --a2:#1baf7a; --b:#6250d6;
+  --good:#008300; --bad:#e34948; --target:#0f172a;
+  --steam:#e0e7ff;
+  --display:"Big Shoulders Display","Avenir Next Condensed","Helvetica Neue Condensed","Arial Narrow",sans-serif;
+  --body:"Instrument Sans","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"Martian Mono","SF Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0b1020;color:var(--ink);font-family:var(--body);display:grid;place-items:center;overflow:hidden}
+#stage{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;container-type:inline-size;
+  background:var(--surface);overflow:hidden;user-select:none;cursor:pointer}
+.slide{position:absolute;inset:0;padding:4cqw 5cqw;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.eyebrow{font-family:var(--mono);font-size:.95cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--b);
+  display:flex;gap:1cqw;align-items:center}
+.eyebrow .who{color:var(--faint)}
+h1{font-family:var(--display);font-weight:800;font-size:4.6cqw;line-height:.95;margin:.6cqw 0 0;letter-spacing:.005em}
+h1 em{font-style:normal;color:var(--b)}
+.viz{flex:1;min-height:0;position:relative;margin-top:1.6cqw}
+.viz svg{width:100%;height:100%;display:block;overflow:visible}
+.foot{position:absolute;left:5cqw;right:5cqw;bottom:1.6cqw;display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:.75cqw;color:var(--faint);letter-spacing:.08em}
+#progress{position:absolute;left:0;bottom:0;height:.25cqw;background:var(--b);transition:width .4s ease;z-index:5}
+.stamp{position:absolute;right:4cqw;top:3.2cqw;z-index:4;font-family:var(--mono);font-size:.9cqw;letter-spacing:.12em;
+  color:var(--bad);border:.15cqw solid var(--bad);padding:.35cqw .8cqw;border-radius:.4cqw;transform:rotate(4deg);
+  background:#fff8;display:none}
+body.placeholder .slide[data-results] .stamp{display:block}
+.label{font-family:var(--mono);font-size:1cqw;fill:var(--mute);letter-spacing:.06em}
+.label-ink{font-family:var(--mono);font-size:1.1cqw;fill:var(--ink)}
+.big{font-family:var(--display);font-weight:800;fill:var(--ink)}
+/* Steps revealed by clicks */
+.step{opacity:0;transform:translateY(.8cqw);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.3,1)}
+.step.in{opacity:1;transform:none}
+svg .step{transform:translateY(8px)}
+svg .step.in{transform:none}
+
+/* ---------- title ---------- */
+.title-wrap{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:0 5cqw}
+.title-wrap .t1{font-family:var(--display);font-weight:800;font-size:13cqw;line-height:.8;letter-spacing:-.01em;color:var(--ink)}
+.title-wrap .t1 span{color:var(--b)}
+.title-wrap .t2{font-family:var(--mono);font-size:1.15cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:1.4cqw}
+.title-wrap .t3{font-size:1.5cqw;color:var(--ink2);margin-top:2.4cqw}
+.title-wrap .t3 b{color:var(--ink)}
+
+/* ---------- question card morph ---------- */
+.qcard{position:absolute;width:30cqw;padding:1.4cqw 1.6cqw;background:#fff;border:1px solid var(--line);border-radius:1cqw;
+  box-shadow:0 .6cqw 1.6cqw rgba(15,23,42,.08);font-size:1.25cqw;line-height:1.4;color:var(--ink2);
+  transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s ease}
+.qcard .tag{font-family:var(--mono);font-size:.8cqw;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-bottom:.5cqw}
+.qcard .num{font-family:var(--mono);font-weight:600;color:var(--b);display:inline-block;min-width:3.2cqw;text-align:center;
+  border-bottom:.12cqw solid var(--steam)}
+.qcard .key{margin-top:.8cqw;font-family:var(--mono);font-size:1.05cqw;color:var(--ink)}
+.qcard .key s{color:var(--bad)}
+.qcard.parent{left:50%;top:50%;transform:translate(-50%,-50%);z-index:3}
+.qcard.parent.moved{transform:translate(-50%,-50%) translateX(-29cqw) scale(.92)}
+.qcard.child{left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.6);z-index:2;width:25cqw;font-size:1.05cqw}
+
+/* ---------- ladder ---------- */
+.rung{position:absolute;left:8cqw;width:74cqw;height:7.2cqw;display:flex;align-items:center;gap:2cqw;padding:0 2cqw;
+  border-radius:1cqw;background:#fff;border:1px solid var(--line)}
+.rung .arm{font-family:var(--display);font-weight:800;font-size:4cqw;width:6cqw;color:#fff;border-radius:.7cqw;text-align:center;line-height:1.3}
+.rung .what{font-size:1.6cqw;color:var(--ink)}
+.rung .chips{margin-left:auto;display:flex;gap:.6cqw}
+.chip{font-family:var(--mono);font-size:.9cqw;padding:.35cqw .7cqw;border-radius:2cqw;background:var(--wash);border:1px solid var(--line);color:var(--ink2)}
+.chip.new{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- trace replay ---------- */
+.term{position:absolute;inset:0 18cqw 0 0;background:#0b1020;border-radius:1cqw;padding:1.6cqw 2cqw;overflow:hidden;
+  font-family:var(--mono);font-size:1.02cqw;line-height:1.55;color:#cbd5e1}
+.term .line{white-space:pre-wrap;word-break:break-word;margin:0 0 .5cqw}
+.term .who{display:inline-block;width:8.5cqw;color:#64748b}
+.term .call{color:#c4b5fd}.term .out{color:#94a3b8}.term .ok{color:#86efac}.term .q{color:#f8fafc}
+.term .cursor{display:inline-block;width:.6cqw;height:1.1cqw;background:#c4b5fd;vertical-align:-.15cqw;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.side{position:absolute;right:0;top:0;width:16cqw;display:grid;gap:1.2cqw}
+.side .k{font-family:var(--mono);font-size:.85cqw;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+.side .v{font-family:var(--display);font-weight:800;font-size:3.6cqw;line-height:1}
+
+/* ---------- hero number ---------- */
+.hero{position:absolute;inset:0;display:grid;grid-template-columns:1.3fr 1fr;align-items:center}
+.hero .n{font-family:var(--display);font-weight:800;font-size:21cqw;line-height:.8;color:var(--b);letter-spacing:-.02em}
+.hero .n small{font-size:.4em;color:var(--ink)}
+.hero .cap{font-size:1.6cqw;color:var(--ink2);margin-top:1cqw}
+.hero .cmp{display:grid;gap:1.4cqw}
+.hero .cmp .row{display:grid;grid-template-columns:9cqw 1fr;align-items:baseline;gap:1cqw}
+.hero .cmp .k{font-family:var(--mono);font-size:1cqw;color:var(--mute)}
+.hero .cmp .v{font-family:var(--display);font-weight:800;font-size:4.4cqw;line-height:1}
+
+/* ---------- small icon tiles ---------- */
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;align-items:center}
+.tile{background:#fff;border:1px solid var(--line);border-radius:1.2cqw;padding:2cqw 1.6cqw;text-align:center;height:24cqw;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw}
+.tile svg{width:9cqw;height:9cqw}
+.tile .t{font-family:var(--display);font-weight:800;font-size:2.4cqw;line-height:1}
+.tile .s{font-family:var(--mono);font-size:.9cqw;color:var(--mute)}
+
+/* ---------- presenter view ---------- */
+#presenter{display:none}
+body.presenter{place-items:stretch;background:#111827}
+body.presenter #presenter{display:grid;position:fixed;inset:0;grid-template-columns:62vw 1fr;grid-template-rows:auto 1fr;gap:1.4vw;padding:1.4vw;
+  color:#e5e7eb;font-family:var(--body);pointer-events:none}
+body.presenter #stage{position:fixed;left:1.4vw;top:4.6vw;width:62vw;z-index:10}
+#presenter .bar{grid-column:1/3;display:flex;gap:2vw;align-items:baseline;font-family:var(--mono);font-size:1.1vw;color:#9ca3af}
+#presenter .bar b{color:#fff;font-size:1.8vw}
+#presenter .notes{grid-column:2;grid-row:2;overflow:auto;font-size:1.25vw;line-height:1.5;pointer-events:auto}
+#presenter .notes .who{font-family:var(--mono);font-size:.9vw;letter-spacing:.12em;color:#a5b4fc;text-transform:uppercase;margin-top:1vw}
+#presenter .next{font-family:var(--mono);font-size:1vw;color:#9ca3af;margin-top:1.6vw}
+aside.notes{display:none}
+
+/* ---------- reduced motion: show every final state, no movement ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body.still *,body.still *::before,body.still *::after{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<div id="stage" aria-live="polite">
+
+<!-- 1 · TITLE ============================================================ -->
+<section class="slide" data-title="PIVOT">
+  <svg class="viz" id="dome-title" viewBox="0 0 800 450" style="position:absolute;inset:0;margin:0;width:100%;height:100%" aria-hidden="true"></svg>
+  <div class="title-wrap">
+    <div>
+      <div class="t1">PIV<span>O</span>T</div>
+      <div class="t2">Physics-Informed Verification Of Tool-use</div>
+      <div class="t3"><b>Mason Mines</b> · <b>Yewon Song</b><br>COMP 590H · Fall 2026</div>
+    </div>
+  </div>
+  <aside class="notes" data-who="Mason">Hi, we're Mason and Yewon. PIVOT asks one narrow question: when a small model has to answer nuclear-plant steam questions, does handing it a real steam-table tool help, and what does that cost? (≈15 s)</aside>
+</section>
+
+<!-- 2 · VARIANTS ========================================================= -->
+<section class="slide" data-title="Variants">
+  <div class="eyebrow">01 · the finding that motivated us</div>
+  <h1>Change the numbers. <em>Recompute</em> the key.</h1>
+  <div class="viz" id="morph">
+    <div class="qcard parent" id="parent-card">
+      <div class="tag">NRC GFE · P1275 · printed key</div>
+      For steam at <span class="num">230</span> psia and <span class="num">900</span>°F, what is the approximate amount of superheat?
+      <div class="key">key: <span id="parent-key">506 °F (C)</span></div>
+    </div>
+  </div>
+  <aside class="notes" data-who="Mason">This is a real question from the NRC's Generic Fundamentals Exam, the test every US reactor operator takes. Our generator keeps the question but draws new numbers with a seed and recomputes the key with physics code, never an LLM. A model that remembers "506" from the public bank now gets it wrong: we call that a stale key. 54 dev and 54 held-out variants from 29 templates. (≈30 s)</aside>
+</section>
+
+<!-- 3 · QUESTION ========================================================= -->
+<section class="slide" data-title="Question">
+  <div class="eyebrow">02 · research question</div>
+  <h1>Does a steam tool close the gap?</h1>
+  <div class="viz"><svg id="question-viz" viewBox="0 0 1000 420" role="img" aria-label="Hypothesis: the tool lifts the smaller model more, toward a 95 percent target"></svg></div>
+  <aside class="notes" data-who="Mason">Question: does a typed IAPWS-IF97 steam-property tool raise accuracy on these variants, for a smaller and a larger model of the same family, and at what token and time cost? Hypothesis: the gain is biggest for the smaller model, because its errors are property lookups and arithmetic, the error class PAL (Gao et al. 2023) and Goodell et al. (2025) removed by moving computation into code. Target: 95% with the tool, the bar a regulator would want. (≈30 s)</aside>
+</section>
+
+<!-- 4 · BASELINE ========================================================= -->
+<section class="slide" data-title="Baseline" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">03 · baseline (dev set)</div>
+  <h1>Baseline: shell, no steam data</h1>
+  <div class="viz"><div class="hero" id="baseline-hero"></div></div>
+  <aside class="notes" data-who="Mason">Baseline is arm A1, our merged harness as it was: a shell with Python but no steam data. On the 54 dev questions, three trials each: <span data-fill="baseline_sentence">…</span> That's well short of 95%, which is the gap we tried to close. (≈30 s)</aside>
+</section>
+
+<!-- 5 · HARNESS MERGE ==================================================== -->
+<section class="slide" data-title="Harness">
+  <div class="eyebrow">04 · harness choice <span class="who">· Yewon</span></div>
+  <h1>Two harnesses, <em>one</em> agent</h1>
+  <div class="viz"><svg id="merge-viz" viewBox="0 0 1000 420" role="img" aria-label="Mason's harness and Yewon's harness merge into one"></svg></div>
+  <aside class="notes" data-who="Yewon">We each had a harness. Mason's had multi-tool dispatch, Harbor tracing and skills. Mine had the safer basics: a shell that keeps the end of long output, a whole-run time limit, a per-call token cap, status checks and secret redaction. We kept Mason's as the base and merged my pieces in, so every arm shares one loop and only the tools change. (≈40 s)</aside>
+</section>
+
+<!-- 6 · LADDER =========================================================== -->
+<section class="slide" data-title="Arms">
+  <div class="eyebrow">05 · what we changed <span class="who">· Yewon</span></div>
+  <h1>Four arms, one change each</h1>
+  <div class="viz" id="ladder"></div>
+  <aside class="notes" data-who="Yewon">Four arms, same build. A0 is closed book: it can only submit. A1 adds the shell. A2 adds printed steam tables, what an exam candidate is handed. B is A1 plus PIPE, our typed steam_properties function with pint units and clear range errors, plus a one-page skill doc, after Hsieh et al. on tool documentation. B is built on A1, so B versus A1 isolates the tool. (≈45 s)</aside>
+</section>
+
+<!-- 7 · TWO LIBRARIES ==================================================== -->
+<section class="slide" data-title="Two libraries" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">06 · how we score <span class="who">· Yewon</span></div>
+  <h1>The tool never grades itself</h1>
+  <div class="viz"><svg id="libs-viz" viewBox="0 0 1000 420" role="img" aria-label="The tool uses IF97, the grader uses IAPWS-95; their gap is far inside the 1 percent tolerance"></svg></div>
+  <aside class="notes" data-who="Yewon">If the tool and the grader were the same code, B would be graded against itself. So the tool uses IF97, the industrial formulation, and the grader uses IAPWS-95 through CoolProp, the scientific one. Free numeric answers, graded at 1% with a small absolute floor, no LLM judge. <span data-fill="gap_sentence">…</span> (≈35 s)</aside>
+</section>
+
+<!-- 8 · LEAK CHECK ======================================================= -->
+<section class="slide" data-title="Leak check" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">07 · keeping arms honest <span class="who">· Yewon</span></div>
+  <h1>Arms A0–A2 can't import steam</h1>
+  <div class="viz"><svg id="leak-viz" viewBox="0 0 1000 420" role="img" aria-label="Only arm B's container has the steam library; every run checks this"></svg></div>
+  <aside class="notes" data-who="Yewon">The easy way to fool yourself: arm A quietly imports the steam library through the agent's own Python. Only B's container installs it; the A shells run without the agent's virtualenv and refuse pip, uv and downloads; and every run records whether its shell could import any steam library. <span data-fill="leak_sentence">…</span> (≈30 s)</aside>
+</section>
+
+<!-- 9 · TRACE ============================================================ -->
+<section class="slide" data-title="Trace" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">08 · one run, replayed <span class="who">· Yewon</span></div>
+  <h1 id="trace-title">One run, step by step</h1>
+  <div class="viz">
+    <div class="term" id="term"></div>
+    <div class="side" id="trace-side"></div>
+  </div>
+  <aside class="notes" data-who="Yewon"><span data-fill="trace_notes">Walk through the trace: the question, the tool calls, the submission.</span> (≈60 s)</aside>
+</section>
+
+<!-- 10 · BUDGET ========================================================== -->
+<section class="slide" data-title="Budget" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">09 · controlled comparison <span class="who">· Yewon</span></div>
+  <h1>Same budget, every arm</h1>
+  <div class="viz"><svg id="budget-viz" viewBox="0 0 1000 420" role="img" aria-label="Fixed budget: 15 turns, 8,192 output tokens per call, 300 seconds"></svg></div>
+  <aside class="notes" data-who="Yewon">Every arm gets the same budget: 15 model turns, 8,192 output tokens per call, a 600-second run limit and a 300-second Harbor timeout. Two models from one family. Dev set for building, a held-out final set run once on frozen, tagged code. <span data-fill="runs_sentence">…</span> Every run's result is kept. (≈30 s)</aside>
+</section>
+
+<!-- 11 · HEADLINE ======================================================== -->
+<section class="slide" data-title="Headline" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">10 · results · held-out set</div>
+  <h1 id="headline-title">The tool's headline number</h1>
+  <div class="viz"><div class="hero" id="headline-hero"></div></div>
+  <aside class="notes" data-who="Mason"><span data-fill="headline_notes">Headline result.</span> (≈30 s)</aside>
+</section>
+
+<!-- 12 · ACCURACY BARS =================================================== -->
+<section class="slide" data-title="Accuracy" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">11 · accuracy, held-out · Wilson 95% intervals</div>
+  <h1>Accuracy by arm and model</h1>
+  <div class="viz"><svg id="bars-viz" viewBox="0 0 1000 430" role="img" aria-label="Accuracy by arm for each model with 95 percent intervals and the 95 percent target"></svg></div>
+  <aside class="notes" data-who="Mason"><span data-fill="bars_notes">Read the bars left to right.</span> (≈60 s)</aside>
+</section>
+
+<!-- 13 · LOST / GAINED =================================================== -->
+<section class="slide" data-title="Lost and gained" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">12 · item by item, A1 → B</div>
+  <h1>Tools aren't purely additive</h1>
+  <div class="viz"><svg id="flow-viz" viewBox="0 0 1000 430" role="img" aria-label="Questions gained and lost when moving from arm A1 to arm B"></svg></div>
+  <aside class="notes" data-who="Mason"><span data-fill="flow_notes">Each dot is one question.</span> (≈45 s)</aside>
+</section>
+
+<!-- 14 · COST ============================================================ -->
+<section class="slide" data-title="Cost" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">13 · what it costs</div>
+  <h1>Fewer tokens per right answer</h1>
+  <div class="viz"><svg id="cost-viz" viewBox="0 0 1000 430" role="img" aria-label="Accuracy against tokens per run, for each arm and model"></svg></div>
+  <aside class="notes" data-who="Mason"><span data-fill="cost_notes">Cost per arm.</span> (≈45 s)</aside>
+</section>
+
+<!-- 15 · ERRORS ========================================================== -->
+<section class="slide" data-title="Errors" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">14 · where it still fails <span class="who">· Yewon</span></div>
+  <h1>What the misses look like</h1>
+  <div class="viz"><svg id="errors-viz" viewBox="0 0 1000 430" role="img" aria-label="Error codes for wrong answers by arm"></svg></div>
+  <aside class="notes" data-who="Yewon"><span data-fill="errors_notes">Error breakdown.</span> (≈40 s)</aside>
+</section>
+
+<!-- 16 · TARGET ========================================================== -->
+<section class="slide" data-title="Target" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">15 · did we hit 95%?</div>
+  <h1 id="target-title">The 95% target</h1>
+  <div class="viz"><svg id="target-viz" viewBox="0 0 1000 420" role="img" aria-label="Arm B accuracy and interval for each model against the 95 percent target"></svg></div>
+  <aside class="notes" data-who="Mason"><span data-fill="target_notes">Target check.</span> (≈30 s)</aside>
+</section>
+
+<!-- 17 · LIMITS ========================================================== -->
+<section class="slide" data-title="Limits">
+  <div class="eyebrow">16 · what we can't claim <span class="who">· Yewon</span></div>
+  <h1>Four honest limits</h1>
+  <div class="viz"><div class="tiles" id="limits"></div></div>
+  <aside class="notes" data-who="Yewon">What we can't claim: one model family; thermodynamics only, 29 templates, so not all of the GFE; three trials per item, so small differences sit inside the intervals; and no ill-posed items in this set, so we couldn't measure missed flags. Also, the tool and A2's tables come from the same IF97 code. (≈30 s)</aside>
+</section>
+
+<!-- 18 · NEXT ============================================================ -->
+<section class="slide" data-title="Next">
+  <div class="eyebrow">17 · next steps</div>
+  <h1>From course pilot to <em>CORA</em></h1>
+  <div class="viz"><svg id="next-viz" viewBox="0 0 1000 400" role="img" aria-label="Path from this course project to the NURETH-22 paper to the CORA tutor"></svg></div>
+  <aside class="notes" data-who="Mason">This was the pilot. Next: the NURETH-22 paper in January with five trials, more models and more GFE topics; then the same tool behind CORA, NC State's reactor tutor, and the grader as a key-checker for CORA's own quizzes. (≈30 s)</aside>
+</section>
+
+<!-- 19 · THANKS ========================================================== -->
+<section class="slide" data-title="Questions">
+  <svg id="dome-end" viewBox="0 0 800 450" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"></svg>
+  <div class="title-wrap"><div>
+    <div class="t1" style="font-size:9cqw">Questions?</div>
+    <div class="t2">Code, tasks, every run's results · writeup on GitHub Pages</div>
+    <div class="t3">Thanks to Kris Jordan and COMP 590H. AI-assisted: see the writeup's disclosure.</div>
+  </div></div>
+  <aside class="notes" data-who="Mason">Thank you. Happy to take questions. The writeup has every number, the trace, and how to rerun it.</aside>
+</section>
+
+<div id="progress"></div>
+<div class="foot"><span>PIVOT · COMP 590H · Mines &amp; Song</span><span id="pageno"></span></div>
+</div>
+
+<div id="presenter">
+  <div class="bar"><span>slide <b id="p-num">1</b> / <span id="p-total"></span></span><span>elapsed <b id="p-time">0:00</b></span><span>target 12:00 (incl. 2:00 Q&amp;A)</span></div>
+  <div class="notes"><div id="p-notes"></div><div class="next" id="p-next"></div></div>
+</div>
+
+<script id="pivot-data" type="application/json">
+{"placeholder": true}
+</script>
+
+<script>
+"use strict";
+// ======================================================================
+// Data: real numbers come from pivot/build_assets.py. Until then a clearly
+// marked placeholder set is used, and every results slide shows a stamp.
+// ======================================================================
+const RAW = JSON.parse(document.getElementById("pivot-data").textContent);
+const PLACEHOLDER = {
+  placeholder: true,
+  models: ["gpt-5.6-luna", "gpt-5.6-terra"],
+  final: {
+    "gpt-5.6-luna|A0": {accuracy: .40, ci95: [.33,.47], mean_total_tokens: 1500, tokens_per_correct: 3750, mean_agent_seconds: 12, errors: {wrong_value: 90}},
+    "gpt-5.6-luna|A1": {accuracy: .60, ci95: [.53,.67], mean_total_tokens: 4000, tokens_per_correct: 6700, mean_agent_seconds: 25, errors: {wrong_value: 60, wrong_unit: 4}},
+    "gpt-5.6-luna|A2": {accuracy: .70, ci95: [.63,.76], mean_total_tokens: 9000, tokens_per_correct: 12800, mean_agent_seconds: 30, errors: {wrong_value: 45}},
+    "gpt-5.6-luna|B":  {accuracy: .90, ci95: [.85,.94], mean_total_tokens: 5000, tokens_per_correct: 5500, mean_agent_seconds: 20, errors: {wrong_value: 15}},
+    "gpt-5.6-terra|A0": {accuracy: .50, ci95: [.43,.57], mean_total_tokens: 1400, tokens_per_correct: 2800, mean_agent_seconds: 11, errors: {wrong_value: 80}},
+    "gpt-5.6-terra|A1": {accuracy: .75, ci95: [.69,.81], mean_total_tokens: 3500, tokens_per_correct: 4700, mean_agent_seconds: 22, errors: {wrong_value: 40}},
+    "gpt-5.6-terra|A2": {accuracy: .80, ci95: [.74,.85], mean_total_tokens: 8000, tokens_per_correct: 10000, mean_agent_seconds: 28, errors: {wrong_value: 30}},
+    "gpt-5.6-terra|B":  {accuracy: .93, ci95: [.89,.96], mean_total_tokens: 4500, tokens_per_correct: 4800, mean_agent_seconds: 19, errors: {wrong_value: 11}}
+  },
+  dev: {"gpt-5.6-luna|A1": {accuracy: .6, ci95: [.52,.67], n: 162}, "gpt-5.6-terra|A1": {accuracy: .75, ci95: [.68,.81], n: 162}},
+  lost_gained: {from: "A1", to: "B", model: "gpt-5.6-luna", tasks: 54, gained: 14, lost: 2, both_right: 30, both_wrong: 8},
+  gap: {max_relative: 0.0004, tasks: 54},
+  leak: {runs: 0, leaky: 0},
+  runs: {dev: 0, final: 0},
+  trace: {title: "One run, step by step", arm: "B", model: "gpt-5.6-luna", reward: 1, tokens: 4475, seconds: 17, steps: [
+    {k: "q", t: "For steam at 310 psia and 630°F, what is the approximate amount of superheat?"},
+    {k: "call", t: "load_skill(\"steam-properties\")"},
+    {k: "out", t: "valid pairs: pressure+temperature, pressure+quality, …"},
+    {k: "call", t: "steam_properties(pressure=310 psia, temperature=630 F)"},
+    {k: "out", t: "phase: superheated vapor · saturation_temperature_F: 420.37"},
+    {k: "call", t: "submit_answer(value=210, unit=\"degF\")"},
+    {k: "ok", t: "graded: 210 vs key 209.63 → correct (±1%)"}]},
+  notes: {}
+};
+const D = RAW.placeholder === false ? RAW : Object.assign({}, PLACEHOLDER, RAW);
+if (D.placeholder) document.body.classList.add("placeholder");
+
+const ARMS = ["A0","A1","A2","B"];
+const ARM_COLOR = {A0:"var(--a0)", A1:"var(--a1)", A2:"var(--a2)", B:"var(--b)"};
+const ARM_NAME = {A0:"closed book", A1:"+ shell", A2:"+ printed tables", B:"+ steam tool"};
+const short = m => m.replace("gpt-5.6-","");
+const pct = (x, d=0) => (100*x).toFixed(d) + "%";
+const fmtK = x => x >= 10000 ? (x/1000).toFixed(0)+"k" : x >= 1000 ? (x/1000).toFixed(1)+"k" : Math.round(x).toString();
+
+// ======================================================================
+// Motion: honour prefers-reduced-motion (and M toggles it for testing).
+// When still, every animation jumps straight to its final frame.
+// ======================================================================
+const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+let still = reduceQuery.matches || new URLSearchParams(location.search).get("motion") === "off";
+function setStill(v){ still = v; document.body.classList.toggle("still", v); }
+setStill(still);
+reduceQuery.addEventListener("change", e => setStill(e.matches));
+const timers = new Set();
+function later(fn, ms){ if (still) { fn(); return; } const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); }
+function clearTimers(){ timers.forEach(clearTimeout); timers.clear(); }
+
+// ---------- tiny SVG helpers ----------
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs={}, parent=null, text=null){
+  const node = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== null) node.textContent = text;
+  if (parent) parent.appendChild(node);
+  return node;
+}
+function clear(node){ while (node.firstChild) node.removeChild(node.firstChild); }
+// Animate a number in a text node from 0 to its value.
+function countUp(node, to, fmt, ms=1400){
+  if (still) { node.textContent = fmt(to); return; }
+  const start = performance.now();
+  function frame(now){
+    const t = Math.min(1, (now - start)/ms), e = 1 - Math.pow(1-t, 3);
+    node.textContent = fmt(to*e);
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+// Grow an SVG attribute (e.g. a bar's height) from a start to an end value.
+function grow(node, attr, from, to, ms=900, delay=0, also=null){
+  if (still) { node.setAttribute(attr, to); if (also) also(1); return; }
+  node.setAttribute(attr, from);
+  later(() => {
+    const start = performance.now();
+    function frame(now){
+      const t = Math.min(1,(now-start)/ms), e = 1 - Math.pow(1-t,3);
+      node.setAttribute(attr, from + (to-from)*e); if (also) also(e);
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }, delay);
+}
+
+// ======================================================================
+// The T-s steam dome: drawn from a small table of saturation points
+// (T in degF, sf and sg in Btu/lbm-R from IF97), used on the title slides.
+// ======================================================================
+const DOME = [[32,0,2.187],[100,.1296,1.9819],[200,.2938,1.7762],[300,.4369,1.6343],[400,.5667,1.5266],
+  [500,.6891,1.4337],[600,.8130,1.3384],[650,.8820,1.2775],[690,.9610,1.2002],[705.1,1.0612,1.0612]];
+function drawDome(svg, opts={}){
+  clear(svg);
+  const x = s => 440 + s*150, y = T => 400 - T*0.37;  // s 0..2.2 Btu/lbm-R, T 32..1000 F
+  const left = DOME.map(([T,sf]) => [x(sf), y(T)]), right = DOME.map(([T,,sg]) => [x(sg), y(T)]).reverse();
+  const pts = [...left, ...right].map(p => p.join(",")).join(" ");
+  const defs = el("defs", {}, svg);
+  const g = el("linearGradient", {id: svg.id+"-g", x1:0, y1:0, x2:0, y2:1}, defs);
+  el("stop", {offset:"0", "stop-color":"#c7d2fe", "stop-opacity":".9"}, g);
+  el("stop", {offset:"1", "stop-color":"#eef2ff", "stop-opacity":".2"}, g);
+  const dome = el("polyline", {points: pts, fill:`url(#${svg.id}-g)`, stroke:"#6250d6", "stroke-width":2.5, "stroke-linejoin":"round", opacity:.9}, svg);
+  const len = 2000;
+  dome.style.strokeDasharray = len; dome.style.strokeDashoffset = still ? 0 : len;
+  if (!still) { dome.style.transition = "stroke-dashoffset 2.4s ease"; requestAnimationFrame(() => requestAnimationFrame(() => dome.style.strokeDashoffset = 0)); }
+  // An isentropic turbine expansion: a vertical drop from superheated steam into the dome.
+  const sx = x(1.62), top = y(900), bottom = y(102);
+  const line = el("line", {x1:sx, y1:top, x2:sx, y2:top, stroke:"#0f172a", "stroke-width":2, "stroke-dasharray":"6 6"}, svg);
+  const dot = el("circle", {cx:sx, cy:top, r:7, fill:"#6250d6", stroke:"#fff", "stroke-width":3}, svg);
+  el("text", {x: sx-14, y: top+4, "text-anchor":"end", class:"label"}, svg, "1000 psia · 900 °F");
+  el("text", {x: sx-14, y: bottom+4, "text-anchor":"end", class:"label"}, svg, "1 psia · x ≈ 0.86");
+  grow(line, "y2", top, bottom, 1800, 900);
+  grow(dot, "cy", top, bottom, 1800, 900);
+  if (opts.axes) {
+    el("line", {x1:440, x2:780, y1:405, y2:405, stroke:"var(--line)"}, svg);
+    el("line", {x1:440, x2:440, y1:405, y2:36, stroke:"var(--line)"}, svg);
+    el("text", {x: 780, y: 425, "text-anchor":"end", class:"label"}, svg, "entropy s →");
+    el("text", {x: 450, y: 30, class:"label"}, svg, "↑ temperature T");
+  }
+}
+
+// ======================================================================
+// Slide builders. Each returns nothing; `steps` lists click-revealed parts.
+// ======================================================================
+const BUILD = {};
+
+BUILD["PIVOT"] = s => drawDome(s.querySelector("#dome-title"), {axes:true});
+BUILD["Questions"] = s => drawDome(s.querySelector("#dome-end"));
+
+// --- 2: a question morphing into seeded variants --------------------------
+const VARIANTS = [["310","630","209.6 °F"],["850","940","414.7 °F"],["650","940","445.1 °F"],["580","800","317.4 °F"]];
+BUILD["Variants"] = s => {
+  const box = s.querySelector("#morph");
+  box.querySelectorAll(".child").forEach(c => c.remove());
+  const parent = s.querySelector("#parent-card");
+  parent.classList.remove("moved");
+  s.querySelector("#parent-key").innerHTML = "506 °F (C)";
+  const nums = parent.querySelectorAll(".num");
+  // Make 4 variant cards that fan out to the right, each with new numbers.
+  const cards = VARIANTS.map(([p,t,key], i) => {
+    const c = document.createElement("div");
+    c.className = "qcard child";
+    c.innerHTML = `<div class="tag">variant · seed 22 · v${i}</div>For steam at <span class="num">${p}</span> psia and <span class="num">${t}</span>°F, what is the approximate amount of superheat?<div class="key">key (IAPWS-95): <b>${key}</b></div>`;
+    box.appendChild(c); return c;
+  });
+  // Roll the parent's numbers like a slot machine, then fan out the variants.
+  let n = 0;
+  const roll = () => { const [p,t] = VARIANTS[n % VARIANTS.length]; nums[0].textContent = p; nums[1].textContent = t; n++; };
+  if (!still) { for (let i = 0; i < 8; i++) later(roll, 300 + i*110); later(() => { nums[0].textContent="230"; nums[1].textContent="900"; }, 300+8*110); }
+  later(() => {
+    parent.classList.add("moved");
+    cards.forEach((c, i) => {
+      const dx = 14, dy = (i - 1.5) * 9.6;
+      later(() => { c.style.opacity = 1; c.style.transform = `translate(-50%,-50%) translate(${dx}cqw,${dy}cqw) scale(1)`; }, i*180);
+    });
+    later(() => { s.querySelector("#parent-key").innerHTML = "<s>506 °F</s> → a model that answers 506 is replaying memory"; }, 1100);
+  }, 1500);
+};
+
+// --- 3: hypothesis picture -------------------------------------------------
+BUILD["Question"] = s => {
+  const svg = s.querySelector("#question-viz"); clear(svg);
+  const y = v => 380 - v*290;  // accuracy 0..1 -> pixels
+  el("line", {x1:80, x2:960, y1:y(.95), y2:y(.95), stroke:"var(--target)", "stroke-width":2, "stroke-dasharray":"8 6"}, svg);
+  el("text", {x:960, y:y(.95)-10, "text-anchor":"end", class:"label-ink"}, svg, "target 95%");
+  const groups = [["smaller model", .55, .92, 250], ["larger model", .72, .94, 690]];
+  groups.forEach(([name, before, after, cx], gi) => {
+    el("text", {x:cx, y:410, "text-anchor":"middle", class:"label-ink"}, svg, name);
+    const b1 = el("rect", {x:cx-110, width:90, y:380, height:0, rx:4, fill:"var(--a1)"}, svg);
+    const b2 = el("rect", {x:cx+20, width:90, y:380, height:0, rx:4, fill:"var(--b)"}, svg);
+    el("text", {x:cx-65, y:y(before)-10, "text-anchor":"middle", class:"label"}, svg, "no tool");
+    el("text", {x:cx+65, y:y(after)-10, "text-anchor":"middle", class:"label"}, svg, "+ tool");
+    grow(b1, "height", 0, 380-y(before), 900, 200 + gi*200, e => b1.setAttribute("y", 380 - (380-y(before))*e));
+    grow(b2, "height", 0, 380-y(after), 900, 700 + gi*200, e => b2.setAttribute("y", 380 - (380-y(after))*e));
+    const gap = el("path", {d:`M${cx-20} ${y(before)} C ${cx} ${y(before)-40}, ${cx+20} ${y(after)-30}, ${cx+40} ${y(after)+4}`, fill:"none", stroke:"var(--ink)", "stroke-width":2, "marker-end":"url(#arrowhead)", opacity:0}, svg);
+    later(() => gap.setAttribute("opacity", 1), 1700 + gi*200);
+    el("text", {x:cx, y:y(Math.max(before,after))-50, "text-anchor":"middle", class:"big", "font-size":gi ? 26 : 40}, svg, gi ? "+ small" : "+ big");
+  });
+  const d = el("defs", {}, svg), m = el("marker", {id:"arrowhead", viewBox:"0 0 10 10", refX:8, refY:5, markerWidth:7, markerHeight:7, orient:"auto"}, d);
+  el("path", {d:"M0 0 L10 5 L0 10 z", fill:"var(--ink)"}, m);
+  el("text", {x:80, y:22, class:"label"}, svg, "HYPOTHESIS (illustration, not data)");
+};
+
+// --- hero blocks (baseline + headline) -----------------------------------
+function hero(box, big, cap, rows){
+  box.innerHTML = `<div><div class="n"><span class="cnt"></span><small>%</small></div><div class="cap">${cap}</div></div><div class="cmp"></div>`;
+  countUp(box.querySelector(".cnt"), big*100, v => v.toFixed(0));
+  const cmp = box.querySelector(".cmp");
+  rows.forEach(([k, v, color], i) => {
+    const r = document.createElement("div"); r.className = "row step";
+    r.innerHTML = `<div class="k">${k}</div><div class="v" style="color:${color}">${v}</div>`;
+    cmp.appendChild(r); later(() => r.classList.add("in"), 900 + i*350);
+  });
+}
+BUILD["Baseline"] = s => {
+  const m = D.models;
+  const a = D.dev[`${m[0]}|A1`], b = D.dev[`${m[1]}|A1`];
+  hero(s.querySelector("#baseline-hero"), a.accuracy,
+    `${short(m[0])} · arm A1 (shell only) · dev set, 95% CI ${pct(a.ci95[0])}–${pct(a.ci95[1])}`,
+    [[short(m[1]) + " · A1", pct(b.accuracy), "var(--a1)"], ["target", "95%", "var(--ink)"], ["gap to close", (95 - 100*a.accuracy).toFixed(0) + " pts", "var(--bad)"]]);
+};
+
+// --- 5: two harnesses merging ----------------------------------------------
+BUILD["Harness"] = s => {
+  const svg = s.querySelector("#merge-viz"); clear(svg);
+  const left = [["Mason", "multi-tool dispatch", "Harbor (ATIF) tracing", "skills", "path checks"], ["Yewon", "shell keeps head + tail", "600 s run limit · token cap", "status checks", "secret redaction"]];
+  left.forEach((items, row) => {
+    const y0 = row ? 250 : 40, color = row ? "var(--a2)" : "var(--a0)";
+    el("text", {x:40, y:y0, class:"label-ink", "font-weight":700}, svg, items[0] + "'s harness");
+    items.slice(1).forEach((t, i) => {
+      const g = el("g", {class:"step"}, svg);
+      el("rect", {x:40, y:y0+14+i*36, width:270, height:28, rx:14, fill:"#fff", stroke:color, "stroke-width":1.5}, g);
+      el("circle", {cx:56, cy:y0+28+i*36, r:5, fill:color}, g);
+      el("text", {x:70, y:y0+33+i*36, class:"label-ink"}, g, t);
+      const path = el("path", {d:`M310 ${y0+28+i*36} C 470 ${y0+28+i*36}, 480 210, 640 210`, fill:"none", stroke:color, "stroke-width":2, opacity:.55}, g);
+      const L = 420; path.style.strokeDasharray = L; path.style.strokeDashoffset = still ? 0 : L;
+      later(() => { g.classList.add("in"); path.style.transition = "stroke-dashoffset 1.1s ease"; path.style.strokeDashoffset = 0; }, 200 + (row*4+i)*160);
+    });
+  });
+  const hub = el("g", {class:"step"}, svg);
+  el("rect", {x:640, y:140, width:320, height:140, rx:18, fill:"var(--ink)"}, hub);
+  el("text", {x:800, y:200, "text-anchor":"middle", class:"big", fill:"#fff", "font-size":34, style:"fill:#fff"}, hub, "one merged harness");
+  el("text", {x:800, y:236, "text-anchor":"middle", class:"label", style:"fill:#c7d2fe"}, hub, "same loop for every arm");
+  later(() => hub.classList.add("in"), 1700);
+};
+
+// --- 6: the ladder ------------------------------------------------------------
+BUILD["Arms"] = s => {
+  const box = s.querySelector("#ladder"); box.innerHTML = "";
+  const rows = [
+    ["A0", "closed book", ["submit_answer"], []],
+    ["A1", "+ a shell with Python", ["submit_answer"], ["shell"]],
+    ["A2", "+ printed steam tables", ["submit_answer","shell"], ["tables/*.txt"]],
+    ["B",  "+ typed steam tool (PIPE)", ["submit_answer","shell"], ["steam_properties","skill doc"]],
+  ];
+  rows.forEach(([arm, what, old, add], i) => {
+    const r = document.createElement("div"); r.className = "rung step";
+    r.style.top = `${(3-i)*8.2}cqw`;
+    r.innerHTML = `<div class="arm" style="background:${ARM_COLOR[arm]}">${arm}</div><div class="what">${what}</div><div class="chips">${old.map(c => `<span class="chip">${c}</span>`).join("")}${add.map(c => `<span class="chip new">${c}</span>`).join("")}</div>`;
+    box.appendChild(r); later(() => r.classList.add("in"), 250 + i*550);
+  });
+};
+
+// --- 7: two libraries ---------------------------------------------------------
+BUILD["Two libraries"] = s => {
+  const svg = s.querySelector("#libs-viz"); clear(svg);
+  const sides = [["THE TOOL", "IAPWS-IF97", "python iapws", "industrial formulation", 80, "var(--b)"], ["THE GRADER", "IAPWS-95", "CoolProp HEOS", "scientific reference", 620, "var(--ink)"]];
+  sides.forEach(([k, name, lib, sub, x, color], i) => {
+    const g = el("g", {class:"step"}, svg);
+    el("rect", {x, y:30, width:300, height:170, rx:16, fill:"#fff", stroke:color, "stroke-width":2}, g);
+    el("text", {x:x+24, y:64, class:"label"}, g, k);
+    el("text", {x:x+24, y:112, class:"big", "font-size":44, style:`fill:${color}`}, g, name);
+    el("text", {x:x+24, y:146, class:"label-ink"}, g, lib);
+    el("text", {x:x+24, y:174, class:"label"}, g, sub);
+    later(() => g.classList.add("in"), 200 + i*400);
+  });
+  el("text", {x:500, y:122, "text-anchor":"middle", class:"big", "font-size":40}, svg, "≠");
+  // A number line: the ±1% grading band, and the largest tool–grader gap inside it.
+  const cx = 500, half = 380, y0 = 330, gap = D.gap.max_relative;
+  const band = el("rect", {x:cx, y:y0-26, width:0, height:52, rx:8, fill:"#dcfce7"}, svg);
+  grow(band, "width", 0, 2*half, 900, 900, e => band.setAttribute("x", cx - half*e));
+  el("line", {x1:cx-half, x2:cx+half, y1:y0, y2:y0, stroke:"var(--faint)"}, svg);
+  el("text", {x:cx-half, y:y0+50, "text-anchor":"middle", class:"label"}, svg, "−1%");
+  el("text", {x:cx+half, y:y0+50, "text-anchor":"middle", class:"label"}, svg, "+1%");
+  el("text", {x:cx, y:y0+50, "text-anchor":"middle", class:"label"}, svg, "grader's key");
+  const gx = cx + half * Math.min(1, gap/0.01);
+  const mark = el("circle", {cx, cy:y0, r:8, fill:"var(--b)", stroke:"#fff", "stroke-width":3}, svg);
+  grow(mark, "cx", cx, gx, 900, 1800);
+  el("text", {x:cx, y:y0-40, "text-anchor":"middle", class:"label-ink"}, svg, `largest IF97 vs IAPWS-95 gap over ${D.gap.tasks} tasks: ${(100*gap).toFixed(3)}%`);
+  el("text", {x:cx, y:262, "text-anchor":"middle", class:"label"}, svg, "grading band: within 1% (or a small absolute floor) of the IAPWS-95 key");
+};
+
+// --- 8: leak check -------------------------------------------------------------
+BUILD["Leak check"] = s => {
+  const svg = s.querySelector("#leak-viz"); clear(svg);
+  ARMS.forEach((arm, i) => {
+    const x = 40 + i*240, g = el("g", {class:"step"}, svg);
+    el("rect", {x, y:40, width:200, height:220, rx:14, fill:"#fff", stroke:"var(--line)", "stroke-width":2}, g);
+    el("rect", {x, y:40, width:200, height:42, rx:14, fill:ARM_COLOR[arm]}, g);
+    el("text", {x:x+100, y:70, "text-anchor":"middle", class:"big", "font-size":26, style:"fill:#fff"}, g, `arm ${arm}`);
+    el("text", {x:x+20, y:116, class:"label"}, g, "container");
+    const has = arm === "B";
+    el("rect", {x:x+20, y:132, width:160, height:44, rx:8, fill: has ? "#ede9fe" : "var(--wash)", stroke: has ? "var(--b)" : "var(--faint)", "stroke-dasharray": has ? "" : "5 5"}, g);
+    el("text", {x:x+100, y:160, "text-anchor":"middle", class:"label-ink"}, g, has ? "iapws + pint" : "no steam library");
+    el("text", {x:x+100, y:220, "text-anchor":"middle", class:"label"}, g, has ? "tool runs in the agent" : "shell: import iapws ✗");
+    later(() => g.classList.add("in"), 200 + i*250);
+  });
+  const t = el("text", {x:500, y:340, "text-anchor":"middle", class:"big", "font-size":56}, svg, "");
+  const L = D.leak;
+  if (still) t.textContent = `${L.leaky} leaky runs of ${L.runs.toLocaleString()}`;
+  else later(() => countUp(t, L.runs, v => `${L.leaky} leaky runs of ${Math.round(v).toLocaleString()}`, 1400), 1300);
+  el("text", {x:500, y:380, "text-anchor":"middle", class:"label"}, svg, "every PIVOT run asks its own shell: can python3 import iapws, CoolProp, pyXSteam, thermo…?");
+};
+
+// --- 9: trace replay ------------------------------------------------------------
+BUILD["Trace"] = s => {
+  const T = D.trace, term = s.querySelector("#term");
+  s.querySelector("#trace-title").textContent = T.title;
+  term.innerHTML = "";
+  const side = s.querySelector("#trace-side");
+  side.innerHTML = [["arm", T.arm, ARM_COLOR[T.arm]], ["model", short(T.model), "var(--ink)"], ["tokens", fmtK(T.tokens), "var(--ink)"], ["agent time", T.seconds + " s", "var(--ink)"], ["result", T.reward ? "correct" : "wrong", T.reward ? "var(--good)" : "var(--bad)"]]
+    .map(([k,v,c]) => `<div><div class="k">${k}</div><div class="v" style="color:${c}">${v}</div></div>`).join("");
+  const label = {q:"question", call:"→ tool", out:"← result", ok:"✓ graded", bad:"✗ graded", think:"· model"};
+  let delay = 300;
+  T.steps.forEach(step => {
+    const line = document.createElement("div"); line.className = "line";
+    line.innerHTML = `<span class="who">${label[step.k] || step.k}</span><span class="${step.k === "bad" ? "call" : step.k}"></span>`;
+    const span = line.lastChild;
+    later(() => {
+      term.appendChild(line);
+      if (still) { span.textContent = step.t; return; }
+      // Type it out: tool calls character by character, results arrive in one go.
+      if (step.k === "call" || step.k === "q") {
+        let i = 0; const cur = document.createElement("span"); cur.className = "cursor"; line.appendChild(cur);
+        const tick = () => { span.textContent = step.t.slice(0, ++i); if (i < step.t.length) later(tick, 18); else cur.remove(); };
+        tick();
+      } else { span.textContent = step.t; }
+    }, delay);
+    delay += (step.k === "call" || step.k === "q") ? 300 + step.t.length*18 : 650;
+  });
+};
+
+// --- 10: budget gauges + run counter ----------------------------------------------
+BUILD["Budget"] = s => {
+  const svg = s.querySelector("#budget-viz"); clear(svg);
+  const gauges = [["15", "model turns"], ["8,192", "output tokens / call"], ["300 s", "Harbor timeout"], ["3", "trials per item"]];
+  gauges.forEach(([v, k], i) => {
+    const cx = 125 + i*250, cy = 150, r = 90, g = el("g", {class:"step"}, svg);
+    el("circle", {cx, cy, r, fill:"none", stroke:"var(--line)", "stroke-width":14}, g);
+    const arc = el("circle", {cx, cy, r, fill:"none", stroke:"var(--b)", "stroke-width":14, "stroke-linecap":"round", transform:`rotate(-90 ${cx} ${cy})`}, g);
+    const C = 2*Math.PI*r; arc.style.strokeDasharray = C; arc.style.strokeDashoffset = still ? 0 : C;
+    el("text", {x:cx, y:cy+14, "text-anchor":"middle", class:"big", "font-size":40}, g, v);
+    el("text", {x:cx, y:cy+r+40, "text-anchor":"middle", class:"label"}, g, k);
+    later(() => { g.classList.add("in"); arc.style.transition = "stroke-dashoffset 1.2s ease"; arc.style.strokeDashoffset = 0; }, 200 + i*250);
+  });
+  const total = (D.runs.dev || 0) + (D.runs.final || 0);
+  const t = el("text", {x:500, y:405, "text-anchor":"middle", class:"label-ink"}, svg, "");
+  const msg = v => `${Math.round(v).toLocaleString()} graded runs · 4 arms × 2 models × 54 questions × 3 trials, on dev and held-out sets`;
+  if (still) t.textContent = msg(total); else later(() => countUp(t, total, msg, 1200), 1200);
+};
+
+// --- 11: the headline ------------------------------------------------------------------
+BUILD["Headline"] = s => {
+  const m = D.models, F = D.final;
+  const lb = F[`${m[0]}|B`], la = F[`${m[0]}|A1`], tb = F[`${m[1]}|B`], ta = F[`${m[1]}|A1`];
+  s.querySelector("#headline-title").textContent = D.headline_title || "The tool's headline number";
+  hero(s.querySelector("#headline-hero"), lb.accuracy,
+    `${short(m[0])} with the steam tool (arm B) · held-out set · 95% CI ${pct(lb.ci95[0])}–${pct(lb.ci95[1])}`,
+    [[`${short(m[0])} · A1`, pct(la.accuracy), "var(--a1)"], [`${short(m[1])} · B`, pct(tb.accuracy), "var(--b)"], [`${short(m[1])} · A1`, pct(ta.accuracy), "var(--a1)"]]);
+};
+
+// --- 12: accuracy bars with Wilson intervals ---------------------------------------------
+BUILD["Accuracy"] = s => {
+  const svg = s.querySelector("#bars-viz"); clear(svg);
+  const top = 30, base = 360, y = v => base - v*(base-top);
+  [0,.25,.5,.75,1].forEach(v => {
+    el("line", {x1:70, x2:980, y1:y(v), y2:y(v), stroke:"var(--line)"}, svg);
+    el("text", {x:60, y:y(v)+4, "text-anchor":"end", class:"label"}, svg, pct(v));
+  });
+  D.models.forEach((model, gi) => {
+    const x0 = 110 + gi*450;
+    el("text", {x:x0+180, y:base+58, "text-anchor":"middle", class:"label-ink", "font-weight":700}, svg, short(model));
+    ARMS.forEach((arm, i) => {
+      const c = D.final[`${model}|${arm}`]; if (!c) return;
+      const x = x0 + i*92, w = 70, h = base - y(c.accuracy);
+      const bar = el("rect", {x, width:w, y:base, height:0, rx:4, fill:ARM_COLOR[arm]}, svg);
+      el("title", {}, bar, `${short(model)} ${arm}: ${pct(c.accuracy,1)} (95% CI ${pct(c.ci95[0],1)}–${pct(c.ci95[1],1)})`);
+      grow(bar, "height", 0, h, 900, 200 + gi*500 + i*140, e => bar.setAttribute("y", base - h*e));
+      const whisk = el("g", {opacity:0}, svg);
+      el("line", {x1:x+w/2, x2:x+w/2, y1:y(c.ci95[0]), y2:y(c.ci95[1]), stroke:"var(--ink)", "stroke-width":2}, whisk);
+      el("line", {x1:x+w/2-10, x2:x+w/2+10, y1:y(c.ci95[1]), y2:y(c.ci95[1]), stroke:"var(--ink)", "stroke-width":2}, whisk);
+      el("line", {x1:x+w/2-10, x2:x+w/2+10, y1:y(c.ci95[0]), y2:y(c.ci95[0]), stroke:"var(--ink)", "stroke-width":2}, whisk);
+      el("text", {x:x+w/2, y:Math.min(y(c.ci95[1]), y(c.accuracy)) - 10, "text-anchor":"middle", class:"label-ink", "font-weight":700}, whisk, pct(c.accuracy));
+      el("text", {x:x+w/2, y:base+24, "text-anchor":"middle", class:"label-ink"}, svg, arm);
+      later(() => { whisk.style.transition = "opacity .5s"; whisk.setAttribute("opacity", 1); }, 1100 + gi*500 + i*140);
+    });
+  });
+  const tl = el("line", {x1:70, x2:70, y1:y(.95), y2:y(.95), stroke:"var(--target)", "stroke-width":2.5, "stroke-dasharray":"9 6"}, svg);
+  grow(tl, "x2", 70, 980, 900, 2300);
+  el("text", {x:980, y:y(.95)-8, "text-anchor":"end", class:"label-ink", "font-weight":700}, svg, "target 95%");
+};
+
+// --- 13: items lost and gained, as flowing dots ------------------------------------------
+BUILD["Lost and gained"] = s => {
+  const svg = s.querySelector("#flow-viz"); clear(svg);
+  const G = D.lost_gained, cols = [190, 810];
+  [["A1", "+ shell", 0], ["B", "+ steam tool", 1]].forEach(([arm, name, i]) => {
+    el("text", {x:cols[i], y:28, "text-anchor":"middle", class:"big", "font-size":34, style:`fill:${ARM_COLOR[arm]}`}, svg, `${arm}`);
+    el("text", {x:cols[i], y:52, "text-anchor":"middle", class:"label"}, svg, name);
+    el("text", {x:cols[i], y:120, "text-anchor":"middle", class:"label"}, svg, "right ↑");
+    el("text", {x:cols[i], y:410, "text-anchor":"middle", class:"label"}, svg, "wrong ↓");
+  });
+  // Every task is one dot. Where it starts (A1) and ends (B) depends on its group.
+  const groups = [["both_right", true, true, "var(--faint)"], ["gained", false, true, "var(--good)"], ["lost", true, false, "var(--bad)"], ["both_wrong", false, false, "var(--faint)"]];
+  const slots = {true: [], false: []};
+  const place = (col, right, k) => { const row = Math.floor(k/8), c = k%8; return [cols[col] - 98 + c*28, right ? 150 + row*26 : 380 - row*26]; };
+  const counters = [{true:0,false:0},{true:0,false:0}];
+  let order = 0;
+  groups.forEach(([key, from, to, color]) => {
+    const count = Array.isArray(G[key]) ? G[key].length : (G[key] || 0);
+    for (let k = 0; k < count; k++) {
+      const [x1, y1] = place(0, from, counters[0][from]++), [x2, y2] = place(1, to, counters[1][to]++);
+      const moving = key === "gained" || key === "lost";
+      const dot = el("circle", {cx:x1, cy:y1, r:9, fill:color, stroke:"#fff", "stroke-width":2}, svg);
+      if (moving) {
+        const trail = el("path", {d:`M${x1} ${y1} C 500 ${y1}, 500 ${y2}, ${x2} ${y2}`, fill:"none", stroke:color, "stroke-width":1.5, opacity:0}, svg);
+        svg.insertBefore(trail, svg.firstChild);
+        const delay = 900 + (order++)*140;
+        later(() => { trail.style.transition = "opacity .6s"; trail.setAttribute("opacity", .35); }, delay);
+        if (still) { dot.setAttribute("cx", x2); dot.setAttribute("cy", y2); }
+        else later(() => {
+          const start = performance.now();
+          (function f(now){ const t = Math.min(1,(now-start)/1300), e = t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+            const mt = 1-e, cx = mt*mt*mt*x1 + 3*mt*mt*e*500 + 3*mt*e*e*500 + e*e*e*x2, cy = mt*mt*mt*y1 + 3*mt*mt*e*y1 + 3*mt*e*e*y2 + e*e*e*y2;
+            dot.setAttribute("cx", cx); dot.setAttribute("cy", cy); if (t < 1) requestAnimationFrame(f); })(start);
+        }, delay);
+      } else {
+        const twin = el("circle", {cx:x2, cy:y2, r:9, fill:color, stroke:"#fff", "stroke-width":2, opacity: still ? 1 : 0}, svg);
+        later(() => { twin.style.transition = "opacity .5s"; twin.setAttribute("opacity", 1); }, 600);
+      }
+    }
+  });
+  const nG = Array.isArray(G.gained) ? G.gained.length : G.gained, nL = Array.isArray(G.lost) ? G.lost.length : G.lost;
+  // Labels sit above and below the flow, never on top of it.
+  el("text", {x:500, y:70, "text-anchor":"middle", class:"big", "font-size":46, style:"fill:var(--good)"}, svg, `+${nG} gained`);
+  el("text", {x:500, y:425, "text-anchor":"middle", class:"big", "font-size":46, style:"fill:var(--bad)"}, svg, `−${nL} lost`);
+  el("text", {x:500, y:26, "text-anchor":"middle", class:"label"}, svg, `${short(G.model)} · majority of 3 trials · ${G.tasks} questions`);
+};
+
+// --- 14: cost: accuracy vs tokens per run -------------------------------------------------
+BUILD["Cost"] = s => {
+  const svg = s.querySelector("#cost-viz"); clear(svg);
+  const cells = Object.entries(D.final);
+  const maxTok = Math.max(...cells.map(([,c]) => c.mean_total_tokens)) * 1.15;
+  const X = t => 90 + t/maxTok*860, Y = v => 380 - v*350;
+  [0,.25,.5,.75,1].forEach(v => { el("line", {x1:90, x2:950, y1:Y(v), y2:Y(v), stroke:"var(--line)"}, svg); el("text", {x:80, y:Y(v)+4, "text-anchor":"end", class:"label"}, svg, pct(v)); });
+  el("text", {x:950, y:414, "text-anchor":"end", class:"label"}, svg, "mean tokens per run →");
+  el("text", {x:90, y:16, class:"label"}, svg, "accuracy ↑ (held-out)");
+  D.models.forEach((model, gi) => {
+    const pts = ARMS.map(a => D.final[`${model}|${a}`]).filter(Boolean);
+    const path = el("path", {d: pts.map((c,i) => `${i ? "L" : "M"}${X(c.mean_total_tokens)} ${Y(c.accuracy)}`).join(" "), fill:"none", stroke: gi ? "var(--ink2)" : "var(--faint)", "stroke-width":2, "stroke-dasharray": gi ? "" : "6 5"}, svg);
+    const L = 2000; path.style.strokeDasharray = gi ? L : "6 5"; if (gi) path.style.strokeDashoffset = still ? 0 : L;
+    later(() => { if (gi) { path.style.transition = "stroke-dashoffset 1.8s ease"; path.style.strokeDashoffset = 0; } }, 300);
+    ARMS.forEach((arm, i) => {
+      const c = D.final[`${model}|${arm}`]; if (!c) return;
+      const g = el("g", {class:"step"}, svg);
+      el("circle", {cx:X(c.mean_total_tokens), cy:Y(c.accuracy), r: 10 + gi*4, fill:ARM_COLOR[arm], stroke:"#fff", "stroke-width":2.5}, g);
+      // Labels: the first model's go below its dots, the second model's above, so they never collide.
+      el("text", {x:X(c.mean_total_tokens) + 16, y:Y(c.accuracy) + (gi ? -12 : 24), class:"label-ink"}, g, `${arm} · ${short(model)}`);
+      el("title", {}, g, `${short(model)} ${arm}: ${pct(c.accuracy,1)}, ${Math.round(c.mean_total_tokens)} tokens/run, ${c.tokens_per_correct ? Math.round(c.tokens_per_correct) : "-"} tokens per correct answer, ${c.mean_agent_seconds.toFixed(1)} s/run`);
+      later(() => g.classList.add("in"), 300 + gi*700 + i*200);
+    });
+  });
+  const m = D.models[0], a1 = D.final[`${m}|A1`], b = D.final[`${m}|B`];
+  if (a1 && b && a1.tokens_per_correct && b.tokens_per_correct) {
+    el("text", {x:950, y:Y(.12), "text-anchor":"end", class:"label-ink"}, svg, `${short(m)} tokens per correct answer: A1 ${fmtK(a1.tokens_per_correct)} → B ${fmtK(b.tokens_per_correct)}`);
+  }
+};
+
+// --- 15: error codes ------------------------------------------------------------------------
+const ERR = [["wrong_value","wrong value","var(--a1)"],["wrong_unit","wrong unit","var(--a0)"],["no_answer","no answer","var(--faint)"],["flagged_wrongly","flagged wrongly","var(--a2)"],["timeout_or_crash","timeout / crash","var(--bad)"]];
+BUILD["Errors"] = s => {
+  const svg = s.querySelector("#errors-viz"); clear(svg);
+  const rows = [];
+  D.models.forEach(m => ARMS.forEach(a => { const c = D.final[`${m}|${a}`]; if (c) rows.push([m, a, c]); }));
+  const maxErr = Math.max(1, ...rows.map(([,,c]) => Object.values(c.errors || {}).reduce((p,q) => p+q, 0)));
+  const X = v => v/maxErr*700;
+  rows.forEach(([m, a, c], i) => {
+    const y = 20 + i*44;
+    el("text", {x:200, y:y+22, "text-anchor":"end", class:"label-ink"}, svg, `${short(m)} · ${a}`);
+    let x = 215;
+    ERR.forEach(([key,, color], j) => {
+      const v = (c.errors || {})[key] || 0; if (!v) return;
+      const w = Math.max(2, X(v) - 2);
+      const r = el("rect", {x, y:y+4, width:0, height:28, rx:4, fill:color}, svg);
+      el("title", {}, r, `${short(m)} ${a}: ${v} ${key.replace(/_/g," ")}`);
+      grow(r, "width", 0, w, 700, 200 + i*90 + j*60);
+      x += X(v);
+    });
+    const total = Object.values(c.errors || {}).reduce((p,q) => p+q, 0);
+    const t = el("text", {x:x+10, y:y+24, class:"label"}, svg, `${total} wrong`);
+    t.style.opacity = still ? 1 : 0; later(() => { t.style.transition = "opacity .5s"; t.style.opacity = 1; }, 900 + i*90);
+  });
+  ERR.forEach(([, name, color], j) => {
+    el("rect", {x:215 + j*150, y:395, width:14, height:14, rx:3, fill:color}, svg);
+    el("text", {x:235 + j*150, y:407, class:"label"}, svg, name);
+  });
+};
+
+// --- 16: target check ---------------------------------------------------------------------------
+BUILD["Target"] = s => {
+  const svg = s.querySelector("#target-viz"); clear(svg);
+  const X = v => 120 + (v - .5)/.5*800;
+  [.5,.6,.7,.8,.9,1].forEach(v => { el("line", {x1:X(v), x2:X(v), y1:60, y2:330, stroke:"var(--line)"}, svg); el("text", {x:X(v), y:355, "text-anchor":"middle", class:"label"}, svg, pct(v)); });
+  const tl = el("line", {x1:X(.95), x2:X(.95), y1:40, y2:40, stroke:"var(--target)", "stroke-width":3, "stroke-dasharray":"9 6"}, svg);
+  grow(tl, "y2", 40, 340, 700, 200);
+  el("text", {x:X(.95), y:30, "text-anchor":"middle", class:"label-ink", "font-weight":700}, svg, "target 95%");
+  D.models.forEach((m, i) => {
+    const c = D.final[`${m}|B`]; if (!c) return;
+    const y = 130 + i*120, g = el("g", {class:"step"}, svg);
+    el("text", {x:100, y:y+6, "text-anchor":"end", class:"label-ink", "font-weight":700}, g, `${short(m)} · B`);
+    el("line", {x1:X(Math.max(.5,c.ci95[0])), x2:X(c.ci95[1]), y1:y, y2:y, stroke:"var(--b)", "stroke-width":10, "stroke-linecap":"round", opacity:.3}, g);
+    el("circle", {cx:X(Math.max(.5,c.accuracy)), cy:y, r:13, fill:"var(--b)", stroke:"#fff", "stroke-width":3}, g);
+    const met = c.accuracy >= .95, sure = c.ci95[0] >= .95;
+    el("text", {x:X(Math.max(.5,c.accuracy)), y:y-24, "text-anchor":"middle", class:"label-ink", "font-weight":700}, g, pct(c.accuracy,1));
+    // The verdict goes under the model name, clear of the target line.
+    el("text", {x:100, y:y+38, "text-anchor":"end", class:"big", "font-size":28, style:`fill:${met ? "var(--good)" : "var(--bad)"}`}, g, sure ? "✓ met" : met ? "≈ met" : "✗ missed");
+    later(() => g.classList.add("in"), 800 + i*500);
+  });
+  el("text", {x:120, y:395, class:"label"}, svg, "dot = accuracy · bar = Wilson 95% interval · held-out set");
+  s.querySelector("#target-title").textContent = D.target_title || "The 95% target";
+};
+
+// --- 17: limits as icon tiles -----------------------------------------------------------------
+BUILD["Limits"] = s => {
+  const box = s.querySelector("#limits"); box.innerHTML = "";
+  const icon = {
+    family: '<svg viewBox="0 0 100 100"><circle cx="35" cy="50" r="18" fill="var(--a0)"/><circle cx="68" cy="50" r="26" fill="var(--b)" opacity=".85"/></svg>',
+    thermo: '<svg viewBox="0 0 100 100"><rect x="42" y="12" width="16" height="56" rx="8" fill="none" stroke="var(--ink)" stroke-width="5"/><circle cx="50" cy="76" r="14" fill="var(--a1)"/><rect x="46" y="40" width="8" height="34" fill="var(--a1)"/></svg>',
+    trials: '<svg viewBox="0 0 100 100"><g fill="var(--a2)"><circle cx="25" cy="50" r="10"/><circle cx="50" cy="50" r="10"/><circle cx="75" cy="50" r="10"/></g><path d="M15 75 H85" stroke="var(--faint)" stroke-width="5" stroke-dasharray="4 6"/></svg>',
+    same: '<svg viewBox="0 0 100 100"><rect x="14" y="22" width="34" height="56" rx="6" fill="#ede9fe" stroke="var(--b)" stroke-width="4"/><rect x="52" y="22" width="34" height="56" rx="6" fill="#d1fae5" stroke="var(--a2)" stroke-width="4"/><text x="50" y="58" text-anchor="middle" font-size="20" font-family="monospace" fill="var(--ink)">=</text></svg>'
+  };
+  [["family","One model family","luna & terra only"],["thermo","Thermo only","29 of the GFE's templates"],["trials","3 trials per item","small gaps sit in the CIs"],["same","Tool = tables' source","both are IF97"]].forEach(([k,t,sub], i) => {
+    const d = document.createElement("div"); d.className = "tile step";
+    d.innerHTML = `${icon[k]}<div class="t">${t}</div><div class="s">${sub}</div>`;
+    box.appendChild(d); later(() => d.classList.add("in"), 200 + i*300);
+  });
+};
+
+// --- 18: next steps path -------------------------------------------------------------------------
+BUILD["Next"] = s => {
+  const svg = s.querySelector("#next-viz"); clear(svg);
+  const stops = [["COMP 590H", "this pilot", "Nov 2026", "var(--a0)"], ["NURETH-22", "full paper · 5 trials, more models", "Jan 31", "var(--b)"], ["CORA", "tool in the tutor · key checker", "2027", "var(--a2)"]];
+  const path = el("path", {d:"M150 200 C 300 60, 400 340, 500 200 S 730 60, 850 200", fill:"none", stroke:"var(--line)", "stroke-width":6, "stroke-linecap":"round"}, svg);
+  const run = el("path", {d:path.getAttribute("d"), fill:"none", stroke:"var(--b)", "stroke-width":6, "stroke-linecap":"round"}, svg);
+  const L = run.getTotalLength ? run.getTotalLength() : 1000; run.style.strokeDasharray = L; run.style.strokeDashoffset = still ? 0 : L;
+  later(() => { run.style.transition = "stroke-dashoffset 2.4s ease"; run.style.strokeDashoffset = 0; }, 200);
+  stops.forEach(([name, sub, when, color], i) => {
+    const x = 150 + i*350, g = el("g", {class:"step"}, svg);
+    el("circle", {cx:x, cy:200, r:26, fill:color, stroke:"#fff", "stroke-width":5}, g);
+    el("text", {x, y:i === 1 ? 285 : 130, "text-anchor":"middle", class:"big", "font-size":40}, g, name);
+    el("text", {x, y:i === 1 ? 312 : 157, "text-anchor":"middle", class:"label-ink"}, g, sub);
+    el("text", {x, y:i === 1 ? 336 : 84, "text-anchor":"middle", class:"label"}, g, when);
+    later(() => g.classList.add("in"), 300 + i*800);
+  });
+};
+
+// ======================================================================
+// Notes that depend on data: filled from D.notes (written by build_assets.py).
+// ======================================================================
+document.querySelectorAll("[data-fill]").forEach(span => {
+  const v = (D.notes || {})[span.dataset.fill]; if (v) span.textContent = v;
+});
+
+// ======================================================================
+// Navigation: keyboard, click, hash; presenter view; progress bar.
+// ======================================================================
+const slides = [...document.querySelectorAll(".slide")];
+let current = -1, startedAt = null;
+function show(i){
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  clearTimers();
+  slides.forEach((s, k) => s.classList.toggle("on", k === i));
+  current = i;
+  const s = slides[i];
+  try { (BUILD[s.dataset.title] || (() => {}))(s); }
+  catch (err) { console.error("slide build failed:", s.dataset.title, err); }
+  document.getElementById("progress").style.width = `${100*(i+1)/slides.length}%`;
+  document.getElementById("pageno").textContent = `${i+1} / ${slides.length}`;
+  if (location.hash !== `#${i+1}`) history.replaceState(null, "", `#${i+1}`);
+  updatePresenter();
+}
+function updatePresenter(){
+  const s = slides[current];
+  document.getElementById("p-num").textContent = current + 1;
+  document.getElementById("p-total").textContent = slides.length;
+  const notes = [...s.querySelectorAll("aside.notes")].map(n => `<div class="who">${n.dataset.who}</div><div>${n.innerHTML}</div>`).join("");
+  document.getElementById("p-notes").innerHTML = notes || "<i>no notes</i>";
+  const next = slides[current + 1];
+  document.getElementById("p-next").textContent = next ? `next: ${next.dataset.title}` : "last slide";
+}
+setInterval(() => {
+  if (!startedAt) return;
+  const sec = Math.floor((Date.now() - startedAt)/1000);
+  document.getElementById("p-time").textContent = `${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;
+}, 500);
+function next(){ if (!startedAt) startedAt = Date.now(); show(current + 1); }
+function prev(){ show(current - 1); }
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (["ArrowRight","PageDown"," ","Enter"].includes(e.key)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft","PageUp","Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+  else if (e.key === "n" || e.key === "N") { document.body.classList.toggle("presenter"); updatePresenter(); }
+  else if (e.key === "m" || e.key === "M") { setStill(!still); show(current); }
+});
+document.getElementById("stage").addEventListener("click", e => { if (e.clientX < innerWidth*0.2) prev(); else next(); });
+window.addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1), 10); if (n && n-1 !== current) show(n-1); });
+show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
