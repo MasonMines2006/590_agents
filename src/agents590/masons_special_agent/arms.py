@@ -1,0 +1,28 @@
+"""No-argument factories for the four PIVOT arms, registered in pyproject.toml.
+
+Harbor picks an arm by agent name (pivot_a0 ... pivot_b). Every arm is the same
+MasonsSpecialAgent class; only the `Arm` passed in differs. See pivot.py.
+"""
+
+from agents590.masons_special_agent.agent import MasonsSpecialAgent
+from agents590.masons_special_agent.pivot import ARMS
+
+
+def pivot_a0() -> MasonsSpecialAgent:
+    """Closed book: submit_answer only."""
+    return MasonsSpecialAgent(arm=ARMS["A0"])
+
+
+def pivot_a1() -> MasonsSpecialAgent:
+    """Shell with python3 (no steam library) + submit_answer."""
+    return MasonsSpecialAgent(arm=ARMS["A1"])
+
+
+def pivot_a2() -> MasonsSpecialAgent:
+    """A1 plus printed steam tables as text files."""
+    return MasonsSpecialAgent(arm=ARMS["A2"])
+
+
+def pivot_b() -> MasonsSpecialAgent:
+    """A1 plus the typed steam_properties tool (PIPE) and its skill doc."""
+    return MasonsSpecialAgent(arm=ARMS["B"])

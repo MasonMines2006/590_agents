@@ -30,6 +30,11 @@ krisj_echo = "agents590.krisj_echo:EchoAgent"
 masons_special_agent = "agents590.masons_special_agent:MasonsSpecialAgent"
 webp_agent = "agents590.webp_agent:WebpAgent"
 lucasdmo_makenomistakes = "agents590.lucasdmo_makenomistakes:MyAgent"
+# PIVOT: the same agent in four tool setups ("arms"); see masons_special_agent/arms.py.
+pivot_a0 = "agents590.masons_special_agent.arms:pivot_a0"
+pivot_a1 = "agents590.masons_special_agent.arms:pivot_a1"
+pivot_a2 = "agents590.masons_special_agent.arms:pivot_a2"
+pivot_b = "agents590.masons_special_agent.arms:pivot_b"
 
 [dependency-groups]
 dev = [

@@ -1,4 +1,8 @@
-"""Mason's coding agent: a Responses API loop with shell and file tools."""
+"""Mason's coding agent: a Responses API loop with shell and file tools.
+
+The same class also runs the four PIVOT arms (see pivot.py): pass an `Arm` and the
+agent swaps its coding tools for that arm's physics-question tools.
+"""
 
 import asyncio
 import contextlib
@@ -15,15 +19,30 @@ from openai.types.responses import (
 )
 
 from agents590.contracts import RunContext
+from agents590.masons_special_agent.pivot import (
+    BASE_PROMPT,
+    PIVOT_ALLOWED_COMMANDS,
+    PIVOT_MAX_TURNS,
+    PIVOT_SKILLS_DIR,
+    STEAM_PROPERTIES_TOOL,
+    SUBMIT_ANSWER_TOOL,
+    SUBMITTED_PREFIX,
+    Arm,
+    pivot_shell_refusal,
+    run_steam_properties,
+    steam_libraries_reachable,
+    submit_answer,
+)
 from agents590.masons_special_agent.policy import (
     READ_ONLY_COMMANDS,
     check_path,
     plan_mode_refusal,
     shell_refusal,
 )
-from agents590.masons_special_agent.redaction import SECRET_ENV_VARS, redact
+from agents590.masons_special_agent.redaction import redact
+from agents590.masons_special_agent.shell_env import shell_environment
 from agents590.masons_special_agent.shell_output import read_bounded
-from agents590.masons_special_agent.skills import load_skill, skills_prompt
+from agents590.masons_special_agent.skills import SKILLS_DIR, load_skill, skills_prompt
 from agents590.masons_special_agent.tracing import RunTracer, configure_logging, logger
 from agents590.provider import UNCOpenAISettings
 
@@ -75,21 +94,8 @@ MAX_DELEGATION_DEPTH = 1
 # A repo's AGENTS.md goes into the system prompt on every model call, so cap it.
 MAX_AGENTS_MD_CHARS = 4_000
 
-# Git opens an editor for commit messages and `rebase --continue`, and a pager
-# for `log`/`diff`. Nobody can type into those here, so the command would hang
-# until the timeout. These settings make git skip both. PYTHONDONTWRITEBYTECODE
-# stops test runs from leaving untracked __pycache__/ folders in the repo.
-NON_INTERACTIVE_ENV = {
-    "GIT_EDITOR": "true",
-    "GIT_PAGER": "cat",
-    "PAGER": "cat",
-    "PYTHONDONTWRITEBYTECODE": "1",
-}
-
-# The agent itself needs the API key, but the commands it runs never do. Removing
-# SECRET_ENV_VARS (defined in redaction.py) from the shell's environment means
-# `python3 -c "import os; ..."` (or a test that prints its environment) cannot
-# leak the key into the transcript.
+# The shell's environment (no API keys, non-interactive git, and for the PIVOT
+# arms no access to the agent's own venv) is built in shell_env.py.
 
 SYSTEM_PROMPT = """You are a careful coding agent working in a repository.
 
@@ -161,12 +167,6 @@ async def stop_process_group(
     await asyncio.gather(*readers, return_exceptions=True)
 
 
-def shell_environment() -> dict[str, str]:
-    """The environment for shell commands: ours, minus secrets, plus non-interactive settings."""
-    inherited = {key: value for key, value in os.environ.items() if key not in SECRET_ENV_VARS}
-    return {**inherited, **NON_INTERACTIVE_ENV}
-
-
 # Offered only to agents that are allowed to delegate (see tool_definitions).
 DELEGATE_TOOL: FunctionToolParam = {
     "type": "function",
@@ -192,9 +192,11 @@ DELEGATE_TOOL: FunctionToolParam = {
 class MasonsSpecialAgent:
     """A model/tool loop with a whitelisted shell, file tools, skills and subagents."""
 
-    def __init__(self, depth: int = 0) -> None:
+    def __init__(self, depth: int = 0, arm: Arm | None = None) -> None:
         # 0 for the agent the CLI starts; each delegate() call adds 1.
         self.depth = depth
+        # None = the normal coding agent. An Arm = one PIVOT tool setup.
+        self.arm = arm
 
     tools: list[FunctionToolParam] = [
         {
@@ -265,8 +267,20 @@ class MasonsSpecialAgent:
         },
     ]
 
+    def tool_named(self, name: str) -> FunctionToolParam:
+        """One of the coding tools above, looked up by name."""
+        return next(tool for tool in self.tools if tool["name"] == name)
+
     def tool_definitions(self) -> list[FunctionToolParam]:
         """The tools this agent offers the model; subagents get no delegate tool."""
+        if self.arm is not None:
+            # A PIVOT arm: only that arm's tools, and never file writes or subagents.
+            arm_tools: list[FunctionToolParam] = []
+            if self.arm.shell:
+                arm_tools.append(self.tool_named("shell"))
+            if self.arm.steam_tool:
+                arm_tools += [STEAM_PROPERTIES_TOOL, self.tool_named("load_skill")]
+            return [*arm_tools, SUBMIT_ANSWER_TOOL]
         if self.depth < MAX_DELEGATION_DEPTH:
             return [*self.tools, DELEGATE_TOOL]
         return self.tools
@@ -280,11 +294,15 @@ class MasonsSpecialAgent:
         cmd: str,
         cwd: Path,
         whitelist: list[str] = ALLOWED_COMMANDS,
+        isolate_python: bool = False,
     ) -> str:
         if not cmd.strip():
             return "[error] Empty command."
         # Checks every program in a pipeline and refuses `;`, `&&`, `$(...)`.
         refusal = shell_refusal(cmd, set(whitelist))
+        # The PIVOT arms also refuse installing or downloading packages.
+        if refusal is None and isolate_python:
+            refusal = pivot_shell_refusal(cmd)
         if refusal is not None:
             return f"[error] {refusal}"
 
@@ -297,7 +315,7 @@ class MasonsSpecialAgent:
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
             cwd=cwd,
-            env=shell_environment(),
+            env=shell_environment(isolate_python=isolate_python),
             start_new_session=True,
         )
         assert proc.stdout is not None and proc.stderr is not None
@@ -388,6 +406,9 @@ class MasonsSpecialAgent:
         # JSON object keys are always strings; the values are checked one by one below.
         args = cast(dict[str, object], parsed)
 
+        if self.arm is not None:
+            return await self.handle_arm_tool_call(action.name, args, context, tracer)
+
         command = args.get("command")
         path = args.get("path")
         content = args.get("content")
@@ -428,6 +449,53 @@ class MasonsSpecialAgent:
         logger.info("unknown tool %s", action.name)
         return f"[error] Unknown tool: {action.name}"
 
+    async def handle_arm_tool_call(
+        self,
+        name: str,
+        args: dict[str, object],
+        context: RunContext,
+        tracer: RunTracer | None,
+    ) -> str:
+        """Run one tool call for a PIVOT arm. Tools the arm doesn't offer are refused."""
+        offered = {tool["name"] for tool in self.tool_definitions()}
+        if name not in offered:
+            logger.info("tool %s refused: not in arm %s", name, self.arm)
+            return f"[error] {name} is not available in this arm."
+        if name == "submit_answer":
+            submission = submit_answer(args, context.cwd)
+            logger.info("submit_answer: %s", submission.message)
+            if submission.ok and tracer is not None:
+                tracer.extra["submitted"] = submission.answer
+            return submission.message
+        if name == "shell":
+            command = args.get("command")
+            if not isinstance(command, str):
+                return "[error] shell needs a 'command' string."
+            return await self.tool_shell(
+                command, cwd=context.cwd, whitelist=PIVOT_ALLOWED_COMMANDS, isolate_python=True
+            )
+        if name == "steam_properties":
+            logger.info("steam_properties %s", json.dumps(args))
+            return run_steam_properties(args)
+        # load_skill: only the PIVOT skills folder (the steam-properties doc).
+        skill = args.get("name")
+        if not isinstance(skill, str):
+            return "[error] load_skill needs a 'name' string."
+        logger.info("load_skill %s", skill)
+        return load_skill(skill, PIVOT_SKILLS_DIR)
+
+    def system_prompt(self, context: RunContext) -> str:
+        """The instructions sent with every model call."""
+        if self.arm is not None:
+            # Identical for every arm except the final, arm-specific paragraph.
+            return BASE_PROMPT + self.arm.help_text()
+        instructions = SYSTEM_PROMPT.format(commands=", ".join(ALLOWED_COMMANDS))
+        instructions += skills_prompt(SKILLS_DIR)
+        instructions += project_conventions(context.cwd)
+        if context.plan_only:
+            instructions += PLAN_MODE_PROMPT.format(commands=", ".join(sorted(READ_ONLY_COMMANDS)))
+        return instructions
+
     async def run(self, instruction: str, context: RunContext) -> str:
         configure_logging()
         UNC_provider = self.provider_settings(context)
@@ -442,12 +510,16 @@ class MasonsSpecialAgent:
         context: RunContext,
     ) -> str:
         """Run the task with a tracer chosen by the caller (run() or tool_delegate())."""
-        instructions = SYSTEM_PROMPT.format(commands=", ".join(ALLOWED_COMMANDS))
-        instructions += skills_prompt()
-        instructions += project_conventions(context.cwd)
-        if context.plan_only:
-            instructions += PLAN_MODE_PROMPT.format(commands=", ".join(sorted(READ_ONLY_COMMANDS)))
+        instructions = self.system_prompt(context)
         tracer.record_instruction(instruction)
+        if self.arm is not None:
+            tracer.extra["arm"] = self.arm.name
+            # The leak check: could this run's shell import a steam library?
+            # Recorded for every PIVOT run, so the analysis can drop leaky runs.
+            reachable = await steam_libraries_reachable(context.cwd)
+            tracer.extra["steam_libraries_reachable"] = reachable
+            if reachable:
+                logger.info("WARNING: the shell can import %s", reachable)
 
         # `finally` runs even if the API call or a tool crashes, so the token
         # totals still reach Harbor for failed runs.
@@ -472,6 +544,7 @@ class MasonsSpecialAgent:
                 )
         except TimeoutError:
             logger.info("stopping: run went over %s seconds", RUN_TIMEOUT_SECONDS)
+            tracer.stop_reason = "time_limit"
             return f"Stopped: the run went over its {RUN_TIMEOUT_SECONDS}-second time limit."
 
     async def model_tool_loop(
@@ -485,7 +558,8 @@ class MasonsSpecialAgent:
         async with UNC_provider.create_async_client() as UNC_client:
             items: list[Any] = [{"role": "user", "content": instruction}]
             # `or` falls back to the default when the flag was not given (None).
-            max_turns = context.max_turns or MAX_LOOPS
+            default_turns = MAX_LOOPS if self.arm is None else PIVOT_MAX_TURNS
+            max_turns = context.max_turns or default_turns
             tool_calls_made = 0
 
             for _turn in range(max_turns):
@@ -508,6 +582,7 @@ class MasonsSpecialAgent:
                 status = UNC_client_response.status
                 if status not in (None, "completed"):
                     logger.info("stopping: model reply status=%s", status)
+                    tracer.stop_reason = "incomplete_reply"
                     return f"Stopped: the model reply did not complete (status={status})."
 
                 actions: list[ResponseFunctionToolCall] = []
@@ -519,7 +594,10 @@ class MasonsSpecialAgent:
                 if not actions:
                     if not UNC_client_response.output_text.strip():
                         logger.info("stopping: empty model reply")
+                        tracer.stop_reason = "empty_reply"
                         return "Stopped: the model returned neither a tool call nor an answer."
+                    # For an arm this means it answered in text without submit_answer.
+                    tracer.stop_reason = "answered" if self.arm is None else "no_submission"
                     return UNC_client_response.output_text
 
                 items += UNC_client_response.output
@@ -529,12 +607,13 @@ class MasonsSpecialAgent:
                     limit = context.max_tool_calls
                     if limit is not None and tool_calls_made >= limit:
                         logger.info("stopping: reached --max-tool-calls %d", limit)
+                        tracer.stop_reason = "tool_call_limit"
                         return f"Stopped: reached the limit of {limit} tool calls."
                     tool_calls_made += 1
                     # redact() blanks out API keys before the model, the ATIF
                     # file or the logs can see them (e.g. after `cat .env`).
                     output = redact(await self.handle_tool_call(action, context, tracer))
-                    tracer.record_tool_result(action.call_id, output)
+                    tracer.record_tool_result(action.call_id, output, action.name)
                     items += [
                         {
                             "type": "function_call_output",
@@ -542,5 +621,11 @@ class MasonsSpecialAgent:
                             "output": output,
                         }
                     ]
+                    # A valid submit_answer ends the run: the answer file is written,
+                    # so another model call would only cost tokens.
+                    if action.name == "submit_answer" and output.startswith(SUBMITTED_PREFIX):
+                        tracer.stop_reason = "submitted"
+                        return output
 
+        tracer.stop_reason = "turn_limit"
         return f"Could not finish the task in {max_turns} model calls."

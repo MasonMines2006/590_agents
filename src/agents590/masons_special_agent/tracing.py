@@ -1,5 +1,10 @@
 """Record what the agent does: an ATIF trajectory for Harbor plus stderr log lines.
 
+It also writes `pivot_diagnostics.json` next to the trajectory: one small summary per
+run (tool calls by name, tool errors, tokens, wall time, why the run stopped). The
+analysis script reads it instead of re-parsing every step. (The per-run diagnostics
+idea comes from Yewon Song's agent, diagnostics.py.)
+
 Harbor reads the ATIF file (via the shared `agents590.atif` recorder) to show each
 step and the token totals in `harbor view`. The log lines go to stderr so they never
 mix into the final answer, which the CLI prints on stdout.
@@ -8,6 +13,8 @@ mix into the final answer, which the CLI prints on stdout.
 import json
 import logging
 import sys
+import time
+from collections import Counter
 from typing import cast
 
 from openai.types.responses import Response, ResponseFunctionToolCall
@@ -71,6 +78,13 @@ class RunTracer:
             "total_cached_tokens": 0,
             "total_steps": 0,
         }
+        # Per-run diagnostics (written by finish()).
+        self.started = time.monotonic()
+        self.tool_calls: Counter[str] = Counter()
+        self.tool_errors: Counter[str] = Counter()
+        self.stop_reason = "error"  # replaced by the loop on every normal exit
+        # Extra fields the agent adds, e.g. the PIVOT arm and the submitted answer.
+        self.extra: dict[str, object] = {}
 
     def record_instruction(self, instruction: str) -> None:
         self.recorder.add("user", instruction)
@@ -113,8 +127,12 @@ class RunTracer:
             [call["function_name"] for call in tool_calls] or "none",
         )
 
-    def record_tool_result(self, call_id: str, output: str) -> None:
-        """Attach a tool's output to the model step that asked for it."""
+    def record_tool_result(self, call_id: str, output: str, tool_name: str = "") -> None:
+        """Attach a tool's output to the model step that asked for it, and count it."""
+        if tool_name:
+            self.tool_calls[tool_name] += 1
+            if is_tool_error(output):
+                self.tool_errors[tool_name] += 1
         steps = self.recorder.document["steps"]
         if not steps:
             return
@@ -140,11 +158,31 @@ class RunTracer:
             subagent.totals["total_completion_tokens"],
         )
 
+    def diagnostics(self) -> dict[str, object]:
+        """The one-run summary written to pivot_diagnostics.json."""
+        return {
+            **self.extra,
+            "model": self.model,
+            "stop_reason": self.stop_reason,
+            "model_calls": self.model_calls,
+            "tool_calls": dict(self.tool_calls),
+            "tool_errors": dict(self.tool_errors),
+            "input_tokens": self.totals["total_prompt_tokens"],
+            "cached_tokens": self.totals["total_cached_tokens"],
+            "output_tokens": self.totals["total_completion_tokens"],
+            "wall_seconds": round(time.monotonic() - self.started, 3),
+        }
+
     def finish(self) -> None:
         """Write the run's totals. Called from `finally`, so a crash still reports them."""
         self.totals["total_steps"] = len(self.recorder.document["steps"])
         self.recorder.document["final_metrics"] = self.totals
         self.recorder.write()
+        summary = self.diagnostics()
+        if self.recorder.path is not None:
+            path = self.recorder.path.parent / "pivot_diagnostics.json"
+            path.write_text(json.dumps(summary, indent=2, default=str) + "\n")
+        logger.info("run_end %s", json.dumps(summary, default=str))
         logger.info(
             "total after %d model calls: input=%d cached=%d output=%d",
             self.model_calls,
@@ -152,3 +190,16 @@ class RunTracer:
             self.totals["total_cached_tokens"],
             self.totals["total_completion_tokens"],
         )
+
+
+def is_tool_error(output: str) -> bool:
+    """Whether a tool result is an error: "[error] ..." text or a JSON {"error_type": ...}."""
+    if output.startswith("[error]"):
+        return True
+    if output.startswith("{"):
+        try:
+            parsed: object = json.loads(output)
+        except json.JSONDecodeError:
+            return False
+        return isinstance(parsed, dict) and "error_type" in parsed
+    return False
