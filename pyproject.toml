@@ -9,6 +9,16 @@ dependencies = [
     "python-dotenv>=1,<2",
 ]
 
+# The steam-property tool (arm B, "PIPE") needs these two libraries. They are an
+# optional extra so the A0-A2 arms can be installed WITHOUT them: if `iapws` is not
+# in the container at all, the agent's shell cannot import it (the leak check).
+# Install for arm B with: uv sync --extra pipe
+[project.optional-dependencies]
+pipe = [
+    "iapws>=1.5.5,<2",
+    "pint>=0.24,<1",
+]
+
 [project.scripts]
 agents590 = "agents590.cli:main"
 agents590-chat = "agents590.cli:chat_main"
@@ -26,6 +36,9 @@ dev = [
     "pyright>=1.1,<2",
     "pytest>=8,<10",
     "ruff>=0.14,<1",
+    # Tests exercise the arm-B steam tool, so dev installs include the pipe extra.
+    "iapws>=1.5.5,<2",
+    "pint>=0.24,<1",
 ]
 
 [build-system]
