@@ -27,11 +27,11 @@ while true; do
       echo "trial: $HIT"
       grep -hE "$PATTERN" "$HIT" | head -3
     } > "$JOBS/STOPPED-$SET.txt"
-    pkill -INT -f "harbor run.*$JOBS" || true
+    pkill -INT -f "harbor (run|job resume).*$JOBS" || true
     echo "watchdog: stopped $SET runs, see $JOBS/STOPPED-$SET.txt" >&2
     exit 3
   fi
   # Exit quietly once no harbor run for this repo has been seen for 3 minutes.
-  if pgrep -f "harbor run.*$JOBS" >/dev/null; then IDLE_CHECKS=0; else IDLE_CHECKS=$((IDLE_CHECKS + 1)); fi
+  if pgrep -f "harbor (run|job resume).*$JOBS" >/dev/null; then IDLE_CHECKS=0; else IDLE_CHECKS=$((IDLE_CHECKS + 1)); fi
   [ "$IDLE_CHECKS" -ge 3 ] && exit 0
 done
