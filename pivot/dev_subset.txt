@@ -1,0 +1,21 @@
+# 20 of 27 templates, seed 590, lowest variant per template
+pivot-dev-p2778-s22-v0  # carnot
+pivot-dev-p474-s22-v0  # condenser_pressure
+pivot-dev-p7439-s22-v0  # decay_heat_feed
+pivot-dev-p1773-s22-v0  # gauge_abs
+pivot-dev-b7240-s22-v0  # generator_output
+pivot-dev-p1976-s22-v0  # mixture_quality
+pivot-dev-b3378-s22-v0  # moisture_removed
+pivot-dev-p6939-s22-v0  # pool_boiloff
+pivot-dev-p6339-s22-v0  # reheater_exit_temp
+pivot-dev-p275-s22-v0  # sat_pressure
+pivot-dev-b1484-s22-v0  # subcooling
+pivot-dev-p141-s22-v0  # subcooling_margin
+pivot-dev-p1275-s22-v0  # superheat
+pivot-dev-p2475-s22-v0  # superheat_heat
+pivot-dev-p2377-s22-v0  # throttle_temp_phase
+pivot-dev-p1277-s22-v0  # throttle_temperature
+pivot-dev-p2478-s22-v1  # turbine_ideal
+pivot-dev-p1875-s22-v0  # turbine_work
+pivot-dev-p2173-s22-v0  # vacuum
+pivot-dev-p4739-s22-v0  # vaporize_remaining

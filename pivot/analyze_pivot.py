@@ -39,6 +39,7 @@ INFRA_EXCEPTIONS = {
     "AgentSetupTimeoutError",
     "NetworkConnectionError",
     "RuntimeError",
+    "CancelledError",  # we interrupted the job (e.g. to change concurrency)
 }
 
 

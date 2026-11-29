@@ -1,6 +1,10 @@
 """Choose the 20 held-out tasks PIVOT's final run uses, before any final result exists.
 
     python3 pivot/select_final_subset.py > pivot/final_subset.txt
+    python3 pivot/select_final_subset.py --set dev > pivot/dev_subset.txt
+
+The dev subset (same rule) is used for the dev runs of arms A0 and A2 only, after the
+laptop was throttled to 2 trials at a time on Nov 29; A1 and B ran on all 54 dev tasks.
 
 Why a subset: the plan's budget is about 800 final runs (20 tasks x 4 arms x 2 models
 x 5 trials). Running all 54 held-out tasks would be about 2,160 runs on a shared course key.
@@ -12,6 +16,7 @@ How (stratified, deterministic, blind to results):
 Only task metadata (task.toml) is read; no run results are.
 """
 
+import argparse
 import random
 import tomllib
 from collections import defaultdict
@@ -31,8 +36,11 @@ def tasks_dir() -> Path:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--set", choices=["dev", "final"], default="final")
+    args = parser.parse_args()
     by_template: dict[str, list[str]] = defaultdict(list)
-    for folder in sorted(tasks_dir().glob("pivot-final-*")):
+    for folder in sorted(tasks_dir().glob(f"pivot-{args.set}-*")):
         meta = tomllib.loads((folder / "task.toml").read_text())["metadata"]
         by_template[meta["template_id"]].append(folder.name)
     templates = sorted(by_template)
