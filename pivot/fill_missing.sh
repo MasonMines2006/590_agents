@@ -5,7 +5,7 @@
 #
 # Why: `harbor job resume --filter-error-type` sometimes deleted failed trials without
 # rerunning them (Nov 29). This counts, per task, the trials in ALL jobs of this
-# set/arm/model that finished without an exception, then runs one new job per
+# set/arm/model that are finished (plan_missing.py; infra errors excluded), then runs one new job per
 # "missing count" (tasks missing 1, tasks missing 2, ...). analyze_pivot.py merges
 # every job of the same set/arm/model, so the result is one complete cell.
 set -uo pipefail
@@ -16,26 +16,7 @@ TASKS_DIR="${TASKS_DIR:-$REPO/../../../../nureth22-gfe-variants/exports/harbor}"
 [ -d "$TASKS_DIR" ] || TASKS_DIR="$REPO/../nureth22-gfe-variants/exports/harbor"
 
 # Prints lines "<missing count> <task name>" for every task that is short.
-PLAN="$(python3 - "$REPO" "$TASKS_DIR" "$SET" "$MODEL" "$ARM" "$WANT" "$TASKS_FILE" <<'PY'
-import glob, json, sys
-from collections import Counter
-from pathlib import Path
-repo, tasks_dir, set_name, model, arm, want, tasks_file = sys.argv[1:8]
-if tasks_file:
-    names = [l.split()[0] for l in (Path(repo) / tasks_file).read_text().splitlines()
-             if l.strip() and not l.startswith("#")]
-else:
-    names = sorted(p.name for p in Path(tasks_dir).glob(f"pivot-{set_name}-*"))
-done = Counter()
-for path in glob.glob(f"{repo}/pivot/jobs/{set_name}-{arm}-{model}-*/*/result.json"):
-    result = json.loads(Path(path).read_text())
-    if not result.get("exception_info") and result.get("verifier_result"):
-        done[result["task_name"]] += 1
-for name in names:
-    missing = int(want) - done[name]
-    if missing > 0:
-        print(missing, name)
-PY
+PLAN="$(python3 "$REPO/pivot/plan_missing.py" "$SET" "$MODEL" "$ARM" "$WANT" ${TASKS_FILE:+--tasks-file "$TASKS_FILE"}
 )"
 if [ -z "$PLAN" ]; then
   echo "fill: $SET $MODEL $ARM already has $WANT scored trials per task"

@@ -1,0 +1,1179 @@
+{
+  "set": "dev",
+  "n_trials": 712,
+  "models": [
+    "gpt-5.6-luna",
+    "gpt-5.6-terra"
+  ],
+  "cells": {
+    "gpt-5.6-luna|A0": {
+      "n": 53,
+      "correct": 35,
+      "accuracy": 0.660377358490566,
+      "ci95": [
+        0.525947865300075,
+        0.7731296097433028
+      ],
+      "tasks": 20,
+      "k": 1,
+      "pass_hat_k": 0.45,
+      "pass_at_k": 0.8,
+      "mean_input_tokens": 841.7547169811321,
+      "mean_cached_tokens": 0.0,
+      "mean_output_tokens": 1276.8867924528302,
+      "mean_total_tokens": 2118.6415094339623,
+      "tokens_per_correct": 3208.2285714285713,
+      "mean_agent_seconds": 17.83311703773585,
+      "agent_seconds_by_concurrency": {
+        "2": 17.83311703773585
+      },
+      "mean_trial_seconds": 155.634531245283,
+      "total_tokens": 112288,
+      "mean_model_calls": 1.1320754716981132,
+      "tool_calls_per_run": {
+        "submit_answer": 0.9811320754716981
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+        "wrong_value": 17,
+        "no_answer": 1
+      },
+      "stop_reasons": {
+        "submitted": 52,
+        "no_submission": 1
+      },
+      "stale_key": 1,
+      "stale_key_rate": 0.018867924528301886,
+      "nudged_runs": 7,
+      "leaky_runs": 0,
+      "exceptions": 0,
+      "infra_errors": 7
+    },
+    "gpt-5.6-luna|A1": {
+      "n": 160,
+      "correct": 113,
+      "accuracy": 0.70625,
+      "ci95": [
+        0.6315031754531877,
+        0.771325268889568
+      ],
+      "tasks": 54,
+      "k": 2,
+      "pass_hat_k": 0.5185185185185185,
+      "pass_at_k": 0.8518518518518519,
+      "mean_input_tokens": 2683.70625,
+      "mean_cached_tokens": 929.40625,
+      "mean_output_tokens": 1548.54375,
+      "mean_total_tokens": 4232.25,
+      "tokens_per_correct": 5992.566371681416,
+      "mean_agent_seconds": 35.850937612500005,
+      "agent_seconds_by_concurrency": {
+        "12": 35.850937612500005
+      },
+      "mean_trial_seconds": 116.140551525,
+      "total_tokens": 677160,
+      "mean_model_calls": 1.84375,
+      "tool_calls_per_run": {
+        "submit_answer": 1.0,
+        "shell": 0.76875
+      },
+      "tool_error_rate": 0.02120141342756184,
+      "errors": {
+        "wrong_value": 47
+      },
+      "stop_reasons": {
+        "submitted": 160
+      },
+      "stale_key": 8,
+      "stale_key_rate": 0.05,
+      "nudged_runs": 12,
+      "leaky_runs": 0,
+      "exceptions": 0,
+      "infra_errors": 0
+    },
+    "gpt-5.6-luna|A2": {
+      "n": 55,
+      "correct": 47,
+      "accuracy": 0.8545454545454545,
+      "ci95": [
+        0.7383908696159521,
+        0.9244071089093046
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.75,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 13454.49090909091,
+      "mean_cached_tokens": 8693.2,
+      "mean_output_tokens": 668.5090909090909,
+      "mean_total_tokens": 14123.0,
+      "tokens_per_correct": 16526.91489361702,
+      "mean_agent_seconds": 20.31459238181818,
+      "agent_seconds_by_concurrency": {
+        "2": 20.31459238181818
+      },
+      "mean_trial_seconds": 119.37965412727273,
+      "total_tokens": 776765,
+      "mean_model_calls": 5.745454545454545,
+      "tool_calls_per_run": {
+        "shell": 4.672727272727273,
+        "submit_answer": 1.0
+      },
+      "tool_error_rate": 0.1282051282051282,
+      "errors": {
+        "wrong_value": 8
+      },
+      "stop_reasons": {
+        "submitted": 55
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 4,
+      "leaky_runs": 0,
+      "exceptions": 0,
+      "infra_errors": 5
+    },
+    "gpt-5.6-terra|A0": {
+      "n": 55,
+      "correct": 41,
+      "accuracy": 0.7454545454545455,
+      "ci95": [
+        0.6169812861001356,
+        0.8418788528788885
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.55,
+      "pass_at_k": 0.85,
+      "mean_input_tokens": 579.1272727272727,
+      "mean_cached_tokens": 0.0,
+      "mean_output_tokens": 698.7636363636364,
+      "mean_total_tokens": 1277.8909090909092,
+      "tokens_per_correct": 1714.2439024390244,
+      "mean_agent_seconds": 19.81896238181818,
+      "agent_seconds_by_concurrency": {
+        "2": 19.81896238181818
+      },
+      "mean_trial_seconds": 98.19610498181818,
+      "total_tokens": 70284,
+      "mean_model_calls": 1.0,
+      "tool_calls_per_run": {
+        "submit_answer": 1.0
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+        "wrong_value": 14
+      },
+      "stop_reasons": {
+        "submitted": 55
+      },
+      "stale_key": 2,
+      "stale_key_rate": 0.03636363636363636,
+      "nudged_runs": 0,
+      "leaky_runs": 0,
+      "exceptions": 0,
+      "infra_errors": 5
+    },
+    "gpt-5.6-terra|A1": {
+      "n": 150,
+      "correct": 118,
+      "accuracy": 0.7866666666666666,
+      "ci95": [
+        0.7143794204732893,
+        0.8446376392021363
+      ],
+      "tasks": 54,
+      "k": 1,
+      "pass_hat_k": 0.6851851851851852,
+      "pass_at_k": 0.8888888888888888,
+      "mean_input_tokens": 2066.133333333333,
+      "mean_cached_tokens": 657.0933333333334,
+      "mean_output_tokens": 964.5133333333333,
+      "mean_total_tokens": 3030.6466666666665,
+      "tokens_per_correct": 3852.5169491525426,
+      "mean_agent_seconds": 35.339160826666664,
+      "agent_seconds_by_concurrency": {
+        "12": 35.339160826666664
+      },
+      "mean_trial_seconds": 115.43494050000001,
+      "total_tokens": 454597,
+      "mean_model_calls": 1.58,
+      "tool_calls_per_run": {
+        "submit_answer": 0.9933333333333333,
+        "shell": 0.5733333333333334
+      },
+      "tool_error_rate": 0.03404255319148936,
+      "errors": {
+        "wrong_value": 31,
+        "no_answer": 1
+      },
+      "stop_reasons": {
+        "submitted": 149,
+        "no_submission": 1
+      },
+      "stale_key": 3,
+      "stale_key_rate": 0.02,
+      "nudged_runs": 1,
+      "leaky_runs": 0,
+      "exceptions": 0,
+      "infra_errors": 0
+    },
+    "gpt-5.6-terra|A2": {
+      "n": 58,
+      "correct": 52,
+      "accuracy": 0.896551724137931,
+      "ci95": [
+        0.7921189690640911,
+        0.9517185928585099
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.85,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 11390.620689655172,
+      "mean_cached_tokens": 6943.1551724137935,
+      "mean_output_tokens": 542.2241379310345,
+      "mean_total_tokens": 11932.844827586207,
+      "tokens_per_correct": 13309.711538461539,
+      "mean_agent_seconds": 17.788248155172415,
+      "agent_seconds_by_concurrency": {
+        "2": 17.788248155172415
+      },
+      "mean_trial_seconds": 89.75721582758621,
+      "total_tokens": 692105,
+      "mean_model_calls": 5.551724137931035,
+      "tool_calls_per_run": {
+        "shell": 4.551724137931035,
+        "submit_answer": 1.0
+      },
+      "tool_error_rate": 0.16149068322981366,
+      "errors": {
+        "wrong_value": 6
+      },
+      "stop_reasons": {
+        "submitted": 58
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 0,
+      "leaky_runs": 0,
+      "exceptions": 0,
+      "infra_errors": 2
+    },
+    "gpt-5.6-terra|B": {
+      "n": 160,
+      "correct": 152,
+      "accuracy": 0.95,
+      "ci95": [
+        0.9044490203678324,
+        0.9744494036527249
+      ],
+      "tasks": 54,
+      "k": 2,
+      "pass_hat_k": 0.9259259259259259,
+      "pass_at_k": 0.9814814814814815,
+      "mean_input_tokens": 5176.11875,
+      "mean_cached_tokens": 2430.65625,
+      "mean_output_tokens": 221.11875,
+      "mean_total_tokens": 5397.2375,
+      "tokens_per_correct": 5681.3026315789475,
+      "mean_agent_seconds": 15.37515721875,
+      "agent_seconds_by_concurrency": {
+        "2": 15.328030769230768,
+        "12": 17.21308875
+      },
+      "mean_trial_seconds": 62.864352706249996,
+      "total_tokens": 863558,
+      "mean_model_calls": 3.20625,
+      "tool_calls_per_run": {
+        "load_skill": 0.8125,
+        "steam_properties": 1.2875,
+        "submit_answer": 1.0,
+        "shell": 0.09375
+      },
+      "tool_error_rate": 0.005870841487279843,
+      "errors": {
+        "wrong_value": 8
+      },
+      "stop_reasons": {
+        "submitted": 160
+      },
+      "stale_key": 3,
+      "stale_key_rate": 0.01875,
+      "nudged_runs": 2,
+      "leaky_runs": 0,
+      "exceptions": 0,
+      "infra_errors": 2
+    }
+  },
+  "lost_gained": {
+    "gpt-5.6-luna": [
+      {
+        "from": "A0",
+        "to": "A1",
+        "tasks": 20,
+        "gained": [
+          "pivot-dev-b1484-s22-v0",
+          "pivot-dev-p1277-s22-v0",
+          "pivot-dev-p141-s22-v0",
+          "pivot-dev-p1773-s22-v0"
+        ],
+        "lost": [
+          "pivot-dev-p2377-s22-v0",
+          "pivot-dev-p2478-s22-v1"
+        ],
+        "both_right": 10,
+        "both_wrong": 4
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "tasks": 20,
+        "gained": [
+          "pivot-dev-p1875-s22-v0",
+          "pivot-dev-p2475-s22-v0",
+          "pivot-dev-p2478-s22-v1",
+          "pivot-dev-p6339-s22-v0"
+        ],
+        "lost": [
+          "pivot-dev-b1484-s22-v0",
+          "pivot-dev-p1277-s22-v0"
+        ],
+        "both_right": 12,
+        "both_wrong": 2
+      }
+    ],
+    "gpt-5.6-terra": [
+      {
+        "from": "A1",
+        "to": "B",
+        "tasks": 54,
+        "gained": [
+          "pivot-dev-b1484-s22-v0",
+          "pivot-dev-b1876-s22-v0",
+          "pivot-dev-p1277-s22-v0",
+          "pivot-dev-p1477-s22-v1",
+          "pivot-dev-p2377-s22-v0",
+          "pivot-dev-p2475-s22-v0",
+          "pivot-dev-p2478-s22-v2",
+          "pivot-dev-p3175-s22-v0",
+          "pivot-dev-p6339-s22-v0"
+        ],
+        "lost": [
+          "pivot-dev-b7700-s22-v0",
+          "pivot-dev-p273-s22-v0"
+        ],
+        "both_right": 42,
+        "both_wrong": 1
+      },
+      {
+        "from": "A0",
+        "to": "A1",
+        "tasks": 20,
+        "gained": [
+          "pivot-dev-p1875-s22-v0",
+          "pivot-dev-p2478-s22-v1"
+        ],
+        "lost": [
+          "pivot-dev-b1484-s22-v0",
+          "pivot-dev-p2377-s22-v0"
+        ],
+        "both_right": 12,
+        "both_wrong": 4
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "tasks": 20,
+        "gained": [
+          "pivot-dev-p1277-s22-v0",
+          "pivot-dev-p2377-s22-v0",
+          "pivot-dev-p2475-s22-v0",
+          "pivot-dev-p6339-s22-v0"
+        ],
+        "lost": [],
+        "both_right": 14,
+        "both_wrong": 2
+      },
+      {
+        "from": "A2",
+        "to": "B",
+        "tasks": 20,
+        "gained": [
+          "pivot-dev-b1484-s22-v0"
+        ],
+        "lost": [],
+        "both_right": 18,
+        "both_wrong": 1
+      },
+      {
+        "from": "A0",
+        "to": "B",
+        "tasks": 20,
+        "gained": [
+          "pivot-dev-p1277-s22-v0",
+          "pivot-dev-p1875-s22-v0",
+          "pivot-dev-p2475-s22-v0",
+          "pivot-dev-p2478-s22-v1",
+          "pivot-dev-p6339-s22-v0"
+        ],
+        "lost": [],
+        "both_right": 14,
+        "both_wrong": 1
+      }
+    ]
+  },
+  "per_task": {
+    "gpt-5.6-luna|A0": {
+      "pivot-dev-b1484-s22-v0": 0.3333333333333333,
+      "pivot-dev-b3378-s22-v0": 1.0,
+      "pivot-dev-b7240-s22-v0": 0.0,
+      "pivot-dev-p1275-s22-v0": 1.0,
+      "pivot-dev-p1277-s22-v0": 0.5,
+      "pivot-dev-p141-s22-v0": 0.5,
+      "pivot-dev-p1773-s22-v0": 0.5,
+      "pivot-dev-p1875-s22-v0": 0.0,
+      "pivot-dev-p1976-s22-v0": 1.0,
+      "pivot-dev-p2173-s22-v0": 1.0,
+      "pivot-dev-p2377-s22-v0": 0.6666666666666666,
+      "pivot-dev-p2475-s22-v0": 0.0,
+      "pivot-dev-p2478-s22-v1": 0.6666666666666666,
+      "pivot-dev-p275-s22-v0": 1.0,
+      "pivot-dev-p2778-s22-v0": 0.6666666666666666,
+      "pivot-dev-p4739-s22-v0": 1.0,
+      "pivot-dev-p474-s22-v0": 1.0,
+      "pivot-dev-p6339-s22-v0": 0.0,
+      "pivot-dev-p6939-s22-v0": 1.0,
+      "pivot-dev-p7439-s22-v0": 1.0
+    },
+    "gpt-5.6-luna|A1": {
+      "pivot-dev-b1484-s22-v0": 0.6666666666666666,
+      "pivot-dev-b1876-s22-v0": 0.3333333333333333,
+      "pivot-dev-b3173-s22-v0": 0.6666666666666666,
+      "pivot-dev-b3378-s22-v0": 1.0,
+      "pivot-dev-b3778-s22-v0": 1.0,
+      "pivot-dev-b3873-s22-v0": 1.0,
+      "pivot-dev-b7240-s22-v0": 0.0,
+      "pivot-dev-b7700-s22-v0": 0.0,
+      "pivot-dev-p1275-s22-v0": 1.0,
+      "pivot-dev-p1275-s22-v1": 1.0,
+      "pivot-dev-p1277-s22-v0": 0.6666666666666666,
+      "pivot-dev-p141-s22-v0": 1.0,
+      "pivot-dev-p1477-s22-v1": 0.6666666666666666,
+      "pivot-dev-p1773-s22-v0": 0.6666666666666666,
+      "pivot-dev-p1775-s22-v0": 1.0,
+      "pivot-dev-p1875-s22-v0": 0.0,
+      "pivot-dev-p1976-s22-v0": 1.0,
+      "pivot-dev-p1976-s22-v1": 0.6666666666666666,
+      "pivot-dev-p2173-s22-v0": 1.0,
+      "pivot-dev-p2375-s22-v1": 1.0,
+      "pivot-dev-p2377-s22-v0": 0.3333333333333333,
+      "pivot-dev-p2475-s22-v0": 0.0,
+      "pivot-dev-p2478-s22-v1": 0.3333333333333333,
+      "pivot-dev-p2478-s22-v2": 0.6666666666666666,
+      "pivot-dev-p273-s22-v0": 0.6666666666666666,
+      "pivot-dev-p275-s22-v0": 1.0,
+      "pivot-dev-p275-s22-v1": 1.0,
+      "pivot-dev-p2778-s22-v0": 1.0,
+      "pivot-dev-p2778-s22-v1": 1.0,
+      "pivot-dev-p3175-s22-v0": 0.0,
+      "pivot-dev-p376-s22-v0": 1.0,
+      "pivot-dev-p376-s22-v1": 0.3333333333333333,
+      "pivot-dev-p377-s22-v0": 1.0,
+      "pivot-dev-p4739-s22-v0": 1.0,
+      "pivot-dev-p4739-s22-v1": 1.0,
+      "pivot-dev-p474-s22-v0": 1.0,
+      "pivot-dev-p474-s22-v1": 0.3333333333333333,
+      "pivot-dev-p5340-s22-v0": 1.0,
+      "pivot-dev-p5340-s22-v2": 1.0,
+      "pivot-dev-p5439-s22-v0": 0.5,
+      "pivot-dev-p575-s22-v0": 1.0,
+      "pivot-dev-p6339-s22-v0": 0.0,
+      "pivot-dev-p6339-s22-v1": 0.3333333333333333,
+      "pivot-dev-p675-s22-v0": 1.0,
+      "pivot-dev-p6939-s22-v0": 1.0,
+      "pivot-dev-p7439-s22-v0": 0.6666666666666666,
+      "pivot-dev-p7439-s22-v1": 0.6666666666666666,
+      "pivot-dev-p75-s22-v1": 0.6666666666666666,
+      "pivot-dev-p7659-s22-v0": 0.0,
+      "pivot-dev-p7659-s22-v1": 0.0,
+      "pivot-dev-p7719-s22-v0": 1.0,
+      "pivot-dev-p7800-s22-v0": 1.0,
+      "pivot-dev-p7800-s22-v1": 1.0,
+      "pivot-dev-p873-s22-v0": 1.0
+    },
+    "gpt-5.6-luna|A2": {
+      "pivot-dev-b1484-s22-v0": 0.3333333333333333,
+      "pivot-dev-b3378-s22-v0": 1.0,
+      "pivot-dev-b7240-s22-v0": 0.0,
+      "pivot-dev-p1275-s22-v0": 1.0,
+      "pivot-dev-p1277-s22-v0": 0.5,
+      "pivot-dev-p141-s22-v0": 1.0,
+      "pivot-dev-p1773-s22-v0": 1.0,
+      "pivot-dev-p1875-s22-v0": 1.0,
+      "pivot-dev-p1976-s22-v0": 1.0,
+      "pivot-dev-p2173-s22-v0": 1.0,
+      "pivot-dev-p2377-s22-v0": 0.5,
+      "pivot-dev-p2475-s22-v0": 1.0,
+      "pivot-dev-p2478-s22-v1": 1.0,
+      "pivot-dev-p275-s22-v0": 1.0,
+      "pivot-dev-p2778-s22-v0": 1.0,
+      "pivot-dev-p4739-s22-v0": 1.0,
+      "pivot-dev-p474-s22-v0": 1.0,
+      "pivot-dev-p6339-s22-v0": 1.0,
+      "pivot-dev-p6939-s22-v0": 0.6666666666666666,
+      "pivot-dev-p7439-s22-v0": 1.0
+    },
+    "gpt-5.6-luna|B": {},
+    "gpt-5.6-terra|A0": {
+      "pivot-dev-b1484-s22-v0": 0.6666666666666666,
+      "pivot-dev-b3378-s22-v0": 1.0,
+      "pivot-dev-b7240-s22-v0": 0.0,
+      "pivot-dev-p1275-s22-v0": 1.0,
+      "pivot-dev-p1277-s22-v0": 0.3333333333333333,
+      "pivot-dev-p141-s22-v0": 1.0,
+      "pivot-dev-p1773-s22-v0": 0.6666666666666666,
+      "pivot-dev-p1875-s22-v0": 0.3333333333333333,
+      "pivot-dev-p1976-s22-v0": 1.0,
+      "pivot-dev-p2173-s22-v0": 1.0,
+      "pivot-dev-p2377-s22-v0": 1.0,
+      "pivot-dev-p2475-s22-v0": 0.0,
+      "pivot-dev-p2478-s22-v1": 0.5,
+      "pivot-dev-p275-s22-v0": 1.0,
+      "pivot-dev-p2778-s22-v0": 0.6666666666666666,
+      "pivot-dev-p4739-s22-v0": 1.0,
+      "pivot-dev-p474-s22-v0": 1.0,
+      "pivot-dev-p6339-s22-v0": 0.0,
+      "pivot-dev-p6939-s22-v0": 1.0,
+      "pivot-dev-p7439-s22-v0": 1.0
+    },
+    "gpt-5.6-terra|A1": {
+      "pivot-dev-b1484-s22-v0": 0.0,
+      "pivot-dev-b1876-s22-v0": 0.3333333333333333,
+      "pivot-dev-b3173-s22-v0": 1.0,
+      "pivot-dev-b3378-s22-v0": 1.0,
+      "pivot-dev-b3778-s22-v0": 1.0,
+      "pivot-dev-b3873-s22-v0": 1.0,
+      "pivot-dev-b7240-s22-v0": 0.3333333333333333,
+      "pivot-dev-b7700-s22-v0": 0.6666666666666666,
+      "pivot-dev-p1275-s22-v0": 1.0,
+      "pivot-dev-p1275-s22-v1": 1.0,
+      "pivot-dev-p1277-s22-v0": 0.3333333333333333,
+      "pivot-dev-p141-s22-v0": 1.0,
+      "pivot-dev-p1477-s22-v1": 0.0,
+      "pivot-dev-p1773-s22-v0": 0.6666666666666666,
+      "pivot-dev-p1775-s22-v0": 1.0,
+      "pivot-dev-p1875-s22-v0": 0.6666666666666666,
+      "pivot-dev-p1976-s22-v0": 1.0,
+      "pivot-dev-p1976-s22-v1": 0.6666666666666666,
+      "pivot-dev-p2173-s22-v0": 1.0,
+      "pivot-dev-p2375-s22-v1": 1.0,
+      "pivot-dev-p2377-s22-v0": 0.3333333333333333,
+      "pivot-dev-p2475-s22-v0": 0.0,
+      "pivot-dev-p2478-s22-v1": 0.6666666666666666,
+      "pivot-dev-p2478-s22-v2": 0.0,
+      "pivot-dev-p273-s22-v0": 0.6666666666666666,
+      "pivot-dev-p275-s22-v0": 1.0,
+      "pivot-dev-p275-s22-v1": 1.0,
+      "pivot-dev-p2778-s22-v0": 1.0,
+      "pivot-dev-p2778-s22-v1": 1.0,
+      "pivot-dev-p3175-s22-v0": 0.0,
+      "pivot-dev-p376-s22-v0": 1.0,
+      "pivot-dev-p376-s22-v1": 0.6666666666666666,
+      "pivot-dev-p377-s22-v0": 1.0,
+      "pivot-dev-p4739-s22-v0": 1.0,
+      "pivot-dev-p4739-s22-v1": 1.0,
+      "pivot-dev-p474-s22-v0": 1.0,
+      "pivot-dev-p474-s22-v1": 1.0,
+      "pivot-dev-p5340-s22-v0": 1.0,
+      "pivot-dev-p5340-s22-v2": 1.0,
+      "pivot-dev-p5439-s22-v0": 1.0,
+      "pivot-dev-p575-s22-v0": 1.0,
+      "pivot-dev-p6339-s22-v0": 0.0,
+      "pivot-dev-p6339-s22-v1": 1.0,
+      "pivot-dev-p675-s22-v0": 1.0,
+      "pivot-dev-p6939-s22-v0": 1.0,
+      "pivot-dev-p7439-s22-v0": 1.0,
+      "pivot-dev-p7439-s22-v1": 1.0,
+      "pivot-dev-p75-s22-v1": 1.0,
+      "pivot-dev-p7659-s22-v0": 1.0,
+      "pivot-dev-p7659-s22-v1": 1.0,
+      "pivot-dev-p7719-s22-v0": 1.0,
+      "pivot-dev-p7800-s22-v0": 1.0,
+      "pivot-dev-p7800-s22-v1": 1.0,
+      "pivot-dev-p873-s22-v0": 1.0
+    },
+    "gpt-5.6-terra|A2": {
+      "pivot-dev-b1484-s22-v0": 0.3333333333333333,
+      "pivot-dev-b3378-s22-v0": 1.0,
+      "pivot-dev-b7240-s22-v0": 0.0,
+      "pivot-dev-p1275-s22-v0": 1.0,
+      "pivot-dev-p1277-s22-v0": 1.0,
+      "pivot-dev-p141-s22-v0": 1.0,
+      "pivot-dev-p1773-s22-v0": 1.0,
+      "pivot-dev-p1875-s22-v0": 1.0,
+      "pivot-dev-p1976-s22-v0": 1.0,
+      "pivot-dev-p2173-s22-v0": 1.0,
+      "pivot-dev-p2377-s22-v0": 1.0,
+      "pivot-dev-p2475-s22-v0": 0.6666666666666666,
+      "pivot-dev-p2478-s22-v1": 1.0,
+      "pivot-dev-p275-s22-v0": 1.0,
+      "pivot-dev-p2778-s22-v0": 1.0,
+      "pivot-dev-p4739-s22-v0": 1.0,
+      "pivot-dev-p474-s22-v0": 1.0,
+      "pivot-dev-p6339-s22-v0": 1.0,
+      "pivot-dev-p6939-s22-v0": 1.0,
+      "pivot-dev-p7439-s22-v0": 1.0
+    },
+    "gpt-5.6-terra|B": {
+      "pivot-dev-b1484-s22-v0": 0.6666666666666666,
+      "pivot-dev-b1876-s22-v0": 1.0,
+      "pivot-dev-b3173-s22-v0": 1.0,
+      "pivot-dev-b3378-s22-v0": 1.0,
+      "pivot-dev-b3778-s22-v0": 1.0,
+      "pivot-dev-b3873-s22-v0": 1.0,
+      "pivot-dev-b7240-s22-v0": 0.3333333333333333,
+      "pivot-dev-b7700-s22-v0": 0.0,
+      "pivot-dev-p1275-s22-v0": 1.0,
+      "pivot-dev-p1275-s22-v1": 1.0,
+      "pivot-dev-p1277-s22-v0": 1.0,
+      "pivot-dev-p141-s22-v0": 1.0,
+      "pivot-dev-p1477-s22-v1": 1.0,
+      "pivot-dev-p1773-s22-v0": 1.0,
+      "pivot-dev-p1775-s22-v0": 1.0,
+      "pivot-dev-p1875-s22-v0": 1.0,
+      "pivot-dev-p1976-s22-v0": 1.0,
+      "pivot-dev-p1976-s22-v1": 1.0,
+      "pivot-dev-p2173-s22-v0": 1.0,
+      "pivot-dev-p2375-s22-v1": 1.0,
+      "pivot-dev-p2377-s22-v0": 1.0,
+      "pivot-dev-p2475-s22-v0": 1.0,
+      "pivot-dev-p2478-s22-v1": 1.0,
+      "pivot-dev-p2478-s22-v2": 1.0,
+      "pivot-dev-p273-s22-v0": 0.3333333333333333,
+      "pivot-dev-p275-s22-v0": 1.0,
+      "pivot-dev-p275-s22-v1": 1.0,
+      "pivot-dev-p2778-s22-v0": 1.0,
+      "pivot-dev-p2778-s22-v1": 1.0,
+      "pivot-dev-p3175-s22-v0": 1.0,
+      "pivot-dev-p376-s22-v0": 1.0,
+      "pivot-dev-p376-s22-v1": 1.0,
+      "pivot-dev-p377-s22-v0": 1.0,
+      "pivot-dev-p4739-s22-v0": 1.0,
+      "pivot-dev-p4739-s22-v1": 1.0,
+      "pivot-dev-p474-s22-v0": 1.0,
+      "pivot-dev-p474-s22-v1": 1.0,
+      "pivot-dev-p5340-s22-v0": 1.0,
+      "pivot-dev-p5340-s22-v2": 1.0,
+      "pivot-dev-p5439-s22-v0": 1.0,
+      "pivot-dev-p575-s22-v0": 1.0,
+      "pivot-dev-p6339-s22-v0": 1.0,
+      "pivot-dev-p6339-s22-v1": 1.0,
+      "pivot-dev-p675-s22-v0": 1.0,
+      "pivot-dev-p6939-s22-v0": 1.0,
+      "pivot-dev-p7439-s22-v0": 1.0,
+      "pivot-dev-p7439-s22-v1": 1.0,
+      "pivot-dev-p75-s22-v1": 1.0,
+      "pivot-dev-p7659-s22-v0": 1.0,
+      "pivot-dev-p7659-s22-v1": 1.0,
+      "pivot-dev-p7719-s22-v0": 1.0,
+      "pivot-dev-p7800-s22-v0": 1.0,
+      "pivot-dev-p7800-s22-v1": 1.0,
+      "pivot-dev-p873-s22-v0": 1.0
+    }
+  },
+  "templates": {
+    "carnot": {
+      "gpt-5.6-luna|A0": 0.6666666666666666,
+      "gpt-5.6-terra|A0": 0.6666666666666666,
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "condenser_pressure": {
+      "gpt-5.6-luna|A0": 1.0,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 0.6666666666666666,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "decay_heat_feed": {
+      "gpt-5.6-luna|A0": 1.0,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 0.6666666666666666,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "gauge_abs": {
+      "gpt-5.6-luna|A0": 0.5,
+      "gpt-5.6-terra|A0": 0.6666666666666666,
+      "gpt-5.6-luna|A1": 0.8333333333333334,
+      "gpt-5.6-terra|A1": 0.8,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "generator_output": {
+      "gpt-5.6-luna|A0": 0.0,
+      "gpt-5.6-terra|A0": 0.0,
+      "gpt-5.6-luna|A1": 0.0,
+      "gpt-5.6-terra|A1": 0.5,
+      "gpt-5.6-luna|A2": 0.0,
+      "gpt-5.6-terra|A2": 0.0,
+      "gpt-5.6-terra|B": 0.16666666666666666
+    },
+    "heat_to_steam": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "hydrostatic": {
+      "gpt-5.6-luna|A1": 0.8333333333333334,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "makeup_heat": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "mixture_enthalpy": {
+      "gpt-5.6-luna|A1": 0.6666666666666666,
+      "gpt-5.6-terra|A1": 0.8333333333333334,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "mixture_quality": {
+      "gpt-5.6-luna|A0": 1.0,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 0.8333333333333334,
+      "gpt-5.6-terra|A1": 0.8333333333333334,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "moisture_removed": {
+      "gpt-5.6-luna|A0": 1.0,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "pool_boiloff": {
+      "gpt-5.6-luna|A0": 1.0,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|A2": 0.6666666666666666,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "reheater_exit_temp": {
+      "gpt-5.6-luna|A0": 0.0,
+      "gpt-5.6-terra|A0": 0.0,
+      "gpt-5.6-luna|A1": 0.16666666666666666,
+      "gpt-5.6-terra|A1": 0.6,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "sat_pressure": {
+      "gpt-5.6-luna|A0": 1.0,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "sg_pressure_margin": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "subcooling": {
+      "gpt-5.6-luna|A0": 0.3333333333333333,
+      "gpt-5.6-terra|A0": 0.6666666666666666,
+      "gpt-5.6-luna|A1": 0.5,
+      "gpt-5.6-terra|A1": 0.16666666666666666,
+      "gpt-5.6-luna|A2": 0.3333333333333333,
+      "gpt-5.6-terra|A2": 0.3333333333333333,
+      "gpt-5.6-terra|B": 0.8333333333333334
+    },
+    "subcooling_margin": {
+      "gpt-5.6-luna|A0": 0.5,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 0.8333333333333334,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "superheat": {
+      "gpt-5.6-luna|A0": 1.0,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "superheat_heat": {
+      "gpt-5.6-luna|A0": 0.0,
+      "gpt-5.6-terra|A0": 0.0,
+      "gpt-5.6-luna|A1": 0.0,
+      "gpt-5.6-terra|A1": 0.0,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 0.6666666666666666,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "throttle_quality": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "throttle_temp_phase": {
+      "gpt-5.6-luna|A0": 0.6666666666666666,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 0.6666666666666666,
+      "gpt-5.6-terra|A1": 0.6666666666666666,
+      "gpt-5.6-luna|A2": 0.5,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "throttle_temperature": {
+      "gpt-5.6-luna|A0": 0.5,
+      "gpt-5.6-terra|A0": 0.3333333333333333,
+      "gpt-5.6-luna|A1": 0.6666666666666666,
+      "gpt-5.6-terra|A1": 0.16666666666666666,
+      "gpt-5.6-luna|A2": 0.5,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "turbine_exhaust_dry": {
+      "gpt-5.6-luna|A1": 0.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "turbine_ideal": {
+      "gpt-5.6-luna|A0": 0.6666666666666666,
+      "gpt-5.6-terra|A0": 0.5,
+      "gpt-5.6-luna|A1": 0.5,
+      "gpt-5.6-terra|A1": 0.3333333333333333,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "turbine_work": {
+      "gpt-5.6-luna|A0": 0.0,
+      "gpt-5.6-terra|A0": 0.3333333333333333,
+      "gpt-5.6-luna|A1": 0.2,
+      "gpt-5.6-terra|A1": 0.8333333333333334,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    },
+    "vacuum": {
+      "gpt-5.6-luna|A0": 1.0,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 0.8333333333333334,
+      "gpt-5.6-terra|A1": 0.8333333333333334,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 0.6666666666666666
+    },
+    "vaporize_remaining": {
+      "gpt-5.6-luna|A0": 1.0,
+      "gpt-5.6-terra|A0": 1.0,
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|A2": 1.0,
+      "gpt-5.6-terra|A2": 1.0,
+      "gpt-5.6-terra|B": 1.0
+    }
+  },
+  "tool_vs_grader_gap": {
+    "tasks": 50,
+    "max_relative": 0.00114229488488271,
+    "mean_relative": 8.10919518588542e-05
+  },
+  "task_info": {
+    "pivot-dev-b1484-s22-v0": {
+      "template": "subcooling",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-dev-b1876-s22-v0": {
+      "template": "subcooling",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-dev-b3173-s22-v0": {
+      "template": "hydrostatic",
+      "kind": "unit_conversion",
+      "unit": "feet (level) or psid (D/P)"
+    },
+    "pivot-dev-b3378-s22-v0": {
+      "template": "moisture_removed",
+      "kind": "other_numeric",
+      "unit": "lbm"
+    },
+    "pivot-dev-b3778-s22-v0": {
+      "template": "moisture_removed",
+      "kind": "other_numeric",
+      "unit": "lbm"
+    },
+    "pivot-dev-b3873-s22-v0": {
+      "template": "hydrostatic",
+      "kind": "unit_conversion",
+      "unit": "feet (level) or psid (D/P)"
+    },
+    "pivot-dev-b7240-s22-v0": {
+      "template": "generator_output",
+      "kind": "other_numeric",
+      "unit": "MW"
+    },
+    "pivot-dev-b7700-s22-v0": {
+      "template": "generator_output",
+      "kind": "other_numeric",
+      "unit": "MW"
+    },
+    "pivot-dev-p1275-s22-v0": {
+      "template": "superheat",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-dev-p1275-s22-v1": {
+      "template": "superheat",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-dev-p1277-s22-v0": {
+      "template": "throttle_temperature",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-dev-p141-s22-v0": {
+      "template": "subcooling_margin",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-dev-p1477-s22-v1": {
+      "template": "throttle_temperature",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-dev-p1773-s22-v0": {
+      "template": "gauge_abs",
+      "kind": "unit_conversion",
+      "unit": "psi (gauge or absolute, as the question asks)"
+    },
+    "pivot-dev-p1775-s22-v0": {
+      "template": "heat_to_steam",
+      "kind": "state_property",
+      "unit": "Btu"
+    },
+    "pivot-dev-p1875-s22-v0": {
+      "template": "turbine_work",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-dev-p1976-s22-v0": {
+      "template": "mixture_quality",
+      "kind": "state_property",
+      "unit": "percent"
+    },
+    "pivot-dev-p1976-s22-v1": {
+      "template": "mixture_quality",
+      "kind": "state_property",
+      "unit": "percent"
+    },
+    "pivot-dev-p2173-s22-v0": {
+      "template": "vacuum",
+      "kind": "unit_conversion",
+      "unit": "psia or inches Hg vacuum"
+    },
+    "pivot-dev-p2375-s22-v1": {
+      "template": "heat_to_steam",
+      "kind": "state_property",
+      "unit": "Btu"
+    },
+    "pivot-dev-p2377-s22-v0": {
+      "template": "throttle_temp_phase",
+      "kind": "state_property",
+      "unit": "degF + phase"
+    },
+    "pivot-dev-p2475-s22-v0": {
+      "template": "superheat_heat",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-dev-p2478-s22-v1": {
+      "template": "turbine_ideal",
+      "kind": "state_property",
+      "unit": "Btu/lbm + percent moisture"
+    },
+    "pivot-dev-p2478-s22-v2": {
+      "template": "turbine_ideal",
+      "kind": "state_property",
+      "unit": "Btu/lbm + percent moisture"
+    },
+    "pivot-dev-p273-s22-v0": {
+      "template": "vacuum",
+      "kind": "unit_conversion",
+      "unit": "psia or inches Hg vacuum"
+    },
+    "pivot-dev-p275-s22-v0": {
+      "template": "sat_pressure",
+      "kind": "state_property",
+      "unit": "psig"
+    },
+    "pivot-dev-p275-s22-v1": {
+      "template": "sat_pressure",
+      "kind": "state_property",
+      "unit": "psig"
+    },
+    "pivot-dev-p2778-s22-v0": {
+      "template": "carnot",
+      "kind": "state_property",
+      "unit": "percent"
+    },
+    "pivot-dev-p2778-s22-v1": {
+      "template": "carnot",
+      "kind": "state_property",
+      "unit": "percent"
+    },
+    "pivot-dev-p3175-s22-v0": {
+      "template": "superheat_heat",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-dev-p376-s22-v0": {
+      "template": "mixture_enthalpy",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-dev-p376-s22-v1": {
+      "template": "mixture_enthalpy",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-dev-p377-s22-v0": {
+      "template": "throttle_temp_phase",
+      "kind": "state_property",
+      "unit": "degF + phase"
+    },
+    "pivot-dev-p4739-s22-v0": {
+      "template": "vaporize_remaining",
+      "kind": "state_property",
+      "unit": "Btu"
+    },
+    "pivot-dev-p4739-s22-v1": {
+      "template": "vaporize_remaining",
+      "kind": "state_property",
+      "unit": "Btu"
+    },
+    "pivot-dev-p474-s22-v0": {
+      "template": "condenser_pressure",
+      "kind": "state_property",
+      "unit": "psia"
+    },
+    "pivot-dev-p474-s22-v1": {
+      "template": "condenser_pressure",
+      "kind": "state_property",
+      "unit": "psia"
+    },
+    "pivot-dev-p5340-s22-v0": {
+      "template": "throttle_quality",
+      "kind": "state_property",
+      "unit": "percent quality (or 'superheated')"
+    },
+    "pivot-dev-p5340-s22-v2": {
+      "template": "throttle_quality",
+      "kind": "state_property",
+      "unit": "percent quality (or 'superheated')"
+    },
+    "pivot-dev-p5439-s22-v0": {
+      "template": "turbine_work",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-dev-p575-s22-v0": {
+      "template": "sg_pressure_margin",
+      "kind": "state_property",
+      "unit": "psia"
+    },
+    "pivot-dev-p6339-s22-v0": {
+      "template": "reheater_exit_temp",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-dev-p6339-s22-v1": {
+      "template": "reheater_exit_temp",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-dev-p675-s22-v0": {
+      "template": "sg_pressure_margin",
+      "kind": "state_property",
+      "unit": "psia"
+    },
+    "pivot-dev-p6939-s22-v0": {
+      "template": "pool_boiloff",
+      "kind": "state_property",
+      "unit": "lbm/hr"
+    },
+    "pivot-dev-p7439-s22-v0": {
+      "template": "decay_heat_feed",
+      "kind": "state_property",
+      "unit": "lbm/hr"
+    },
+    "pivot-dev-p7439-s22-v1": {
+      "template": "decay_heat_feed",
+      "kind": "state_property",
+      "unit": "lbm/hr"
+    },
+    "pivot-dev-p75-s22-v1": {
+      "template": "subcooling_margin",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-dev-p7659-s22-v0": {
+      "template": "turbine_exhaust_dry",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-dev-p7659-s22-v1": {
+      "template": "turbine_exhaust_dry",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-dev-p7719-s22-v0": {
+      "template": "pool_boiloff",
+      "kind": "state_property",
+      "unit": "lbm/hr"
+    },
+    "pivot-dev-p7800-s22-v0": {
+      "template": "makeup_heat",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-dev-p7800-s22-v1": {
+      "template": "makeup_heat",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-dev-p873-s22-v0": {
+      "template": "gauge_abs",
+      "kind": "unit_conversion",
+      "unit": "psi (gauge or absolute, as the question asks)"
+    }
+  }
+}

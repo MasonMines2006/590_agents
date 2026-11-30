@@ -306,7 +306,11 @@ def classify(trial: Trial, task: Task) -> None:
     # this variant's key, i.e. the model answered from memory of the original.
     if is_number and task.parent_key is not None and not close(task.parent_key, task.answer, task):
         trial.stale_key = close(float(value), task.parent_key, task)  # type: ignore[arg-type]
-    if trial.exception in INFRA_EXCEPTIONS:
+    if trial.exception in INFRA_EXCEPTIONS or (
+        # The agent process crashed before the model returned anything: setup (uv, apt)
+        # failed or the API connection dropped. Never true of a model that answered.
+        trial.exception == "NonZeroAgentExitCodeError" and trial.model_calls == 0
+    ):
         trial.error_code = "infra"
         return
     if trial.reward >= 1.0:

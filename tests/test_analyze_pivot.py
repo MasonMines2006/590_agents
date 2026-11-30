@@ -184,3 +184,26 @@ def test_agent_time_is_reported_per_concurrency_setting() -> None:
     cell = ap.cell_summary([fast, slow])
 
     assert cell["agent_seconds_by_concurrency"] == {"2": 10.0, "12": 30.0}
+
+
+@pytest.mark.parametrize(
+    ("model_calls", "code"),
+    [(0, "infra"), (3, "timeout_or_crash")],
+)
+def test_crash_before_any_model_output_is_infra_not_a_model_failure(
+    model_calls: int, code: str
+) -> None:
+    # Seen on Nov 29-30: `uv sync` failed or the API connection dropped before the first reply.
+    trial = make_trial(0.0, None, exception="NonZeroAgentExitCodeError", model_calls=model_calls)
+
+    ap.classify(trial, make_task())
+
+    assert trial.error_code == code  # type: ignore[attr-defined]
+
+
+def test_an_agent_timeout_counts_as_a_failure_even_without_diagnostics() -> None:
+    trial = make_trial(0.0, None, exception="AgentTimeoutError", model_calls=0)
+
+    ap.classify(trial, make_task())
+
+    assert trial.error_code == "timeout_or_crash"  # type: ignore[attr-defined]

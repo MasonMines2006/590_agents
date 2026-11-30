@@ -1,0 +1,39 @@
+{
+  "title": "One run, step by step",
+  "trial": "dev-pivot_b-gpt-5.6-luna-20261128-220234/pivot-dev-p1275-s22-v0__7wP6n8D",
+  "arm": "B",
+  "model": "gpt-5.6-luna",
+  "reward": 1,
+  "tokens": 4475,
+  "seconds": 12,
+  "steps": [
+    {
+      "k": "q",
+      "t": "For steam at 310 psia and 630\u00b0F, what is the approximate amount of superheat?"
+    },
+    {
+      "k": "call",
+      "t": "load_skill(\"steam-properties\")"
+    },
+    {
+      "k": "out",
+      "t": "steam-properties skill: valid pairs, units, a worked example"
+    },
+    {
+      "k": "call",
+      "t": "steam_properties(pressure=310 psia, quality=1)"
+    },
+    {
+      "k": "out",
+      "t": "phase: saturated vapor \u00b7 temperature_F: 420.3837 \u00b7 pressure_psia: 310.0 \u00b7 specific_enthalpy_Btu_per_lbm: 1203.65 \u00b7 specific_entropy_Btu_per_lbmR: 1.508233 \u00b7 quality: 1.0 \u00b7 saturat\u2026"
+    },
+    {
+      "k": "call",
+      "t": "submit_answer(value=210, unit=\"degF\", flagged=False)"
+    },
+    {
+      "k": "ok",
+      "t": "graded: 210 vs key 209.6 degF \u2192 correct (\u00b11%)"
+    }
+  ]
+}

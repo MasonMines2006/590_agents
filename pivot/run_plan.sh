@@ -28,25 +28,7 @@ trap 'kill $WATCHDOG 2>/dev/null' EXIT
 
 # Prints "<missing> <task>" lines for the short tasks of one cell.
 plan() {
-  python3 - "$REPO" "$TASKS_DIR" "$SET" "$1" "$2" "$WANT" "$3" <<'PY'
-import glob, json, sys
-from collections import Counter
-from pathlib import Path
-repo, tasks_dir, set_name, model, arm, want, tasks_file = sys.argv[1:8]
-if tasks_file:
-    names = [l.split()[0] for l in (Path(repo) / tasks_file).read_text().splitlines()
-             if l.strip() and not l.startswith("#")]
-else:
-    names = sorted(p.name for p in Path(tasks_dir).glob(f"pivot-{set_name}-*"))
-done = Counter()
-for path in glob.glob(f"{repo}/pivot/jobs/{set_name}-{arm}-{model}-*/*/result.json"):
-    result = json.loads(Path(path).read_text())
-    if not result.get("exception_info") and result.get("verifier_result"):
-        done[result["task_name"]] += 1
-for name in names:
-    if int(want) - done[name] > 0:
-        print(int(want) - done[name], name)
-PY
+    python3 "$REPO/pivot/plan_missing.py" "$SET" "$1" "$2" "$WANT" ${3:+--tasks-file "$3"}
 }
 
 for ENTRY in "$@"; do
