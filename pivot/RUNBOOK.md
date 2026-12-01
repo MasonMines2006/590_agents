@@ -52,8 +52,9 @@
 - Nov 28 22:04 → Nov 29 ~11:15: two streams (luna, terra) of 6 trials each, 12 at once.
 - From Nov 29 ~11:15: **2 trials at a time in total**, one job after another
   (`pivot/run_queue.sh`, `CONCURRENCY=2`), because the laptop was overloaded.
-- Concurrency changes only wall time, never the prompt, tools, budget or model, so
-  accuracy and token counts are comparable across the change. **Time is not**: agent
+- Concurrency never changes the prompt, tools or model. It **could** affect accuracy
+  through the 30 s API timeout, and in dev A1 ran 12 at once while B ran 2, so dev cannot
+  rule that out. The final run therefore uses a fixed concurrency of 2 for every cell. **Time is not**: agent
   seconds per run include API latency and CPU contention, so the analysis reports
   time per concurrency setting (`concurrency` column in `*_trials.csv`).
 - Interrupted trials (`CancelledError`) were rerun with `harbor job resume`.
@@ -90,10 +91,16 @@ frozen tasks. With layer caching the build takes seconds; the hang was BuildKit,
 the build itself. Pre-pulling the base image (`docker pull python:3.12-slim-bookworm`)
 is the one cheap step that helps.
 
+## Dev finding kept as is: luna B "no answer"
+
+12 of luna's 162 B runs computed with the steam tool and then never called `submit_answer`
+(one more hit the time limit while the Mac slept). They are scored as failures, and the
+harness was not changed to rescue them.
+
 ## Order of operations
 
 ```bash
 make pivot-dev          # tops dev up to 3 scored trials per task
 git tag pivot-final-v1  # freeze; run_arms.sh compares the frozen files with this tag
-make pivot-final        # 20 held-out tasks, 3 trials, 480 runs, in balanced rounds
+CONCURRENCY_FIXED=2 make pivot-final   # 20 held-out tasks, 3 trials, 480 runs, in balanced rounds
 ```
