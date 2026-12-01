@@ -245,6 +245,7 @@ python3 pivot/build_assets.py</code></pre>
    "stale_key_rate": 0.018518518518518517,
    "nudged_runs": 7,
    "leaky_runs": 0,
+   "table_leaks": 0,
    "exceptions": 1,
    "infra_errors": 6
   },
@@ -290,6 +291,7 @@ python3 pivot/build_assets.py</code></pre>
    "stale_key_rate": 0.04938271604938271,
    "nudged_runs": 12,
    "leaky_runs": 0,
+   "table_leaks": 0,
    "exceptions": 2,
    "infra_errors": 35
   },
@@ -335,54 +337,56 @@ python3 pivot/build_assets.py</code></pre>
    "stale_key_rate": 0.0,
    "nudged_runs": 4,
    "leaky_runs": 0,
+   "table_leaks": 0,
    "exceptions": 3,
    "infra_errors": 2
   },
   "gpt-5.6-luna|B": {
-   "n": 97,
-   "correct": 87,
-   "accuracy": 0.8969072164948454,
+   "n": 101,
+   "correct": 91,
+   "accuracy": 0.900990099009901,
    "ci95": [
-    0.8205423248850294,
-    0.9430325068777616
+    0.8272681574318813,
+    0.9453269672860046
    ],
    "tasks": 51,
    "k": 1,
    "pass_hat_k": 0.8823529411764706,
    "pass_at_k": 0.9411764705882353,
-   "mean_input_tokens": 5204.030927835051,
-   "mean_cached_tokens": 2616.4123711340208,
-   "mean_output_tokens": 243.4536082474227,
-   "mean_total_tokens": 5447.484536082474,
-   "tokens_per_correct": 6073.632183908046,
-   "mean_agent_seconds": 28.071162195876287,
+   "mean_input_tokens": 5215.40594059406,
+   "mean_cached_tokens": 2595.3168316831684,
+   "mean_output_tokens": 242.53465346534654,
+   "mean_total_tokens": 5457.940594059406,
+   "tokens_per_correct": 6057.714285714285,
+   "mean_agent_seconds": 27.659379653465347,
    "agent_seconds_by_concurrency": {
-    "2": 28.071162195876287
+    "2": 27.659379653465347
    },
-   "mean_trial_seconds": 105.99211589690722,
-   "awake_trial_seconds": 91.06409195454545,
-   "total_tokens": 528406,
-   "mean_model_calls": 3.1752577319587627,
+   "mean_trial_seconds": 104.30511316831684,
+   "awake_trial_seconds": 89.86110086956522,
+   "total_tokens": 551252,
+   "mean_model_calls": 3.1881188118811883,
    "tool_calls_per_run": {
-    "load_skill": 0.7319587628865979,
-    "steam_properties": 1.1134020618556701,
-    "submit_answer": 0.9690721649484536,
-    "shell": 0.1958762886597938
+    "load_skill": 0.7425742574257426,
+    "steam_properties": 1.1287128712871286,
+    "submit_answer": 0.9702970297029703,
+    "shell": 0.18811881188118812
    },
-   "tool_error_rate": 0.00684931506849315,
+   "tool_error_rate": 0.00980392156862745,
    "errors": {
     "wrong_value": 7,
     "no_answer": 3
    },
    "stop_reasons": {
-    "submitted": 94,
+    "submitted": 98,
     "no_submission": 2,
     "time_limit": 1
    },
    "stale_key": 3,
-   "stale_key_rate": 0.030927835051546393,
+   "stale_key_rate": 0.0297029702970297,
    "nudged_runs": 14,
    "leaky_runs": 0,
+   "table_leaks": 0,
    "exceptions": 0,
    "infra_errors": 25
   },
@@ -427,6 +431,7 @@ python3 pivot/build_assets.py</code></pre>
    "stale_key_rate": 0.03508771929824561,
    "nudged_runs": 0,
    "leaky_runs": 0,
+   "table_leaks": 0,
    "exceptions": 2,
    "infra_errors": 3
   },
@@ -474,6 +479,7 @@ python3 pivot/build_assets.py</code></pre>
    "stale_key_rate": 0.0196078431372549,
    "nudged_runs": 1,
    "leaky_runs": 0,
+   "table_leaks": 2,
    "exceptions": 7,
    "infra_errors": 40
   },
@@ -519,6 +525,7 @@ python3 pivot/build_assets.py</code></pre>
    "stale_key_rate": 0.0,
    "nudged_runs": 0,
    "leaky_runs": 0,
+   "table_leaks": 0,
    "exceptions": 2,
    "infra_errors": 0
   },
@@ -565,6 +572,7 @@ python3 pivot/build_assets.py</code></pre>
    "stale_key_rate": 0.01875,
    "nudged_runs": 2,
    "leaky_runs": 0,
+   "table_leaks": 0,
    "exceptions": 0,
    "infra_errors": 2
   }
@@ -574,11 +582,12 @@ python3 pivot/build_assets.py</code></pre>
   "tasks": 50
  },
  "leak": {
-  "runs": 801,
-  "leaky": 0
+  "runs": 805,
+  "leaky": 0,
+  "tables": 2
  },
  "runs": {
-  "dev": 914,
+  "dev": 918,
   "final": 0
  },
  "trace": {
@@ -622,8 +631,8 @@ python3 pivot/build_assets.py</code></pre>
  },
  "notes": {
   "gap_sentence": "Across 50 tasks the largest IF97 vs IAPWS-95 difference in the key is 0.114%, far inside the 1% grading tolerance, so a correct tool answer is never marked wrong by the formulation gap.",
-  "leak_sentence": "Result: 0 of 801 runs could import a steam library.",
-  "runs_sentence": "914 dev runs and 0 held-out runs.",
+  "leak_sentence": "Result: 0 of 805 runs could import a steam library, and 2 runs outside A2 read A2's printed tables (all in dev, before they were removed from the other arms' containers).",
+  "runs_sentence": "918 dev runs and 0 held-out runs.",
   "baseline_sentence": "A1 scored gpt-5.6-luna 70% (95% CI 62\u201376%) and gpt-5.6-terra 75% (95% CI 67\u201381%)."
  }
 }

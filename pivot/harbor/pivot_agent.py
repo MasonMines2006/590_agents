@@ -13,6 +13,7 @@ generic. Harbor finds it through PYTHONPATH (see `make pivot-dev` in the Makefil
 """
 
 import shlex
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -28,6 +29,16 @@ from harbor.environments.base import BaseEnvironment  # pyright: ignore[reportMi
 
 # Agents whose container needs the steam library.
 AGENTS_WITH_STEAM_TOOL = {"pivot_b"}
+# Agents whose container gets the printed tables. In dev, 4 of 312 A1 runs found them on
+# disk (they used to ship in every container), which gave A1 the help only A2 should have.
+AGENTS_WITH_TABLES = {"pivot_a2"}
+TABLES = "src/agents590/masons_special_agent/steam_tables"
+
+
+def remove_other_arms_help(stage: Path, agent: str) -> None:
+    """Delete the printed tables from the staged source unless this arm is meant to have them."""
+    if agent not in AGENTS_WITH_TABLES:
+        shutil.rmtree(stage / TABLES)
 
 
 class PivotAgent(LocalCliAgent):  # type: ignore[misc]
@@ -54,6 +65,7 @@ class PivotAgent(LocalCliAgent):  # type: ignore[misc]
         with TemporaryDirectory(prefix="harbor-pivot-agent-") as directory:
             stage = Path(directory)
             stage_package(self.options.package_path, stage)
+            remove_other_arms_help(stage, self.options.agent)
             await environment.upload_dir(stage, _SOURCE_DIR)
 
         await self.ensure_system_dependencies(environment, ("curl",))

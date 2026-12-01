@@ -181,6 +181,7 @@ def build_data() -> dict[str, object]:
     data["leak"] = {
         "runs": sum(c["n"] for c in all_cells),
         "leaky": sum(c["leaky_runs"] for c in all_cells),
+        "tables": sum(c["table_leaks"] for c in all_cells),
     }
     data["runs"] = {
         "dev": dev["n_trials"] if dev else 0,
@@ -208,7 +209,9 @@ def automatic_notes(data: dict[str, object], dev: dict[str, object] | None) -> d
     )
     leak = data["leak"]  # type: ignore[assignment]
     notes["leak_sentence"] = (
-        f"Result: {leak['leaky']} of {leak['runs']:,} runs could import a steam library."  # type: ignore[index]
+        f"Result: {leak['leaky']} of {leak['runs']:,} runs could import a steam library, and "
+        f"{leak['tables']} runs outside A2 read A2's printed tables (all in dev, before they "
+        "were removed from the other arms' containers)."
     )
     runs = data["runs"]  # type: ignore[assignment]
     notes["runs_sentence"] = f"{runs['dev']:,} dev runs and {runs['final']:,} held-out runs."  # type: ignore[index]

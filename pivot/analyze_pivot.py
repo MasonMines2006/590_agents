@@ -106,6 +106,7 @@ class Trial:
     tool_errors: int = 0
     nudges: int = 0
     leak: str = ""
+    tables_read: bool = False  # printed steam tables seen in tool output (A2 only, by design)
     error_code: str = ""
     stale_key: bool = False
     concurrency: int = 0
@@ -248,6 +249,10 @@ def load_trials(job_glob: str, tasks: dict[str, Task]) -> list[Trial]:
             trial.cached_tokens = int(agent_result.get("n_cache_tokens") or 0)
             trial.output_tokens = int(agent_result.get("n_output_tokens") or 0)
             read_diagnostics(trial, result_path.parent / "agent" / "pivot_diagnostics.json")
+            trajectory = result_path.parent / "agent" / "trajectory.json"
+            if trajectory.is_file():
+                text = trajectory.read_text()
+                trial.tables_read = "SATURATED WATER AND STEAM" in text or "saturated_by_" in text
             if task is not None:
                 classify(trial, task)
             trials.append(trial)
@@ -488,6 +493,7 @@ def cell_summary(trials: list[Trial]) -> dict[str, object]:
         "stale_key_rate": sum(1 for t in trials if t.stale_key) / n if n else 0.0,
         "nudged_runs": sum(1 for t in trials if t.nudges),
         "leaky_runs": sum(1 for t in trials if t.leak),
+        "table_leaks": sum(1 for t in trials if t.tables_read and t.arm != "A2"),
         "exceptions": sum(1 for t in trials if t.exception),
         "infra_errors": infra_errors,
     }
