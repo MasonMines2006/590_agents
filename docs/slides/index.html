@@ -46,6 +46,7 @@ h1 em{font-style:normal;color:var(--b)}
   background:#fff8;display:none}
 body.placeholder .slide[data-results] .stamp{display:block}
 /* SVG text uses viewBox units (px here), which scale with the slide; cqw would scale twice. */
+.label,.label-ink{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
 .label{font-family:var(--mono);font-size:12px;fill:var(--mute);letter-spacing:.06em}
 .label-ink{font-family:var(--mono);font-size:13px;fill:var(--ink)}
 .big{font-family:var(--display);font-weight:800;fill:var(--ink)}
@@ -168,7 +169,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <!-- 3 · QUESTION ========================================================= -->
 <section class="slide" data-title="Question">
   <div class="eyebrow">02 · research question</div>
-  <h1>Does a steam tool close the gap?</h1>
+  <h1>Can a tool close the gap?</h1>
   <div class="viz"><svg id="question-viz" viewBox="0 0 1000 420" role="img" aria-label="Hypothesis: the tool lifts the smaller model more, toward a 95 percent target"></svg></div>
   <aside class="notes" data-who="Mason">Question: does a typed IAPWS-IF97 steam-property tool raise accuracy on these variants, for a smaller and a larger model of the same family, and at what token and time cost? Hypothesis: the gain is biggest for the smaller model, because its errors are property lookups and arithmetic, the error class PAL (Gao et al. 2023) and Goodell et al. (2025) removed by moving computation into code. Target: 95% with the tool, the bar a regulator would want. (≈30 s)</aside>
 </section>
@@ -329,7 +330,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <script id="pivot-data" type="application/json">
 {
- "placeholder": true,
+ "placeholder": false,
  "models": [
   "gpt-5.6-luna",
   "gpt-5.6-terra"
@@ -719,31 +720,2027 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
    "rate_limited": 0
   }
  },
+ "final": {
+  "gpt-5.6-luna|A0": {
+   "n": 60,
+   "correct": 41,
+   "accuracy": 0.6833333333333333,
+   "ci95": [
+    0.5576623287169538,
+    0.7869413251704964
+   ],
+   "tasks": 20,
+   "k": 3,
+   "pass_hat_k": 0.55,
+   "pass_at_k": 0.85,
+   "mean_input_tokens": 764.8166666666667,
+   "mean_cached_tokens": 0.0,
+   "mean_output_tokens": 985.1666666666666,
+   "mean_total_tokens": 1749.9833333333333,
+   "tokens_per_correct": 2560.951219512195,
+   "mean_agent_seconds": 15.919506583333334,
+   "agent_seconds_by_concurrency": {
+    "2": 15.2840138,
+    "6": 16.237252975
+   },
+   "mean_trial_seconds": 49.04252248333333,
+   "awake_trial_seconds": 49.04252248333333,
+   "total_tokens": 104999,
+   "mean_model_calls": 1.0333333333333334,
+   "tool_calls_per_run": {
+    "submit_answer": 0.9666666666666667
+   },
+   "tool_error_rate": 0.0,
+   "errors": {
+    "wrong_value": 17,
+    "timeout_or_crash": 2
+   },
+   "stop_reasons": {
+    "submitted": 58,
+    "error": 2
+   },
+   "stale_key": 1,
+   "stale_key_rate": 0.016666666666666666,
+   "nudged_runs": 4,
+   "leaky_runs": 0,
+   "table_leaks": 0,
+   "exceptions": 2,
+   "infra_errors": 0,
+   "rate_limited": 0
+  },
+  "gpt-5.6-luna|A1": {
+   "n": 60,
+   "correct": 42,
+   "accuracy": 0.7,
+   "ci95": [
+    0.5749129195048435,
+    0.8010183392814656
+   ],
+   "tasks": 20,
+   "k": 3,
+   "pass_hat_k": 0.6,
+   "pass_at_k": 0.8,
+   "mean_input_tokens": 2225.0833333333335,
+   "mean_cached_tokens": 547.3,
+   "mean_output_tokens": 1234.4333333333334,
+   "mean_total_tokens": 3459.516666666667,
+   "tokens_per_correct": 4942.166666666667,
+   "mean_agent_seconds": 22.570725883333335,
+   "agent_seconds_by_concurrency": {
+    "2": 26.760661449999997,
+    "6": 20.4757581
+   },
+   "mean_trial_seconds": 69.29289385,
+   "awake_trial_seconds": 69.29289385,
+   "total_tokens": 207571,
+   "mean_model_calls": 1.6333333333333333,
+   "tool_calls_per_run": {
+    "submit_answer": 0.95,
+    "shell": 0.6
+   },
+   "tool_error_rate": 0.043010752688172046,
+   "errors": {
+    "wrong_value": 15,
+    "timeout_or_crash": 3
+   },
+   "stop_reasons": {
+    "submitted": 57,
+    "error": 3
+   },
+   "stale_key": 0,
+   "stale_key_rate": 0.0,
+   "nudged_runs": 5,
+   "leaky_runs": 0,
+   "table_leaks": 0,
+   "exceptions": 3,
+   "infra_errors": 0,
+   "rate_limited": 0
+  },
+  "gpt-5.6-luna|A2": {
+   "n": 60,
+   "correct": 49,
+   "accuracy": 0.8166666666666667,
+   "ci95": [
+    0.7008024615073325,
+    0.8944220315709903
+   ],
+   "tasks": 20,
+   "k": 3,
+   "pass_hat_k": 0.65,
+   "pass_at_k": 0.95,
+   "mean_input_tokens": 13129.533333333333,
+   "mean_cached_tokens": 8515.966666666667,
+   "mean_output_tokens": 606.8,
+   "mean_total_tokens": 13736.333333333334,
+   "tokens_per_correct": 16820.0,
+   "mean_agent_seconds": 16.638507816666667,
+   "agent_seconds_by_concurrency": {
+    "2": 14.5021186,
+    "6": 17.706702425
+   },
+   "mean_trial_seconds": 51.95793725,
+   "awake_trial_seconds": 51.95793725,
+   "total_tokens": 824180,
+   "mean_model_calls": 6.066666666666666,
+   "tool_calls_per_run": {
+    "shell": 5.0,
+    "submit_answer": 1.0
+   },
+   "tool_error_rate": 0.1361111111111111,
+   "errors": {
+    "wrong_value": 11
+   },
+   "stop_reasons": {
+    "submitted": 60
+   },
+   "stale_key": 0,
+   "stale_key_rate": 0.0,
+   "nudged_runs": 4,
+   "leaky_runs": 0,
+   "table_leaks": 0,
+   "exceptions": 0,
+   "infra_errors": 0,
+   "rate_limited": 0
+  },
+  "gpt-5.6-luna|B": {
+   "n": 60,
+   "correct": 54,
+   "accuracy": 0.9,
+   "ci95": [
+    0.798505351773914,
+    0.9533571657987043
+   ],
+   "tasks": 20,
+   "k": 3,
+   "pass_hat_k": 0.85,
+   "pass_at_k": 0.95,
+   "mean_input_tokens": 5821.583333333333,
+   "mean_cached_tokens": 2997.8166666666666,
+   "mean_output_tokens": 246.28333333333333,
+   "mean_total_tokens": 6067.866666666667,
+   "tokens_per_correct": 6742.074074074074,
+   "mean_agent_seconds": 21.067744166666667,
+   "agent_seconds_by_concurrency": {
+    "2": 21.22748995,
+    "6": 20.987871275
+   },
+   "mean_trial_seconds": 72.27255123333333,
+   "awake_trial_seconds": 72.27255123333333,
+   "total_tokens": 364072,
+   "mean_model_calls": 3.4833333333333334,
+   "tool_calls_per_run": {
+    "submit_answer": 0.9666666666666667,
+    "load_skill": 0.8,
+    "steam_properties": 1.2333333333333334,
+    "shell": 0.26666666666666666
+   },
+   "tool_error_rate": 0.015306122448979591,
+   "errors": {
+    "wrong_value": 4,
+    "no_answer": 2
+   },
+   "stop_reasons": {
+    "submitted": 58,
+    "no_submission": 2
+   },
+   "stale_key": 0,
+   "stale_key_rate": 0.0,
+   "nudged_runs": 11,
+   "leaky_runs": 0,
+   "table_leaks": 0,
+   "exceptions": 0,
+   "infra_errors": 3,
+   "rate_limited": 1
+  },
+  "gpt-5.6-terra|A0": {
+   "n": 60,
+   "correct": 44,
+   "accuracy": 0.7333333333333333,
+   "ci95": [
+    0.6099128680007747,
+    0.8286736005832526
+   ],
+   "tasks": 20,
+   "k": 3,
+   "pass_hat_k": 0.55,
+   "pass_at_k": 0.95,
+   "mean_input_tokens": 569.7666666666667,
+   "mean_cached_tokens": 0.0,
+   "mean_output_tokens": 642.6166666666667,
+   "mean_total_tokens": 1212.3833333333334,
+   "tokens_per_correct": 1653.25,
+   "mean_agent_seconds": 14.155789916666667,
+   "agent_seconds_by_concurrency": {
+    "2": 13.16162165,
+    "6": 14.65287405
+   },
+   "mean_trial_seconds": 47.2662316,
+   "awake_trial_seconds": 47.2662316,
+   "total_tokens": 72743,
+   "mean_model_calls": 0.9833333333333333,
+   "tool_calls_per_run": {
+    "submit_answer": 0.9833333333333333
+   },
+   "tool_error_rate": 0.0,
+   "errors": {
+    "wrong_value": 15,
+    "timeout_or_crash": 1
+   },
+   "stop_reasons": {
+    "submitted": 59,
+    "error": 1
+   },
+   "stale_key": 1,
+   "stale_key_rate": 0.016666666666666666,
+   "nudged_runs": 0,
+   "leaky_runs": 0,
+   "table_leaks": 0,
+   "exceptions": 1,
+   "infra_errors": 0,
+   "rate_limited": 0
+  },
+  "gpt-5.6-terra|A1": {
+   "n": 60,
+   "correct": 44,
+   "accuracy": 0.7333333333333333,
+   "ci95": [
+    0.6099128680007747,
+    0.8286736005832526
+   ],
+   "tasks": 20,
+   "k": 3,
+   "pass_hat_k": 0.55,
+   "pass_at_k": 0.9,
+   "mean_input_tokens": 1291.7333333333333,
+   "mean_cached_tokens": 152.31666666666666,
+   "mean_output_tokens": 910.7,
+   "mean_total_tokens": 2202.4333333333334,
+   "tokens_per_correct": 3003.318181818182,
+   "mean_agent_seconds": 19.0010039,
+   "agent_seconds_by_concurrency": {
+    "2": 21.4386238,
+    "6": 17.78219395
+   },
+   "mean_trial_seconds": 60.62847445,
+   "awake_trial_seconds": 60.62847445,
+   "total_tokens": 132146,
+   "mean_model_calls": 1.35,
+   "tool_calls_per_run": {
+    "submit_answer": 1.0,
+    "shell": 0.35
+   },
+   "tool_error_rate": 0.037037037037037035,
+   "errors": {
+    "wrong_value": 16
+   },
+   "stop_reasons": {
+    "submitted": 60
+   },
+   "stale_key": 1,
+   "stale_key_rate": 0.016666666666666666,
+   "nudged_runs": 0,
+   "leaky_runs": 0,
+   "table_leaks": 0,
+   "exceptions": 0,
+   "infra_errors": 0,
+   "rate_limited": 0
+  },
+  "gpt-5.6-terra|A2": {
+   "n": 60,
+   "correct": 52,
+   "accuracy": 0.8666666666666667,
+   "ci95": [
+    0.7583484022266194,
+    0.9308589055482808
+   ],
+   "tasks": 20,
+   "k": 3,
+   "pass_hat_k": 0.75,
+   "pass_at_k": 0.95,
+   "mean_input_tokens": 10075.616666666667,
+   "mean_cached_tokens": 5896.15,
+   "mean_output_tokens": 505.25,
+   "mean_total_tokens": 10580.866666666667,
+   "tokens_per_correct": 12208.692307692309,
+   "mean_agent_seconds": 15.776585233333332,
+   "agent_seconds_by_concurrency": {
+    "2": 14.394595900000002,
+    "6": 16.4675799
+   },
+   "mean_trial_seconds": 49.29928636666667,
+   "awake_trial_seconds": 49.29928636666667,
+   "total_tokens": 634852,
+   "mean_model_calls": 5.4,
+   "tool_calls_per_run": {
+    "shell": 4.383333333333334,
+    "submit_answer": 1.0
+   },
+   "tool_error_rate": 0.17337461300309598,
+   "errors": {
+    "wrong_value": 8
+   },
+   "stop_reasons": {
+    "submitted": 60
+   },
+   "stale_key": 0,
+   "stale_key_rate": 0.0,
+   "nudged_runs": 1,
+   "leaky_runs": 0,
+   "table_leaks": 0,
+   "exceptions": 0,
+   "infra_errors": 0,
+   "rate_limited": 0
+  },
+  "gpt-5.6-terra|B": {
+   "n": 60,
+   "correct": 55,
+   "accuracy": 0.9166666666666666,
+   "ci95": [
+    0.8193105788446039,
+    0.9638795436268733
+   ],
+   "tasks": 20,
+   "k": 3,
+   "pass_hat_k": 0.85,
+   "pass_at_k": 0.95,
+   "mean_input_tokens": 4923.266666666666,
+   "mean_cached_tokens": 2171.6833333333334,
+   "mean_output_tokens": 213.65,
+   "mean_total_tokens": 5136.916666666667,
+   "tokens_per_correct": 5603.909090909091,
+   "mean_agent_seconds": 15.850700116666667,
+   "agent_seconds_by_concurrency": {
+    "2": 13.8908199,
+    "6": 16.830640225
+   },
+   "mean_trial_seconds": 55.77613765,
+   "awake_trial_seconds": 55.77613765,
+   "total_tokens": 308215,
+   "mean_model_calls": 3.0833333333333335,
+   "tool_calls_per_run": {
+    "load_skill": 0.7833333333333333,
+    "steam_properties": 1.1333333333333333,
+    "submit_answer": 1.0,
+    "shell": 0.15
+   },
+   "tool_error_rate": 0.0,
+   "errors": {
+    "wrong_value": 5
+   },
+   "stop_reasons": {
+    "submitted": 60
+   },
+   "stale_key": 0,
+   "stale_key_rate": 0.0,
+   "nudged_runs": 1,
+   "leaky_runs": 0,
+   "table_leaks": 0,
+   "exceptions": 0,
+   "infra_errors": 0,
+   "rate_limited": 0
+  }
+ },
+ "paired": {
+  "gpt-5.6-luna": {
+   "all_arms": {
+    "arms": [
+     "A0",
+     "A1",
+     "A2",
+     "B"
+    ],
+    "tasks": 20,
+    "cells": {
+     "A0": {
+      "n": 60,
+      "correct": 41,
+      "accuracy": 0.6833333333333333,
+      "ci95": [
+       0.5576623287169538,
+       0.7869413251704964
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.55,
+      "pass_at_k": 0.85,
+      "mean_input_tokens": 764.8166666666667,
+      "mean_cached_tokens": 0.0,
+      "mean_output_tokens": 985.1666666666666,
+      "mean_total_tokens": 1749.9833333333333,
+      "tokens_per_correct": 2560.951219512195,
+      "mean_agent_seconds": 15.919506583333334,
+      "agent_seconds_by_concurrency": {
+       "2": 15.2840138,
+       "6": 16.237252975
+      },
+      "mean_trial_seconds": 49.04252248333333,
+      "awake_trial_seconds": 49.04252248333333,
+      "total_tokens": 104999,
+      "mean_model_calls": 1.0333333333333334,
+      "tool_calls_per_run": {
+       "submit_answer": 0.9666666666666667
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+       "wrong_value": 17,
+       "timeout_or_crash": 2
+      },
+      "stop_reasons": {
+       "submitted": 58,
+       "error": 2
+      },
+      "stale_key": 1,
+      "stale_key_rate": 0.016666666666666666,
+      "nudged_runs": 4,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 2,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A1": {
+      "n": 60,
+      "correct": 42,
+      "accuracy": 0.7,
+      "ci95": [
+       0.5749129195048435,
+       0.8010183392814656
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.6,
+      "pass_at_k": 0.8,
+      "mean_input_tokens": 2225.0833333333335,
+      "mean_cached_tokens": 547.3,
+      "mean_output_tokens": 1234.4333333333334,
+      "mean_total_tokens": 3459.516666666667,
+      "tokens_per_correct": 4942.166666666667,
+      "mean_agent_seconds": 22.570725883333335,
+      "agent_seconds_by_concurrency": {
+       "2": 26.760661449999997,
+       "6": 20.4757581
+      },
+      "mean_trial_seconds": 69.29289385,
+      "awake_trial_seconds": 69.29289385,
+      "total_tokens": 207571,
+      "mean_model_calls": 1.6333333333333333,
+      "tool_calls_per_run": {
+       "submit_answer": 0.95,
+       "shell": 0.6
+      },
+      "tool_error_rate": 0.043010752688172046,
+      "errors": {
+       "wrong_value": 15,
+       "timeout_or_crash": 3
+      },
+      "stop_reasons": {
+       "submitted": 57,
+       "error": 3
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 5,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 3,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A2": {
+      "n": 60,
+      "correct": 49,
+      "accuracy": 0.8166666666666667,
+      "ci95": [
+       0.7008024615073325,
+       0.8944220315709903
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.65,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 13129.533333333333,
+      "mean_cached_tokens": 8515.966666666667,
+      "mean_output_tokens": 606.8,
+      "mean_total_tokens": 13736.333333333334,
+      "tokens_per_correct": 16820.0,
+      "mean_agent_seconds": 16.638507816666667,
+      "agent_seconds_by_concurrency": {
+       "2": 14.5021186,
+       "6": 17.706702425
+      },
+      "mean_trial_seconds": 51.95793725,
+      "awake_trial_seconds": 51.95793725,
+      "total_tokens": 824180,
+      "mean_model_calls": 6.066666666666666,
+      "tool_calls_per_run": {
+       "shell": 5.0,
+       "submit_answer": 1.0
+      },
+      "tool_error_rate": 0.1361111111111111,
+      "errors": {
+       "wrong_value": 11
+      },
+      "stop_reasons": {
+       "submitted": 60
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 4,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "B": {
+      "n": 60,
+      "correct": 54,
+      "accuracy": 0.9,
+      "ci95": [
+       0.798505351773914,
+       0.9533571657987043
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.85,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 5821.583333333333,
+      "mean_cached_tokens": 2997.8166666666666,
+      "mean_output_tokens": 246.28333333333333,
+      "mean_total_tokens": 6067.866666666667,
+      "tokens_per_correct": 6742.074074074074,
+      "mean_agent_seconds": 21.067744166666667,
+      "agent_seconds_by_concurrency": {
+       "2": 21.22748995,
+       "6": 20.987871275
+      },
+      "mean_trial_seconds": 72.27255123333333,
+      "awake_trial_seconds": 72.27255123333333,
+      "total_tokens": 364072,
+      "mean_model_calls": 3.4833333333333334,
+      "tool_calls_per_run": {
+       "submit_answer": 0.9666666666666667,
+       "load_skill": 0.8,
+       "steam_properties": 1.2333333333333334,
+       "shell": 0.26666666666666666
+      },
+      "tool_error_rate": 0.015306122448979591,
+      "errors": {
+       "wrong_value": 4,
+       "no_answer": 2
+      },
+      "stop_reasons": {
+       "submitted": 58,
+       "no_submission": 2
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 11,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     }
+    },
+    "task_mean": {
+     "A0": 0.6833333333333333,
+     "A1": 0.7,
+     "A2": 0.8166666666666667,
+     "B": 0.9
+    },
+    "gain_a1_to_b": 0.2,
+    "gain_ci95": [
+     0.03333333333333335,
+     0.38333333333333336
+    ]
+   },
+   "a1_b": {
+    "arms": [
+     "A1",
+     "B"
+    ],
+    "tasks": 20,
+    "cells": {
+     "A1": {
+      "n": 60,
+      "correct": 42,
+      "accuracy": 0.7,
+      "ci95": [
+       0.5749129195048435,
+       0.8010183392814656
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.6,
+      "pass_at_k": 0.8,
+      "mean_input_tokens": 2225.0833333333335,
+      "mean_cached_tokens": 547.3,
+      "mean_output_tokens": 1234.4333333333334,
+      "mean_total_tokens": 3459.516666666667,
+      "tokens_per_correct": 4942.166666666667,
+      "mean_agent_seconds": 22.570725883333335,
+      "agent_seconds_by_concurrency": {
+       "2": 26.760661449999997,
+       "6": 20.4757581
+      },
+      "mean_trial_seconds": 69.29289385,
+      "awake_trial_seconds": 69.29289385,
+      "total_tokens": 207571,
+      "mean_model_calls": 1.6333333333333333,
+      "tool_calls_per_run": {
+       "submit_answer": 0.95,
+       "shell": 0.6
+      },
+      "tool_error_rate": 0.043010752688172046,
+      "errors": {
+       "wrong_value": 15,
+       "timeout_or_crash": 3
+      },
+      "stop_reasons": {
+       "submitted": 57,
+       "error": 3
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 5,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 3,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "B": {
+      "n": 60,
+      "correct": 54,
+      "accuracy": 0.9,
+      "ci95": [
+       0.798505351773914,
+       0.9533571657987043
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.85,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 5821.583333333333,
+      "mean_cached_tokens": 2997.8166666666666,
+      "mean_output_tokens": 246.28333333333333,
+      "mean_total_tokens": 6067.866666666667,
+      "tokens_per_correct": 6742.074074074074,
+      "mean_agent_seconds": 21.067744166666667,
+      "agent_seconds_by_concurrency": {
+       "2": 21.22748995,
+       "6": 20.987871275
+      },
+      "mean_trial_seconds": 72.27255123333333,
+      "awake_trial_seconds": 72.27255123333333,
+      "total_tokens": 364072,
+      "mean_model_calls": 3.4833333333333334,
+      "tool_calls_per_run": {
+       "submit_answer": 0.9666666666666667,
+       "load_skill": 0.8,
+       "steam_properties": 1.2333333333333334,
+       "shell": 0.26666666666666666
+      },
+      "tool_error_rate": 0.015306122448979591,
+      "errors": {
+       "wrong_value": 4,
+       "no_answer": 2
+      },
+      "stop_reasons": {
+       "submitted": 58,
+       "no_submission": 2
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 11,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     }
+    },
+    "task_mean": {
+     "A1": 0.7,
+     "B": 0.9
+    },
+    "gain_a1_to_b": 0.2,
+    "gain_ci95": [
+     0.03333333333333335,
+     0.38333333333333336
+    ]
+   }
+  },
+  "gpt-5.6-terra": {
+   "all_arms": {
+    "arms": [
+     "A0",
+     "A1",
+     "A2",
+     "B"
+    ],
+    "tasks": 20,
+    "cells": {
+     "A0": {
+      "n": 60,
+      "correct": 44,
+      "accuracy": 0.7333333333333333,
+      "ci95": [
+       0.6099128680007747,
+       0.8286736005832526
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.55,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 569.7666666666667,
+      "mean_cached_tokens": 0.0,
+      "mean_output_tokens": 642.6166666666667,
+      "mean_total_tokens": 1212.3833333333334,
+      "tokens_per_correct": 1653.25,
+      "mean_agent_seconds": 14.155789916666667,
+      "agent_seconds_by_concurrency": {
+       "2": 13.16162165,
+       "6": 14.65287405
+      },
+      "mean_trial_seconds": 47.2662316,
+      "awake_trial_seconds": 47.2662316,
+      "total_tokens": 72743,
+      "mean_model_calls": 0.9833333333333333,
+      "tool_calls_per_run": {
+       "submit_answer": 0.9833333333333333
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+       "wrong_value": 15,
+       "timeout_or_crash": 1
+      },
+      "stop_reasons": {
+       "submitted": 59,
+       "error": 1
+      },
+      "stale_key": 1,
+      "stale_key_rate": 0.016666666666666666,
+      "nudged_runs": 0,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 1,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A1": {
+      "n": 60,
+      "correct": 44,
+      "accuracy": 0.7333333333333333,
+      "ci95": [
+       0.6099128680007747,
+       0.8286736005832526
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.55,
+      "pass_at_k": 0.9,
+      "mean_input_tokens": 1291.7333333333333,
+      "mean_cached_tokens": 152.31666666666666,
+      "mean_output_tokens": 910.7,
+      "mean_total_tokens": 2202.4333333333334,
+      "tokens_per_correct": 3003.318181818182,
+      "mean_agent_seconds": 19.0010039,
+      "agent_seconds_by_concurrency": {
+       "2": 21.4386238,
+       "6": 17.78219395
+      },
+      "mean_trial_seconds": 60.62847445,
+      "awake_trial_seconds": 60.62847445,
+      "total_tokens": 132146,
+      "mean_model_calls": 1.35,
+      "tool_calls_per_run": {
+       "submit_answer": 1.0,
+       "shell": 0.35
+      },
+      "tool_error_rate": 0.037037037037037035,
+      "errors": {
+       "wrong_value": 16
+      },
+      "stop_reasons": {
+       "submitted": 60
+      },
+      "stale_key": 1,
+      "stale_key_rate": 0.016666666666666666,
+      "nudged_runs": 0,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A2": {
+      "n": 60,
+      "correct": 52,
+      "accuracy": 0.8666666666666667,
+      "ci95": [
+       0.7583484022266194,
+       0.9308589055482808
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.75,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 10075.616666666667,
+      "mean_cached_tokens": 5896.15,
+      "mean_output_tokens": 505.25,
+      "mean_total_tokens": 10580.866666666667,
+      "tokens_per_correct": 12208.692307692309,
+      "mean_agent_seconds": 15.776585233333332,
+      "agent_seconds_by_concurrency": {
+       "2": 14.394595900000002,
+       "6": 16.4675799
+      },
+      "mean_trial_seconds": 49.29928636666667,
+      "awake_trial_seconds": 49.29928636666667,
+      "total_tokens": 634852,
+      "mean_model_calls": 5.4,
+      "tool_calls_per_run": {
+       "shell": 4.383333333333334,
+       "submit_answer": 1.0
+      },
+      "tool_error_rate": 0.17337461300309598,
+      "errors": {
+       "wrong_value": 8
+      },
+      "stop_reasons": {
+       "submitted": 60
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 1,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "B": {
+      "n": 60,
+      "correct": 55,
+      "accuracy": 0.9166666666666666,
+      "ci95": [
+       0.8193105788446039,
+       0.9638795436268733
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.85,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 4923.266666666666,
+      "mean_cached_tokens": 2171.6833333333334,
+      "mean_output_tokens": 213.65,
+      "mean_total_tokens": 5136.916666666667,
+      "tokens_per_correct": 5603.909090909091,
+      "mean_agent_seconds": 15.850700116666667,
+      "agent_seconds_by_concurrency": {
+       "2": 13.8908199,
+       "6": 16.830640225
+      },
+      "mean_trial_seconds": 55.77613765,
+      "awake_trial_seconds": 55.77613765,
+      "total_tokens": 308215,
+      "mean_model_calls": 3.0833333333333335,
+      "tool_calls_per_run": {
+       "load_skill": 0.7833333333333333,
+       "steam_properties": 1.1333333333333333,
+       "submit_answer": 1.0,
+       "shell": 0.15
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+       "wrong_value": 5
+      },
+      "stop_reasons": {
+       "submitted": 60
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 1,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     }
+    },
+    "task_mean": {
+     "A0": 0.7333333333333333,
+     "A1": 0.7333333333333333,
+     "A2": 0.8666666666666666,
+     "B": 0.9166666666666666
+    },
+    "gain_a1_to_b": 0.18333333333333335,
+    "gain_ci95": [
+     0.03333333333333334,
+     0.35
+    ]
+   },
+   "a1_b": {
+    "arms": [
+     "A1",
+     "B"
+    ],
+    "tasks": 20,
+    "cells": {
+     "A1": {
+      "n": 60,
+      "correct": 44,
+      "accuracy": 0.7333333333333333,
+      "ci95": [
+       0.6099128680007747,
+       0.8286736005832526
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.55,
+      "pass_at_k": 0.9,
+      "mean_input_tokens": 1291.7333333333333,
+      "mean_cached_tokens": 152.31666666666666,
+      "mean_output_tokens": 910.7,
+      "mean_total_tokens": 2202.4333333333334,
+      "tokens_per_correct": 3003.318181818182,
+      "mean_agent_seconds": 19.0010039,
+      "agent_seconds_by_concurrency": {
+       "2": 21.4386238,
+       "6": 17.78219395
+      },
+      "mean_trial_seconds": 60.62847445,
+      "awake_trial_seconds": 60.62847445,
+      "total_tokens": 132146,
+      "mean_model_calls": 1.35,
+      "tool_calls_per_run": {
+       "submit_answer": 1.0,
+       "shell": 0.35
+      },
+      "tool_error_rate": 0.037037037037037035,
+      "errors": {
+       "wrong_value": 16
+      },
+      "stop_reasons": {
+       "submitted": 60
+      },
+      "stale_key": 1,
+      "stale_key_rate": 0.016666666666666666,
+      "nudged_runs": 0,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "B": {
+      "n": 60,
+      "correct": 55,
+      "accuracy": 0.9166666666666666,
+      "ci95": [
+       0.8193105788446039,
+       0.9638795436268733
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.85,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 4923.266666666666,
+      "mean_cached_tokens": 2171.6833333333334,
+      "mean_output_tokens": 213.65,
+      "mean_total_tokens": 5136.916666666667,
+      "tokens_per_correct": 5603.909090909091,
+      "mean_agent_seconds": 15.850700116666667,
+      "agent_seconds_by_concurrency": {
+       "2": 13.8908199,
+       "6": 16.830640225
+      },
+      "mean_trial_seconds": 55.77613765,
+      "awake_trial_seconds": 55.77613765,
+      "total_tokens": 308215,
+      "mean_model_calls": 3.0833333333333335,
+      "tool_calls_per_run": {
+       "load_skill": 0.7833333333333333,
+       "steam_properties": 1.1333333333333333,
+       "submit_answer": 1.0,
+       "shell": 0.15
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+       "wrong_value": 5
+      },
+      "stop_reasons": {
+       "submitted": 60
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 1,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     }
+    },
+    "task_mean": {
+     "A1": 0.7333333333333333,
+     "B": 0.9166666666666666
+    },
+    "gain_a1_to_b": 0.18333333333333335,
+    "gain_ci95": [
+     0.03333333333333334,
+     0.35
+    ]
+   }
+  }
+ },
+ "sensitivity": {
+  "without_first_session": {
+   "n": 425,
+   "gpt-5.6-luna": {
+    "arms": [
+     "A0",
+     "A1",
+     "A2",
+     "B"
+    ],
+    "tasks": 20,
+    "cells": {
+     "A0": {
+      "n": 60,
+      "correct": 41,
+      "accuracy": 0.6833333333333333,
+      "ci95": [
+       0.5576623287169538,
+       0.7869413251704964
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.55,
+      "pass_at_k": 0.85,
+      "mean_input_tokens": 764.8166666666667,
+      "mean_cached_tokens": 0.0,
+      "mean_output_tokens": 985.1666666666666,
+      "mean_total_tokens": 1749.9833333333333,
+      "tokens_per_correct": 2560.951219512195,
+      "mean_agent_seconds": 15.919506583333334,
+      "agent_seconds_by_concurrency": {
+       "2": 15.2840138,
+       "6": 16.237252975
+      },
+      "mean_trial_seconds": 49.04252248333333,
+      "awake_trial_seconds": 49.04252248333333,
+      "total_tokens": 104999,
+      "mean_model_calls": 1.0333333333333334,
+      "tool_calls_per_run": {
+       "submit_answer": 0.9666666666666667
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+       "wrong_value": 17,
+       "timeout_or_crash": 2
+      },
+      "stop_reasons": {
+       "submitted": 58,
+       "error": 2
+      },
+      "stale_key": 1,
+      "stale_key_rate": 0.016666666666666666,
+      "nudged_runs": 4,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 2,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A1": {
+      "n": 40,
+      "correct": 27,
+      "accuracy": 0.675,
+      "ci95": [
+       0.5201774606620777,
+       0.7991549784774601
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.6,
+      "pass_at_k": 0.75,
+      "mean_input_tokens": 1989.7,
+      "mean_cached_tokens": 472.95,
+      "mean_output_tokens": 1172.475,
+      "mean_total_tokens": 3162.175,
+      "tokens_per_correct": 4684.7037037037035,
+      "mean_agent_seconds": 20.4757581,
+      "agent_seconds_by_concurrency": {
+       "6": 20.4757581
+      },
+      "mean_trial_seconds": 58.384441474999996,
+      "awake_trial_seconds": 58.384441474999996,
+      "total_tokens": 126487,
+      "mean_model_calls": 1.55,
+      "tool_calls_per_run": {
+       "submit_answer": 0.925,
+       "shell": 0.575
+      },
+      "tool_error_rate": 0.03333333333333333,
+      "errors": {
+       "wrong_value": 10,
+       "timeout_or_crash": 3
+      },
+      "stop_reasons": {
+       "submitted": 37,
+       "error": 3
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 2,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 3,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A2": {
+      "n": 60,
+      "correct": 49,
+      "accuracy": 0.8166666666666667,
+      "ci95": [
+       0.7008024615073325,
+       0.8944220315709903
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.65,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 13129.533333333333,
+      "mean_cached_tokens": 8515.966666666667,
+      "mean_output_tokens": 606.8,
+      "mean_total_tokens": 13736.333333333334,
+      "tokens_per_correct": 16820.0,
+      "mean_agent_seconds": 16.638507816666667,
+      "agent_seconds_by_concurrency": {
+       "2": 14.5021186,
+       "6": 17.706702425
+      },
+      "mean_trial_seconds": 51.95793725,
+      "awake_trial_seconds": 51.95793725,
+      "total_tokens": 824180,
+      "mean_model_calls": 6.066666666666666,
+      "tool_calls_per_run": {
+       "shell": 5.0,
+       "submit_answer": 1.0
+      },
+      "tool_error_rate": 0.1361111111111111,
+      "errors": {
+       "wrong_value": 11
+      },
+      "stop_reasons": {
+       "submitted": 60
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 4,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "B": {
+      "n": 45,
+      "correct": 42,
+      "accuracy": 0.9333333333333333,
+      "ci95": [
+       0.8214339791946774,
+       0.9770679675793814
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.9,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 5914.444444444444,
+      "mean_cached_tokens": 2992.133333333333,
+      "mean_output_tokens": 251.95555555555555,
+      "mean_total_tokens": 6166.4,
+      "tokens_per_correct": 6606.857142857143,
+      "mean_agent_seconds": 20.51810928888889,
+      "agent_seconds_by_concurrency": {
+       "2": 16.7600134,
+       "6": 20.987871275
+      },
+      "mean_trial_seconds": 67.3367526,
+      "awake_trial_seconds": 67.3367526,
+      "total_tokens": 277488,
+      "mean_model_calls": 3.533333333333333,
+      "tool_calls_per_run": {
+       "load_skill": 0.8222222222222222,
+       "steam_properties": 1.288888888888889,
+       "submit_answer": 0.9777777777777777,
+       "shell": 0.26666666666666666
+      },
+      "tool_error_rate": 0.013245033112582781,
+      "errors": {
+       "wrong_value": 2,
+       "no_answer": 1
+      },
+      "stop_reasons": {
+       "submitted": 44,
+       "no_submission": 1
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 7,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     }
+    },
+    "task_mean": {
+     "A0": 0.6833333333333333,
+     "A1": 0.675,
+     "A2": 0.8166666666666667,
+     "B": 0.925
+    },
+    "gain_a1_to_b": 0.25,
+    "gain_ci95": [
+     0.1,
+     0.45
+    ]
+   },
+   "gpt-5.6-terra": {
+    "arms": [
+     "A0",
+     "A1",
+     "A2",
+     "B"
+    ],
+    "tasks": 20,
+    "cells": {
+     "A0": {
+      "n": 60,
+      "correct": 44,
+      "accuracy": 0.7333333333333333,
+      "ci95": [
+       0.6099128680007747,
+       0.8286736005832526
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.55,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 569.7666666666667,
+      "mean_cached_tokens": 0.0,
+      "mean_output_tokens": 642.6166666666667,
+      "mean_total_tokens": 1212.3833333333334,
+      "tokens_per_correct": 1653.25,
+      "mean_agent_seconds": 14.155789916666667,
+      "agent_seconds_by_concurrency": {
+       "2": 13.16162165,
+       "6": 14.65287405
+      },
+      "mean_trial_seconds": 47.2662316,
+      "awake_trial_seconds": 47.2662316,
+      "total_tokens": 72743,
+      "mean_model_calls": 0.9833333333333333,
+      "tool_calls_per_run": {
+       "submit_answer": 0.9833333333333333
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+       "wrong_value": 15,
+       "timeout_or_crash": 1
+      },
+      "stop_reasons": {
+       "submitted": 59,
+       "error": 1
+      },
+      "stale_key": 1,
+      "stale_key_rate": 0.016666666666666666,
+      "nudged_runs": 0,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 1,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A1": {
+      "n": 40,
+      "correct": 29,
+      "accuracy": 0.725,
+      "ci95": [
+       0.5716504406714658,
+       0.8389198382222256
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.6,
+      "pass_at_k": 0.85,
+      "mean_input_tokens": 1261.775,
+      "mean_cached_tokens": 182.35,
+      "mean_output_tokens": 964.925,
+      "mean_total_tokens": 2226.7,
+      "tokens_per_correct": 3071.310344827586,
+      "mean_agent_seconds": 17.78219395,
+      "agent_seconds_by_concurrency": {
+       "6": 17.78219395
+      },
+      "mean_trial_seconds": 53.806297025000006,
+      "awake_trial_seconds": 53.806297025000006,
+      "total_tokens": 89068,
+      "mean_model_calls": 1.3,
+      "tool_calls_per_run": {
+       "submit_answer": 1.0,
+       "shell": 0.3
+      },
+      "tool_error_rate": 0.038461538461538464,
+      "errors": {
+       "wrong_value": 11
+      },
+      "stop_reasons": {
+       "submitted": 40
+      },
+      "stale_key": 1,
+      "stale_key_rate": 0.025,
+      "nudged_runs": 0,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A2": {
+      "n": 60,
+      "correct": 52,
+      "accuracy": 0.8666666666666667,
+      "ci95": [
+       0.7583484022266194,
+       0.9308589055482808
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.75,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 10075.616666666667,
+      "mean_cached_tokens": 5896.15,
+      "mean_output_tokens": 505.25,
+      "mean_total_tokens": 10580.866666666667,
+      "tokens_per_correct": 12208.692307692309,
+      "mean_agent_seconds": 15.776585233333332,
+      "agent_seconds_by_concurrency": {
+       "2": 14.394595900000002,
+       "6": 16.4675799
+      },
+      "mean_trial_seconds": 49.29928636666667,
+      "awake_trial_seconds": 49.29928636666667,
+      "total_tokens": 634852,
+      "mean_model_calls": 5.4,
+      "tool_calls_per_run": {
+       "shell": 4.383333333333334,
+       "submit_answer": 1.0
+      },
+      "tool_error_rate": 0.17337461300309598,
+      "errors": {
+       "wrong_value": 8
+      },
+      "stop_reasons": {
+       "submitted": 60
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 1,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "B": {
+      "n": 60,
+      "correct": 55,
+      "accuracy": 0.9166666666666666,
+      "ci95": [
+       0.8193105788446039,
+       0.9638795436268733
+      ],
+      "tasks": 20,
+      "k": 3,
+      "pass_hat_k": 0.85,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 4923.266666666666,
+      "mean_cached_tokens": 2171.6833333333334,
+      "mean_output_tokens": 213.65,
+      "mean_total_tokens": 5136.916666666667,
+      "tokens_per_correct": 5603.909090909091,
+      "mean_agent_seconds": 15.850700116666667,
+      "agent_seconds_by_concurrency": {
+       "2": 13.8908199,
+       "6": 16.830640225
+      },
+      "mean_trial_seconds": 55.77613765,
+      "awake_trial_seconds": 55.77613765,
+      "total_tokens": 308215,
+      "mean_model_calls": 3.0833333333333335,
+      "tool_calls_per_run": {
+       "load_skill": 0.7833333333333333,
+       "steam_properties": 1.1333333333333333,
+       "submit_answer": 1.0,
+       "shell": 0.15
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+       "wrong_value": 5
+      },
+      "stop_reasons": {
+       "submitted": 60
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 1,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     }
+    },
+    "task_mean": {
+     "A0": 0.7333333333333333,
+     "A1": 0.725,
+     "A2": 0.8666666666666666,
+     "B": 0.9166666666666666
+    },
+    "gain_a1_to_b": 0.19166666666666665,
+    "gain_ci95": [
+     0.016666666666666663,
+     0.375
+    ]
+   }
+  },
+  "without_round_1": {
+   "n": 320,
+   "gpt-5.6-luna": {
+    "arms": [
+     "A0",
+     "A1",
+     "A2",
+     "B"
+    ],
+    "tasks": 20,
+    "cells": {
+     "A0": {
+      "n": 40,
+      "correct": 25,
+      "accuracy": 0.625,
+      "ci95": [
+       0.4703243901750228,
+       0.7577702092103612
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.55,
+      "pass_at_k": 0.7,
+      "mean_input_tokens": 872.075,
+      "mean_cached_tokens": 0.0,
+      "mean_output_tokens": 948.925,
+      "mean_total_tokens": 1821.0,
+      "tokens_per_correct": 2913.6,
+      "mean_agent_seconds": 16.237252975,
+      "agent_seconds_by_concurrency": {
+       "6": 16.237252975
+      },
+      "mean_trial_seconds": 51.94447877500001,
+      "awake_trial_seconds": 51.94447877500001,
+      "total_tokens": 72840,
+      "mean_model_calls": 1.075,
+      "tool_calls_per_run": {
+       "submit_answer": 0.975
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+       "wrong_value": 14,
+       "timeout_or_crash": 1
+      },
+      "stop_reasons": {
+       "submitted": 39,
+       "error": 1
+      },
+      "stale_key": 1,
+      "stale_key_rate": 0.025,
+      "nudged_runs": 4,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 1,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A1": {
+      "n": 40,
+      "correct": 27,
+      "accuracy": 0.675,
+      "ci95": [
+       0.5201774606620777,
+       0.7991549784774601
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.6,
+      "pass_at_k": 0.75,
+      "mean_input_tokens": 1989.7,
+      "mean_cached_tokens": 472.95,
+      "mean_output_tokens": 1172.475,
+      "mean_total_tokens": 3162.175,
+      "tokens_per_correct": 4684.7037037037035,
+      "mean_agent_seconds": 20.4757581,
+      "agent_seconds_by_concurrency": {
+       "6": 20.4757581
+      },
+      "mean_trial_seconds": 58.384441474999996,
+      "awake_trial_seconds": 58.384441474999996,
+      "total_tokens": 126487,
+      "mean_model_calls": 1.55,
+      "tool_calls_per_run": {
+       "submit_answer": 0.925,
+       "shell": 0.575
+      },
+      "tool_error_rate": 0.03333333333333333,
+      "errors": {
+       "wrong_value": 10,
+       "timeout_or_crash": 3
+      },
+      "stop_reasons": {
+       "submitted": 37,
+       "error": 3
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 2,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 3,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A2": {
+      "n": 40,
+      "correct": 33,
+      "accuracy": 0.825,
+      "ci95": [
+       0.6805000953869541,
+       0.9125458630150444
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.7,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 13704.175,
+      "mean_cached_tokens": 9020.95,
+      "mean_output_tokens": 620.5,
+      "mean_total_tokens": 14324.675,
+      "tokens_per_correct": 17363.242424242424,
+      "mean_agent_seconds": 17.706702425,
+      "agent_seconds_by_concurrency": {
+       "6": 17.706702425
+      },
+      "mean_trial_seconds": 56.5948278,
+      "awake_trial_seconds": 56.5948278,
+      "total_tokens": 572987,
+      "mean_model_calls": 6.225,
+      "tool_calls_per_run": {
+       "submit_answer": 1.0,
+       "shell": 5.125
+      },
+      "tool_error_rate": 0.13877551020408163,
+      "errors": {
+       "wrong_value": 7
+      },
+      "stop_reasons": {
+       "submitted": 40
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 4,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "B": {
+      "n": 40,
+      "correct": 37,
+      "accuracy": 0.925,
+      "ci95": [
+       0.8013576634835684,
+       0.9741639744267374
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.9,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 5799.175,
+      "mean_cached_tokens": 2964.475,
+      "mean_output_tokens": 241.7,
+      "mean_total_tokens": 6040.875,
+      "tokens_per_correct": 6530.675675675676,
+      "mean_agent_seconds": 20.987871275,
+      "agent_seconds_by_concurrency": {
+       "6": 20.987871275
+      },
+      "mean_trial_seconds": 69.5052498,
+      "awake_trial_seconds": 69.5052498,
+      "total_tokens": 241635,
+      "mean_model_calls": 3.475,
+      "tool_calls_per_run": {
+       "submit_answer": 0.975,
+       "load_skill": 0.8,
+       "steam_properties": 1.25,
+       "shell": 0.275
+      },
+      "tool_error_rate": 0.015151515151515152,
+      "errors": {
+       "wrong_value": 2,
+       "no_answer": 1
+      },
+      "stop_reasons": {
+       "submitted": 39,
+       "no_submission": 1
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 6,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     }
+    },
+    "task_mean": {
+     "A0": 0.625,
+     "A1": 0.675,
+     "A2": 0.825,
+     "B": 0.925
+    },
+    "gain_a1_to_b": 0.25,
+    "gain_ci95": [
+     0.1,
+     0.45
+    ]
+   },
+   "gpt-5.6-terra": {
+    "arms": [
+     "A0",
+     "A1",
+     "A2",
+     "B"
+    ],
+    "tasks": 20,
+    "cells": {
+     "A0": {
+      "n": 40,
+      "correct": 30,
+      "accuracy": 0.75,
+      "ci95": [
+       0.5980603845146479,
+       0.8581288142561201
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.6,
+      "pass_at_k": 0.9,
+      "mean_input_tokens": 579.5,
+      "mean_cached_tokens": 0.0,
+      "mean_output_tokens": 675.375,
+      "mean_total_tokens": 1254.875,
+      "tokens_per_correct": 1673.1666666666667,
+      "mean_agent_seconds": 14.65287405,
+      "agent_seconds_by_concurrency": {
+       "6": 14.65287405
+      },
+      "mean_trial_seconds": 50.678722549999996,
+      "awake_trial_seconds": 50.678722549999996,
+      "total_tokens": 50195,
+      "mean_model_calls": 1.0,
+      "tool_calls_per_run": {
+       "submit_answer": 1.0
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+       "wrong_value": 10
+      },
+      "stop_reasons": {
+       "submitted": 40
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 0,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A1": {
+      "n": 40,
+      "correct": 29,
+      "accuracy": 0.725,
+      "ci95": [
+       0.5716504406714658,
+       0.8389198382222256
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.6,
+      "pass_at_k": 0.85,
+      "mean_input_tokens": 1261.775,
+      "mean_cached_tokens": 182.35,
+      "mean_output_tokens": 964.925,
+      "mean_total_tokens": 2226.7,
+      "tokens_per_correct": 3071.310344827586,
+      "mean_agent_seconds": 17.78219395,
+      "agent_seconds_by_concurrency": {
+       "6": 17.78219395
+      },
+      "mean_trial_seconds": 53.806297025000006,
+      "awake_trial_seconds": 53.806297025000006,
+      "total_tokens": 89068,
+      "mean_model_calls": 1.3,
+      "tool_calls_per_run": {
+       "submit_answer": 1.0,
+       "shell": 0.3
+      },
+      "tool_error_rate": 0.038461538461538464,
+      "errors": {
+       "wrong_value": 11
+      },
+      "stop_reasons": {
+       "submitted": 40
+      },
+      "stale_key": 1,
+      "stale_key_rate": 0.025,
+      "nudged_runs": 0,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "A2": {
+      "n": 40,
+      "correct": 34,
+      "accuracy": 0.85,
+      "ci95": [
+       0.7092767550401498,
+       0.9293881232389256
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.75,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 10723.05,
+      "mean_cached_tokens": 6422.1,
+      "mean_output_tokens": 515.725,
+      "mean_total_tokens": 11238.775,
+      "tokens_per_correct": 13222.088235294117,
+      "mean_agent_seconds": 16.4675799,
+      "agent_seconds_by_concurrency": {
+       "6": 16.4675799
+      },
+      "mean_trial_seconds": 52.730839425,
+      "awake_trial_seconds": 52.730839425,
+      "total_tokens": 449551,
+      "mean_model_calls": 5.5,
+      "tool_calls_per_run": {
+       "submit_answer": 1.0,
+       "shell": 4.475
+      },
+      "tool_error_rate": 0.1689497716894977,
+      "errors": {
+       "wrong_value": 6
+      },
+      "stop_reasons": {
+       "submitted": 40
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 1,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     },
+     "B": {
+      "n": 40,
+      "correct": 36,
+      "accuracy": 0.9,
+      "ci95": [
+       0.7694822464406407,
+       0.9604204715925885
+      ],
+      "tasks": 20,
+      "k": 2,
+      "pass_hat_k": 0.85,
+      "pass_at_k": 0.95,
+      "mean_input_tokens": 4915.8,
+      "mean_cached_tokens": 2156.925,
+      "mean_output_tokens": 211.1,
+      "mean_total_tokens": 5126.9,
+      "tokens_per_correct": 5696.555555555556,
+      "mean_agent_seconds": 16.830640225,
+      "agent_seconds_by_concurrency": {
+       "6": 16.830640225
+      },
+      "mean_trial_seconds": 59.73040575,
+      "awake_trial_seconds": 59.73040575,
+      "total_tokens": 205076,
+      "mean_model_calls": 3.075,
+      "tool_calls_per_run": {
+       "submit_answer": 1.0,
+       "load_skill": 0.775,
+       "steam_properties": 1.125,
+       "shell": 0.15
+      },
+      "tool_error_rate": 0.0,
+      "errors": {
+       "wrong_value": 4
+      },
+      "stop_reasons": {
+       "submitted": 40
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 1,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0,
+      "rate_limited": 0
+     }
+    },
+    "task_mean": {
+     "A0": 0.75,
+     "A1": 0.725,
+     "A2": 0.85,
+     "B": 0.9
+    },
+    "gain_a1_to_b": 0.175,
+    "gain_ci95": [
+     0.0,
+     0.375
+    ]
+   }
+  }
+ },
+ "lost_gained_all": [
+  {
+   "from": "A1",
+   "to": "B",
+   "tasks": 20,
+   "gained": [
+    "pivot-final-p1277-s590-v0",
+    "pivot-final-p1875-s590-v0",
+    "pivot-final-p2377-s590-v0",
+    "pivot-final-p2475-s590-v0",
+    "pivot-final-p2478-s590-v0"
+   ],
+   "lost": [
+    "pivot-final-p6339-s590-v0"
+   ],
+   "both_right": 13,
+   "both_wrong": 1,
+   "model": "gpt-5.6-luna"
+  },
+  {
+   "from": "A0",
+   "to": "A1",
+   "tasks": 20,
+   "gained": [
+    "pivot-final-p6339-s590-v0"
+   ],
+   "lost": [],
+   "both_right": 13,
+   "both_wrong": 6,
+   "model": "gpt-5.6-luna"
+  },
+  {
+   "from": "A1",
+   "to": "A2",
+   "tasks": 20,
+   "gained": [
+    "pivot-final-p1277-s590-v0",
+    "pivot-final-p1875-s590-v0",
+    "pivot-final-p2377-s590-v0",
+    "pivot-final-p2475-s590-v0",
+    "pivot-final-p2478-s590-v0"
+   ],
+   "lost": [
+    "pivot-final-b1484-s590-v0",
+    "pivot-final-p6939-s590-v0"
+   ],
+   "both_right": 12,
+   "both_wrong": 1,
+   "model": "gpt-5.6-luna"
+  },
+  {
+   "from": "A1",
+   "to": "B",
+   "tasks": 20,
+   "gained": [
+    "pivot-final-p1277-s590-v0",
+    "pivot-final-p2377-s590-v0",
+    "pivot-final-p2475-s590-v0",
+    "pivot-final-p6339-s590-v0"
+   ],
+   "lost": [],
+   "both_right": 15,
+   "both_wrong": 1,
+   "model": "gpt-5.6-terra"
+  },
+  {
+   "from": "A0",
+   "to": "A1",
+   "tasks": 20,
+   "gained": [
+    "pivot-final-b1484-s590-v0",
+    "pivot-final-p1773-s590-v2",
+    "pivot-final-p1875-s590-v0",
+    "pivot-final-p2478-s590-v0"
+   ],
+   "lost": [
+    "pivot-final-p1277-s590-v0",
+    "pivot-final-p2475-s590-v0",
+    "pivot-final-p6339-s590-v0"
+   ],
+   "both_right": 11,
+   "both_wrong": 2,
+   "model": "gpt-5.6-terra"
+  },
+  {
+   "from": "A1",
+   "to": "A2",
+   "tasks": 20,
+   "gained": [
+    "pivot-final-p1277-s590-v0",
+    "pivot-final-p2377-s590-v0",
+    "pivot-final-p2475-s590-v0",
+    "pivot-final-p6339-s590-v0"
+   ],
+   "lost": [
+    "pivot-final-b1484-s590-v0"
+   ],
+   "both_right": 14,
+   "both_wrong": 1,
+   "model": "gpt-5.6-terra"
+  }
+ ],
+ "lost_gained": {
+  "from": "A1",
+  "to": "B",
+  "tasks": 20,
+  "gained": [
+   "pivot-final-p1277-s590-v0",
+   "pivot-final-p1875-s590-v0",
+   "pivot-final-p2377-s590-v0",
+   "pivot-final-p2475-s590-v0",
+   "pivot-final-p2478-s590-v0"
+  ],
+  "lost": [
+   "pivot-final-p6339-s590-v0"
+  ],
+  "both_right": 13,
+  "both_wrong": 1,
+  "model": "gpt-5.6-luna"
+ },
  "gap": {
   "max_relative": 0.00114229488488271,
-  "tasks": 50
+  "tasks": 100
  },
  "leak": {
-  "runs": 888,
+  "runs": 1368,
   "leaky": 0,
   "tables": 2
  },
  "runs": {
-  "dev": 1001,
-  "final": 0
+  "dev": 888,
+  "final": 480
  },
  "trace": {
-  "title": "One run, step by step",
-  "trial": "dev-pivot_b-gpt-5.6-luna-20261128-220234/pivot-dev-p1275-s22-v0__7wP6n8D",
+  "title": "One win, step by step",
+  "trial": "final-pivot_b-gpt-5.6-luna-20261201-010840/pivot-final-p2478-s590-v0__ZggYehR",
   "arm": "B",
   "model": "gpt-5.6-luna",
   "reward": 1,
-  "tokens": 4475,
+  "tokens": 7188,
   "seconds": 12,
   "steps": [
    {
     "k": "q",
-    "t": "For steam at 310 psia and 630\u00b0F, what is the approximate amount of superheat?"
+    "t": "Turbine X is an ideal steam turbine that exhausts to a condenser at 3.0 psia. Turbine X is driven by dry saturated steam at 950 psia. Which one of the following lists the approximate specific work output of turbine X an\u2026"
    },
    {
     "k": "call",
@@ -755,28 +2752,48 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
    },
    {
     "k": "call",
-    "t": "steam_properties(pressure=310 psia, quality=1)"
+    "t": "steam_properties(pressure=950 psia, quality=1)"
    },
    {
     "k": "out",
-    "t": "phase: saturated vapor \u00b7 temperature_F: 420.3837 \u00b7 pressure_psia: 310.0 \u00b7 specific_enthalpy_Btu_per_lbm: 1203.65 \u00b7 specific_entropy_Btu_per_lbmR: 1.508233 \u00b7 quality: 1.0 \u00b7 saturat\u2026"
+    "t": "phase: saturated vapor \u00b7 temperature_F: 538.4643 \u00b7 pressure_psia: 950.0 \u00b7 specific_enthalpy_Btu_per_lbm: 1194.422 \u00b7 specific_entropy_Btu_per_lbmR: 1.396711 \u00b7 quality: 1.0 \u00b7 satura\u2026"
    },
    {
     "k": "call",
-    "t": "submit_answer(value=210, unit=\"degF\", flagged=False)"
+    "t": "steam_properties(pressure=3 psia, entropy=1.396711 Btu/lbm-R)"
+   },
+   {
+    "k": "out",
+    "t": "phase: two-phase mixture \u00b7 temperature_F: 141.4177 \u00b7 pressure_psia: 3.0 \u00b7 specific_enthalpy_Btu_per_lbm: 828.1868 \u00b7 specific_entropy_Btu_per_lbmR: 1.396711 \u00b7 quality: 0.709711 \u00b7 s\u2026"
+   },
+   {
+    "k": "call",
+    "t": "submit_answer(value=366.24, unit=\"Btu/lbm\", flagged=False)"
    },
    {
     "k": "ok",
-    "t": "graded: 210 vs key 209.6 degF \u2192 correct (\u00b11%)"
+    "t": "graded: 366.24 vs key 366.2 Btu/lbm + percent moisture \u2192 correct (\u00b11%)"
    }
-  ]
+  ],
+  "intro": "A held-out run the tool won. Luna with the steam tool (arm B) solves an ideal turbine expansion: inlet state, then the same entropy at the exhaust pressure, then the difference. Arm B got all three of its runs right. Luna without the tool (A1) got none, but two of those three were API timeouts and one was a wrong number (370), so this example overstates the tool's share."
  },
  "notes": {
-  "gap_sentence": "Across 50 tasks the largest IF97 vs IAPWS-95 difference in the key is 0.114%, far inside the 1% grading tolerance, so a correct tool answer is never marked wrong by the formulation gap.",
-  "leak_sentence": "Result: 0 of 888 runs could import a steam library, and 2 runs outside A2 read A2's printed tables (all in dev, before they were removed from the other arms' containers).",
-  "runs_sentence": "1,001 dev runs and 0 held-out runs.",
-  "baseline_sentence": "A1 scored gpt-5.6-luna 70% (95% CI 62\u201376%) and gpt-5.6-terra 76% (95% CI 69\u201382%)."
- }
+  "gap_sentence": "Across 100 tasks the largest IF97 vs IAPWS-95 difference in the key is 0.114%, far inside the 1% grading tolerance, so a correct tool answer is never marked wrong by the formulation gap.",
+  "leak_sentence": "Result: 0 of 1,368 runs could import a steam library, and 2 runs outside A2 read A2's printed tables (all in dev, before they were removed from the other arms' containers).",
+  "runs_sentence": "888 dev runs and 480 held-out runs, scored.",
+  "baseline_sentence": "A1 scored gpt-5.6-luna 70% (95% CI 62\u201376%) and gpt-5.6-terra 76% (95% CI 69\u201382%).",
+  "headline_notes": "On held-out questions, luna with the tool got 54 of 60 right: 90 percent. Terra got 55 of 60: 91.7. The shell-only baseline got 70.0 and 73.3. So the tool helps by about 18 to 20 points, and both models still miss our 95 percent target.",
+  "bars_notes": "Read each group left to right. Closed book and shell are about the same: having Python barely helps when you don't have the steam data. Printed tables help, and the typed tool helps more. The whiskers are wide because it's 20 questions and 60 runs per bar, and the three runs of a question aren't independent.",
+  "flow_notes": "Each dot is a question, by majority of three runs, for luna. Moving from shell to tool, five questions are gained and one is lost. The loss is a reheater question where luna computed the right number with the tool and then never submitted it.",
+  "cost_notes": "The tool costs more tokens than the shell baseline, so we also miss the token target: 6,742 tokens per correct answer against 4,942 for luna, and 5,604 against 3,003 for terra. It is far cheaper than printed tables, at about 16,800 and 12,200, and more accurate. Time per run is similar across arms, 13 to 27 seconds.",
+  "errors_notes": "We read every B loss. Six of the eleven are one question with ambiguous wording: improve efficiency by 2 percent. Our key reads it as two percentage points; every B run read it as relative. Three are rounding or skipping the tool. Two are luna getting the right number and never calling submit. When B used the tool, terra was right 47 of 47 times and luna 45 of 48.",
+  "target_notes": "We missed. 90.0 and 91.7 against 95. The upper ends of both intervals reach past 95, so we can't rule it out, but we did not show it. And the hypothesis that the smaller model gains more isn't supported: 20.0 points against 18.3, a difference of 1.7 with an interval from minus 15 to plus 17.",
+  "trace_notes": "Question: ideal turbine, 950 psia down to 3. First call loads the skill doc. Second gets the inlet state. Third keeps the same entropy at the exhaust pressure. Subtract, submit: 366.24, correct. Luna without the tool got this wrong three times, though two were API timeouts, so don't oversell it.",
+  "flip_detail": "For luna A1 to B the one lost question is p6339: luna computed the right value with the tool and never called submit_answer in two of three runs."
+ },
+ "headline_title": "Tool helps. Target missed.",
+ "target_title": "Both models miss 95%",
+ "discussion_html": "\n<p><strong>The tool helped both models, and both missed the target.<\/strong> On 20 held-out questions with 3 trials each, adding the steam tool to the shell baseline (A1 to B) raised accuracy from 70.0% to 90.0% for luna (+20.0 points, 95% CI +3.3 to +38.3) and from 73.3% to 91.7% for terra (+18.3, CI +3.3 to +35.0). The target was 95%.<\/p>\n<p><strong>The hypothesis is not supported.<\/strong> We expected the smaller model to gain more. The gains differ by 1.7 points (CI \u221215.0 to +16.7; this difference was not pre-specified). Twenty questions are too few to settle it either way.<\/p>\n<p><strong>The token target was missed too.<\/strong> Tokens per correct answer rose from 4,942 to 6,742 for luna and from 3,003 to 5,604 for terra. Printed tables (A2) cost far more, 16,820 and 12,209, and were less accurate than the tool. Agent time per run was similar in every arm (13 to 27 s).<\/p>\n<p><strong>A shell without steam data hardly helped.<\/strong> A0 and A1 are 68.3% and 70.0% for luna and 73.3% for both with terra. In A1, 36 of luna's 60 and 43 of terra's 60 runs never used the shell. Some that did rebuilt a saturation equation or an equation of state from memory.<\/p>\n<h3>Why B still missed (all 11 losses were read)<\/h3>\n<ul>\n<li><strong>Six of the 11 losses are one question, b7240<\/strong> (\"improve plant thermal efficiency by 2 percent\"). The key means 2 percentage points (954 MW), as the NRC's own key for the parent question does (37.5% + 2 points gives its 1,264 MW). All six B runs answered 918 MW, a 2% relative gain, without using the steam tool, which cannot help here. The result stands as scored. Without that question, which is an <em>exploratory, after-the-fact<\/em> view, B would be 94.7% and 96.5%, A1 73.7% and 75.4%.<\/li>\n<li><strong>Two are luna not submitting.<\/strong> On p6339 it got the right answer from the tool, then emitted stray text and never called <code>submit_answer<\/code>. The same failure cost 12 of 162 luna B runs in development.<\/li>\n<li><strong>Three are rounding or not using the tool<\/strong>: 20 and 21 for 18.76 \u00b0F, and 26 for 25.70 psi.<\/li>\n<li>When B called the tool, terra was right 47 of 47 times and luna 45 of 48; without a call, 8 of 13 and 9 of 12. The model chose when to call it, so this is a pattern, not a causal effect.<\/li>\n<\/ul>\n<h3>Checks on the result<\/h3>\n<p>Excluded runs: 3, all luna B (one 429 and two cancelled when the run stopped), rerun later. Six runs, all in A0 or A1, hit our client's 30 s API timeout and count as failures, as planned; the timeout was not part of the budget we proposed and it works against arms with slow replies. Leaving those six out (exploratory), A1 is 73.7% for luna and 73.3% for terra, so the luna gain would be about 16 points instead of 20. Without the first session, the A1 to B gains are +25.0 (CI +10.0 to +45.0) and +19.2 (+1.7 to +37.5). Without round 1 they are +25.0 (+10.0 to +45.0) and +17.5 (0.0 to +37.5), so terra's gain is borderline there. No run could import a steam library, and no A1 or A2 run read arm B's skill doc or tool code; one A1 run saw the skill doc's filename while searching the disk.<\/p>\n<p><strong>What remains uncertain.<\/strong> 20 questions from 27 templates of one exam topic, one model family, two sizes, and three trials that are not independent. The result may not carry to questions where the hard part is choosing the physics rather than looking up a property.<\/p>"
 }
 </script>
 
@@ -1160,7 +3177,9 @@ BUILD["Accuracy"] = s => {
       el("line", {x1:x+w/2, x2:x+w/2, y1:y(c.ci95[0]), y2:y(c.ci95[1]), stroke:"var(--ink)", "stroke-width":2}, whisk);
       el("line", {x1:x+w/2-10, x2:x+w/2+10, y1:y(c.ci95[1]), y2:y(c.ci95[1]), stroke:"var(--ink)", "stroke-width":2}, whisk);
       el("line", {x1:x+w/2-10, x2:x+w/2+10, y1:y(c.ci95[0]), y2:y(c.ci95[0]), stroke:"var(--ink)", "stroke-width":2}, whisk);
-      el("text", {x:x+w/2, y:Math.min(y(c.ci95[1]), y(c.accuracy)) - 10, "text-anchor":"middle", class:"label-ink", "font-weight":700}, whisk, pct(c.accuracy));
+      // A label that would sit on the target line goes beside the whisker instead.
+      const ly = Math.min(y(c.ci95[1]), y(c.accuracy)) - 10, clash = Math.abs(ly - 4 - y(.95)) < 13;
+      el("text", {x: clash ? x+w/2+12 : x+w/2, y: clash ? y(c.accuracy) - 8 : ly, "text-anchor": clash ? "start" : "middle", class:"label-ink", "font-weight":700}, whisk, pct(c.accuracy));
       el("text", {x:x+w/2, y:base+24, "text-anchor":"middle", class:"label-ink"}, svg, arm);
       later(() => { whisk.style.transition = "opacity .5s"; whisk.setAttribute("opacity", 1); }, 1100 + gi*500 + i*140);
     });
