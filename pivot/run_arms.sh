@@ -35,11 +35,15 @@ ENV_FILE="$REPO/.env"               # read on the host only; never uploaded
 case "$SET" in
   dev) ;;
   final)
-    # Never run the held-out set on unfrozen code: HEAD must be a pivot-final-* tag
-    # and the working tree must be clean.
-    TAG="$(git -C "$REPO" describe --exact-match --tags --match 'pivot-final-*' 2>/dev/null || true)"
-    if [ -z "$TAG" ] || [ -n "$(git -C "$REPO" status --porcelain)" ]; then
-      echo "refusing the final set: tag HEAD as pivot-final-* and commit everything first" >&2
+    # Never run the held-out set on unfrozen code: everything that can change a run (agent,
+    # dependencies, adapter, scoring, task list) must equal the pivot-final-v1 tag. Committing
+    # results while the final run is going is fine.
+    FROZEN=(src pyproject.toml uv.lock pivot/harbor pivot/run_arms.sh pivot/run_plan.sh
+      pivot/plan_missing.py pivot/analyze_pivot.py pivot/final_subset.txt)
+    if ! git -C "$REPO" rev-parse -q --verify refs/tags/pivot-final-v1 >/dev/null ||
+       ! git -C "$REPO" diff --quiet pivot-final-v1 -- "${FROZEN[@]}" ||
+       [ -n "$(git -C "$REPO" status --porcelain -- src pivot/harbor)" ]; then
+      echo "refusing the final set: frozen files must match the tag pivot-final-v1" >&2
       exit 1
     fi
     ;;

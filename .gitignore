@@ -16,3 +16,4 @@ build/
 # Local agent run records and session transcripts (written by --session/--state-dir).
 .agents590/
 pivot/jobs/
+.claude/

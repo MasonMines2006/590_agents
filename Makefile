@@ -4,10 +4,10 @@
 # Live runs cost model quota. Jobs run one at a time (pivot/run_plan.sh).
 # Override per run, e.g.: make pivot-dev TRIALS=3 CONCURRENCY_FIXED=2
 TRIALS ?= 3
-FINAL_TRIALS ?= 5
+FINAL_TRIALS ?= 3
 PIVOT_ARMS = pivot_a1 pivot_b pivot_a0 pivot_a2
 # The final run uses a fixed, stratified 20-task subset (pivot/select_final_subset.py),
-# about 800 runs at 5 trials, chosen before any final result existed.
+# 480 runs at 3 trials, chosen before any final result existed.
 FINAL_TASKS := $(shell grep -v '^\#' pivot/final_subset.txt | cut -d' ' -f1 | tr '\n' ' ')
 
 setup:

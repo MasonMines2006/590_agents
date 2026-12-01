@@ -17,14 +17,35 @@
 |---|---|
 | BuildKit deadlock | `run_arms.sh` and `resume_job.sh` export `DOCKER_BUILDKIT=0`, so Compose uses the classic builder (tested: builds while BuildKit was stuck). |
 | Idle sleep | Harbor runs under `caffeinate -i`. **This does not prevent sleep when the lid is closed:** keep the lid open and the Mac on power during runs. |
-| Silent hangs | `watchdog.sh` now calls `kill_stalled.py` every minute: any `pivot-<set>-*` compose process older than 20 min is killed and logged to `pivot/jobs/STALLS.txt`. Harbor records that trial as an infrastructure error and keeps going. |
+| Silent hangs | `watchdog.sh` calls `kill_stalled.py` every minute: any `pivot-<set>-*` compose process seen for 20 awake minutes is killed and logged to `pivot/jobs/STALLS.txt`. Harbor records that trial as an infrastructure error and keeps going. |
 | Rate limits | `watchdog.sh` still stops all runs at the first 429/quota error (`pivot/jobs/STOPPED-<set>.txt`). It never retries. |
-| Infra failures in the data | `analyze_pivot.py` gives trials with `EnvironmentStartTimeoutError`, `AgentSetupTimeoutError`, `NetworkConnectionError` or `RuntimeError` the code `infra`: counted and reported per cell, left out of accuracy. |
-| Rerunning them | `pivot/resume_job.sh <job>` runs `harbor job resume --filter-error-type ...` for those types (copies of the replaced trials go to `pivot/jobs/replaced/`). |
+| Infra failures in the data | Superseded: see the correction below for the one rule. |
+| Rerunning them | Superseded: `run_plan.sh` starts new trials; nothing is resumed. |
 
-For the Nov 28–29 A1 dev jobs only, `AgentTimeoutError` and `NonZeroAgentExitCodeError`
-trials were also rerun (`EXTRA_ERRORS=...`), because they happened while the machine
-slept. In a healthy run those are model failures and are **not** rerun.
+## Correction (Nov 30): failures I had excluded or rerun
+
+- `resume_job.sh` was run on the A1 dev jobs with `AgentTimeoutError` and
+  `NonZeroAgentExitCodeError` added, and it treated every `NetworkConnectionError` as
+  infrastructure. That was wrong. `provider.py` gives each API call a **30 s timeout and
+  no retries**, and Harbor labels that timeout `NetworkConnectionError`. Failures that
+  happened while the Mac was awake, plus one API `invalid_prompt` rejection, were
+  deleted from their jobs and rerun. The copies in `pivot/jobs/replaced/` are now loaded
+  again and each task keeps its first 3 scored trials by start time, so no rerun
+  replaces a failure. `resume_job.sh` must not be used again.
+- An interim rule (commit 635f20f, "zero model calls = infra") was also wrong and is gone.
+- **The rule for every arm (`analyze_pivot.is_infra`):** excluded only if the agent never
+  started (image build, uv/apt install), we cancelled the trial, or it failed while the
+  Mac was asleep (`pmset` log, saved in `results/sleep_intervals.json`) or had no
+  connection. Everything else is a failure, and any trial that finished is scored.
+- Cancelling long jobs tends to catch slow trials, so cancellation is not perfectly
+  outcome-blind. Excluded counts are reported for every cell.
+- The old 429 check read only `stderr.txt`, which the adapter does not write when the agent
+  crashes, so "no 429s" was unverified until `find_limits.py` (it found none).
+- Nov 30 21:48: stopping a wrapper by the wrong PID started a second job for about a
+  minute (4 containers instead of 2). Its two trials were cancelled.
+- A0 and A2 ran on 20 dev tasks and A1 and B on 54. Pooled percentages are **not**
+  comparable across arms; use `paired` in the summary (same tasks only). The dev subset
+  was picked on Nov 29, after some A1 results existed, by the same metadata-only rule.
 
 ## Concurrency (changed mid-dev, Nov 29 ~11:15)
 
@@ -42,11 +63,11 @@ slept. In a healthy run those are model failures and are **not** rerun.
 ## Concurrency schedule (from Nov 29, approved by Mason)
 
 - **6 trials at once from 23:00 to 08:00 ET, 2 otherwise** (`pivot/concurrency_now.sh`).
-- `pivot/run_plan.sh` runs each cell (model × arm) in chunks of up to 10 tasks, one
-  Harbor job per chunk, reading the schedule before each chunk. The switch happens
-  within one chunk (about 10–25 min) of 23:00 and 08:00; no running job is touched.
-- It never uses `harbor job resume`: it counts the scored trials each task already
-  has across every job of the cell and starts a new job for what's missing.
+- `pivot/run_plan.sh` works in rounds: one more trial per task in **every** cell before the
+  next round, in jobs of at most 10 tasks (about 10 minutes), so a partial run is balanced.
+  Before each job it waits for wall power, network and a correct Docker clock.
+- **To use the laptop:** `touch pivot/jobs/PAUSE`, wait for "paused" in the log (the current
+  job finishes first), then do anything, including closing the lid. `rm pivot/jobs/PAUSE` resumes.
 - Each trial's concurrency is its job's `n_concurrent_trials` (12 for trials started
   before the 11:10 throttle), and `analyze_pivot.py` reports agent seconds per level.
 
@@ -72,8 +93,7 @@ is the one cheap step that helps.
 ## Order of operations
 
 ```bash
-make pivot-dev          # dev queue, one job at a time, 2 trials at once (+ watchdog), then metrics + estimate
-git tag pivot-final-v1  # freeze: run_arms.sh refuses the final set without a clean tag
-make pivot-final        # held-out 20-task subset, 5 trials, one job at a time (+ watchdog), metrics, site/deck
-pivot/resume_job.sh pivot/jobs/<job>   # only if a job has infra errors
+make pivot-dev          # tops dev up to 3 scored trials per task
+git tag pivot-final-v1  # freeze; run_arms.sh compares the frozen files with this tag
+make pivot-final        # 20 held-out tasks, 3 trials, 480 runs, in balanced rounds
 ```

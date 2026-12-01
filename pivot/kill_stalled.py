@@ -13,6 +13,7 @@ reruns such trials later. Every kill is appended to the log.
 """
 
 import argparse
+import json
 import os
 import re
 import signal
@@ -62,7 +63,16 @@ def main() -> None:
     parser.add_argument("--minutes", type=int, default=20)
     parser.add_argument("--log", type=Path, default=REPO / "pivot" / "jobs" / "STALLS.txt")
     args = parser.parse_args()
-    for pid, age, project in stuck_processes(args.set, args.minutes * 60):
+    # Wall-clock age includes sleep, and killing a trial just because the Mac slept loses
+    # it. Count the once-a-minute checks (awake minutes) each old process was seen in.
+    state = args.log.with_name(f"stall-counts-{args.set}.json")
+    old = json.loads(state.read_text()) if state.is_file() else {}
+    stuck = stuck_processes(args.set, 60)
+    counts = {str(pid): old.get(str(pid), 0) + 1 for pid, _age, _project in stuck}
+    state.write_text(json.dumps(counts))
+    for pid, age, project in stuck:
+        if counts[str(pid)] < args.minutes:
+            continue
         try:
             os.kill(pid, signal.SIGTERM)
         except ProcessLookupError:

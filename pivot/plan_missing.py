@@ -38,7 +38,9 @@ def main() -> None:
 
     pattern = str(ap.REPO / "pivot/jobs" / f"{args.set}-{args.arm}-{args.model}-*")
     done: Counter[str] = Counter()
-    for trial in ap.load_trials(pattern, tasks):
+    replaced = str(ap.REPO / "pivot/jobs/replaced" / f"{args.set}-{args.arm}-{args.model}-*")
+    found = ap.load_trials(pattern, tasks) + ap.load_trials(replaced, tasks)
+    for trial in ap.first_scored(found, args.trials)[0]:
         if trial.error_code != "infra":
             done[trial.task] += 1
     for name in names:

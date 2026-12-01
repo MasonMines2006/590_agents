@@ -20,6 +20,7 @@ import csv
 import glob
 import json
 import math
+import random
 import re
 import tomllib
 from collections import defaultdict
@@ -36,15 +37,9 @@ Z_95 = 1.959964  # two-sided 95% normal quantile
 # (Nov 29, ~11:10 EST = 16:10 UTC). Time per run depends on this; accuracy doesn't.
 THROTTLE_UTC = "2026-11-29T16:10:00+00:00"
 CONCURRENCY_BEFORE = 12
-# Harbor exceptions that come from Docker or the network, never from the model.
-# Trials that end with one are counted and reported, but left out of accuracy.
-INFRA_EXCEPTIONS = {
-    "EnvironmentStartTimeoutError",
-    "AgentSetupTimeoutError",
-    "NetworkConnectionError",
-    "RuntimeError",
-    "CancelledError",  # we interrupted the job (e.g. to change concurrency)
-}
+# A failed API call that never reached the server. Harbor's exception NAME is not enough:
+# it labels our own 30 s client timeout (provider.py) "NetworkConnectionError" too.
+NO_CONNECTION = ("APIConnectionError", "Could not resolve host")
 
 
 def default_dir(name: str) -> Path:
@@ -114,6 +109,12 @@ class Trial:
     error_code: str = ""
     stale_key: bool = False
     concurrency: int = 0
+    trial_id: str = ""
+    started_at: str = ""
+    agent_started: bool = True
+    slept: float = 0.0  # seconds asleep while the agent ran
+    trial_slept: float = 0.0  # seconds asleep anywhere in the trial, setup included
+    message: str = ""
 
 
 def concurrency_at(started_at: str, job_concurrency: int) -> int:
@@ -212,6 +213,8 @@ def job_concurrency(job_dir: str) -> int:
 
 def load_trials(job_glob: str, tasks: dict[str, Task]) -> list[Trial]:
     trials: list[Trial] = []
+    sleep_file = REPO / "pivot" / "results" / "sleep_intervals.json"
+    sleep = [tuple(x) for x in json.loads(sleep_file.read_text())] if sleep_file.is_file() else []
     for job_dir in sorted(glob.glob(job_glob)):
         for result_path in sorted(Path(job_dir).glob("*/result.json")):
             result = json.loads(result_path.read_text())
@@ -233,6 +236,12 @@ def load_trials(job_glob: str, tasks: dict[str, Task]) -> list[Trial]:
                     str(result.get("started_at") or THROTTLE_UTC), job_concurrency(job_dir)
                 ),
                 trial_seconds=seconds_between(result),
+                trial_id=str(result.get("id", "")),
+                started_at=str(result.get("started_at") or ""),
+                agent_started=bool(result.get("agent_execution")),
+                slept=slept_during(result.get("agent_execution"), sleep),
+                trial_slept=slept_during(result, sleep),
+                message=str((result.get("exception_info") or {}).get("exception_message", "")),
             )
             agent_result = result.get("agent_result") or {}
             trial.input_tokens = int(agent_result.get("n_input_tokens") or 0)
@@ -293,6 +302,91 @@ def close(value: float, target: float, task: Task) -> bool:
     return abs(value - target) <= max(task.rel_tol * abs(target), task.abs_floor)
 
 
+def is_infra(trial: Trial) -> bool:
+    """One rule for every arm: excluded only on evidence that the agent was not at fault.
+
+    Infrastructure: the agent never started (image build, uv/apt install); we cancelled
+    the trial; or it failed while the Mac was asleep or with no connection at all.
+    Everything else counts as a failure, including our client's 30 s timeout, an API
+    rejection of our prompt, and Harbor's 300 s limit. A trial that finished is always
+    scored, whatever the machine did, so exclusion never depends on the answer.
+    """
+    if not trial.exception:
+        return False
+    if trial.exception == "CancelledError" or not trial.agent_started:
+        return True
+    return trial.slept > 0 or any(text in trial.message for text in NO_CONNECTION)
+
+
+def first_scored(trials: list[Trial], want: int) -> tuple[list[Trial], int]:
+    """Keep each cell's first *want* scored trials per task, by start time.
+
+    A later retry can therefore never take the place of an earlier failure. Infra
+    trials are kept for counting. Returns (kept trials, surplus trials dropped).
+    """
+    kept: list[Trial] = []
+    counts: dict[tuple[str, str, str], int] = defaultdict(int)
+    seen: set[str] = set()
+    surplus = 0
+    for trial in sorted(trials, key=lambda t: t.started_at):
+        if trial.trial_id and trial.trial_id in seen:
+            continue  # the same trial, copied into pivot/jobs/replaced/
+        seen.add(trial.trial_id)
+        key = (trial.model, trial.arm, trial.task)
+        if trial.error_code != "infra":
+            if counts[key] >= want:
+                surplus += 1
+                continue
+            counts[key] += 1
+        kept.append(trial)
+    return kept, surplus
+
+
+def slept_during(block: object, sleep: list[tuple[str, str]]) -> float:
+    """Seconds of machine sleep inside a Harbor {started_at, finished_at} block."""
+    from datetime import datetime
+
+    if not isinstance(block, dict) or not block.get("started_at") or not block.get("finished_at"):
+        return 0.0
+    start, end = (
+        datetime.fromisoformat(str(block[k]).replace("Z", "+00:00"))
+        for k in ("started_at", "finished_at")
+    )
+    total = 0.0
+    for a, b in sleep:
+        overlap = min(end, datetime.fromisoformat(b)) - max(start, datetime.fromisoformat(a))
+        total += max(0.0, overlap.total_seconds())
+    return total
+
+
+def paired(trials: list[Trial], model: str, arms: list[str]) -> dict[str, object]:
+    """Compare arms on ONLY the tasks every one of them ran, each task weighted equally."""
+    rates = {
+        arm: per_task_rate([t for t in trials if t.model == model and t.arm == arm]) for arm in arms
+    }
+    shared = sorted(set.intersection(*(set(r) for r in rates.values())))
+    cells = {
+        arm: cell_summary(
+            [t for t in trials if t.model == model and t.arm == arm and t.task in shared]
+        )
+        for arm in arms
+    }
+    result: dict[str, object] = {
+        "arms": arms,
+        "tasks": len(shared),
+        "cells": cells,
+        "task_mean": {arm: mean([rates[arm][t] for t in shared]) for arm in arms},
+    }
+    if {"A1", "B"} <= set(arms):
+        gains = [rates["B"][t] - rates["A1"][t] for t in shared]
+        result["gain_a1_to_b"] = mean(gains)
+        # Tasks, not trials, are the independent units, so resample whole tasks.
+        rng = random.Random(590)
+        boots = sorted(mean(rng.choices(gains, k=len(gains))) for _ in range(5000)) if gains else []
+        result["gain_ci95"] = [boots[125], boots[4874]] if boots else None
+    return result
+
+
 def classify(trial: Trial, task: Task) -> None:
     """Give every wrong trial ONE error code, and mark stale-key answers.
 
@@ -306,11 +400,7 @@ def classify(trial: Trial, task: Task) -> None:
     # this variant's key, i.e. the model answered from memory of the original.
     if is_number and task.parent_key is not None and not close(task.parent_key, task.answer, task):
         trial.stale_key = close(float(value), task.parent_key, task)  # type: ignore[arg-type]
-    if trial.exception in INFRA_EXCEPTIONS or (
-        # The agent process crashed before the model returned anything: setup (uv, apt)
-        # failed or the API connection dropped. Never true of a model that answered.
-        trial.exception == "NonZeroAgentExitCodeError" and trial.model_calls == 0
-    ):
+    if is_infra(trial):
         trial.error_code = "infra"
         return
     if trial.reward >= 1.0:
@@ -380,6 +470,11 @@ def cell_summary(trials: list[Trial]) -> dict[str, object]:
             for level in sorted({t.concurrency for t in trials})
         },
         "mean_trial_seconds": mean([t.trial_seconds for t in trials]),
+        # Trials the Mac slept through took hours; leave them out of time estimates.
+        "awake_trial_seconds": mean(
+            [t.trial_seconds for t in trials if not t.trial_slept and t.concurrency != 12]
+            or [t.trial_seconds for t in trials if not t.trial_slept]
+        ),
         "total_tokens": total_tokens,
         "mean_model_calls": mean([t.model_calls for t in trials]),
         "tool_calls_per_run": {name: count / n for name, count in tools.items()} if n else {},
@@ -500,11 +595,17 @@ def main() -> None:
         "--variants-dir", type=Path, default=default_dir("nureth22-gfe-variants") / "data"
     )
     parser.add_argument("--out", type=Path, default=REPO / "pivot" / "results")
+    parser.add_argument("--trials", type=int, help="scored trials kept per task")
     args = parser.parse_args()
+    args.trials = args.trials or 3
 
     tasks = load_tasks(args.tasks_dir, args.variants_dir)
     job_glob = args.jobs or str(REPO / "pivot" / "jobs" / f"{args.set}-*")
-    trials = [t for t in load_trials(job_glob, tasks) if t.task.startswith(f"pivot-{args.set}-")]
+    trials = load_trials(job_glob, tasks)
+    if not args.jobs:  # include trials an earlier rerun had replaced, then keep the first N
+        trials += load_trials(str(REPO / "pivot/jobs/replaced" / f"{args.set}-*"), tasks)
+    trials = [t for t in trials if t.task.startswith(f"pivot-{args.set}-")]
+    trials, surplus = first_scored(trials, args.trials)
     # Per-task views (lost/gained, templates) use scored trials only, never infra failures.
     scored = [t for t in trials if t.error_code != "infra"]
     models = sorted({t.model for t in trials})
@@ -534,6 +635,14 @@ def main() -> None:
             for arm in ARMS
         },
         "templates": template_accuracy(scored),
+        "paired": {
+            model: {
+                "all_arms": paired(scored, model, ARMS),
+                "a1_b": paired(scored, model, ["A1", "B"]),
+            }
+            for model in models
+        },
+        "surplus_trials_dropped": surplus,
         "tool_vs_grader_gap": {
             "tasks": len(gaps),
             "max_relative": max(gaps, default=0.0),
@@ -552,6 +661,7 @@ def main() -> None:
         for t in trials:
             row = asdict(t)
             row["tool_calls"] = json.dumps(row["tool_calls"])
+            row["message"] = row["message"][-200:]
             writer.writerow(row)
     (args.out / f"{args.set}_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     text = markdown(summary)

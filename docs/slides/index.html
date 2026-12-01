@@ -161,7 +161,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="key">key: <span id="parent-key">506 °F (C)</span></div>
     </div>
   </div>
-  <aside class="notes" data-who="Mason">This is a real question from the NRC's Generic Fundamentals Exam, the test every US reactor operator takes. Our generator keeps the question but draws new numbers with a seed and recomputes the key with physics code, never an LLM. A model that remembers "506" from the public bank now gets it wrong: we call that a stale key. 54 dev and 54 held-out variants from 29 templates. (≈30 s)</aside>
+  <aside class="notes" data-who="Mason">This is a real question from the NRC's Generic Fundamentals Exam, the test every US reactor operator takes. Our generator keeps the question but draws new numbers with a seed and recomputes the key with physics code, never an LLM. A model that remembers "506" from the public bank now gets it wrong: we call that a stale key. 54 dev and 54 held-out variants from 27 templates. (≈30 s)</aside>
 </section>
 
 <!-- 3 · QUESTION ========================================================= -->
@@ -258,7 +258,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <section class="slide" data-title="Lost and gained" data-results>
   <div class="stamp">PLACEHOLDER</div>
   <div class="eyebrow">12 · item by item, A1 → B</div>
-  <h1>Tools aren't purely additive</h1>
+  <h1>Questions gained and lost</h1>
   <div class="viz"><svg id="flow-viz" viewBox="0 0 1000 430" role="img" aria-label="Questions gained and lost when moving from arm A1 to arm B"></svg></div>
   <aside class="notes" data-who="Mason"><span data-fill="flow_notes">Each dot is one question.</span> (≈45 s)</aside>
 </section>
@@ -267,7 +267,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <section class="slide" data-title="Cost" data-results>
   <div class="stamp">PLACEHOLDER</div>
   <div class="eyebrow">13 · what it costs</div>
-  <h1>Fewer tokens per right answer</h1>
+  <h1>What each answer costs</h1>
   <div class="viz"><svg id="cost-viz" viewBox="0 0 1000 430" role="img" aria-label="Accuracy against tokens per run, for each arm and model"></svg></div>
   <aside class="notes" data-who="Mason"><span data-fill="cost_notes">Cost per arm.</span> (≈45 s)</aside>
 </section>
@@ -295,7 +295,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">16 · what we can't claim <span class="who">· Yewon</span></div>
   <h1>Four honest limits</h1>
   <div class="viz"><div class="tiles" id="limits"></div></div>
-  <aside class="notes" data-who="Yewon">What we can't claim: one model family; thermodynamics only, 29 templates, so not all of the GFE; three trials per item, so small differences sit inside the intervals; and no ill-posed items in this set, so we couldn't measure missed flags. Also, the tool and A2's tables come from the same IF97 code. (≈30 s)</aside>
+  <aside class="notes" data-who="Yewon">What we can't claim: one model family; thermodynamics only, 27 templates, so not all of the GFE; three trials per item, so small differences sit inside the intervals; and no ill-posed items in this set, so we couldn't measure missed flags. Also, the tool and A2's tables come from the same IF97 code. (≈30 s)</aside>
 </section>
 
 <!-- 18 · NEXT ============================================================ -->
@@ -303,7 +303,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">17 · next steps</div>
   <h1>From course pilot to <em>CORA</em></h1>
   <div class="viz"><svg id="next-viz" viewBox="0 0 1000 400" role="img" aria-label="Path from this course project to the NURETH-22 paper to the CORA tutor"></svg></div>
-  <aside class="notes" data-who="Mason">This was the pilot. Next: the NURETH-22 paper in January with five trials, more models and more GFE topics; then the same tool behind CORA, NC State's reactor tutor, and the grader as a key-checker for CORA's own quizzes. (≈30 s)</aside>
+  <aside class="notes" data-who="Mason">This was the pilot. Next: the NURETH-22 paper in January with more trials, more models and more GFE topics; then the same tool behind CORA, NC State's reactor tutor, and the grader as a key-checker for CORA's own quizzes. (≈30 s)</aside>
 </section>
 
 <!-- 19 · THANKS ========================================================== -->
@@ -334,84 +334,371 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   "gpt-5.6-terra"
  ],
  "dev": {
-  "gpt-5.6-luna|A1": {
-   "n": 46,
-   "correct": 28,
-   "accuracy": 0.6086956521739131,
-   "ci95": [
-    0.46456843120222024,
-    0.736067750491745
-   ],
-   "tasks": 46,
-   "k": 1,
-   "pass_hat_k": 0.6086956521739131,
-   "pass_at_k": 0.6086956521739131,
-   "mean_input_tokens": 2421.3695652173915,
-   "mean_cached_tokens": 756.8260869565217,
-   "mean_output_tokens": 1408.9130434782608,
-   "mean_total_tokens": 3830.282608695652,
-   "tokens_per_correct": 6292.607142857143,
-   "mean_agent_seconds": 30.295302869565216,
-   "mean_trial_seconds": 106.04850730434782,
-   "total_tokens": 176193,
-   "mean_model_calls": 1.7826086956521738,
-   "tool_calls_per_run": {
-    "submit_answer": 1.0,
-    "shell": 0.7391304347826086
-   },
-   "tool_error_rate": 0.0125,
-   "errors": {
-    "wrong_value": 16,
-    "wrong_unit": 2
-   },
-   "stop_reasons": {
-    "submitted": 46
-   },
-   "stale_key": 4,
-   "stale_key_rate": 0.08695652173913043,
-   "nudged_runs": 2,
-   "leaky_runs": 0,
-   "exceptions": 0
-  },
-  "gpt-5.6-terra|A1": {
-   "n": 47,
+  "gpt-5.6-luna|A0": {
+   "n": 54,
    "correct": 35,
-   "accuracy": 0.7446808510638298,
+   "accuracy": 0.6481481481481481,
    "ci95": [
-    0.6049182435213335,
-    0.8474684602847101
+    0.5148483061425126,
+    0.7617698896888838
    ],
-   "tasks": 47,
-   "k": 1,
-   "pass_hat_k": 0.7446808510638298,
-   "pass_at_k": 0.7446808510638298,
-   "mean_input_tokens": 2000.468085106383,
-   "mean_cached_tokens": 561.4042553191489,
-   "mean_output_tokens": 966.8085106382979,
-   "mean_total_tokens": 2967.276595744681,
-   "tokens_per_correct": 3984.6285714285714,
-   "mean_agent_seconds": 29.884704574468085,
-   "mean_trial_seconds": 101.50331331914893,
-   "total_tokens": 139462,
-   "mean_model_calls": 1.553191489361702,
-   "tool_calls_per_run": {
-    "submit_answer": 0.9787234042553191,
-    "shell": 0.5319148936170213
+   "tasks": 20,
+   "k": 2,
+   "pass_hat_k": 0.45,
+   "pass_at_k": 0.8,
+   "mean_input_tokens": 826.1666666666666,
+   "mean_cached_tokens": 0.0,
+   "mean_output_tokens": 1253.2407407407406,
+   "mean_total_tokens": 2079.4074074074074,
+   "tokens_per_correct": 3208.2285714285713,
+   "mean_agent_seconds": 18.174253055555557,
+   "agent_seconds_by_concurrency": {
+    "2": 18.174253055555557
    },
-   "tool_error_rate": 0.028169014084507043,
+   "mean_trial_seconds": 154.0131842962963,
+   "awake_trial_seconds": 57.23273142307692,
+   "total_tokens": 112288,
+   "mean_model_calls": 1.1111111111111112,
+   "tool_calls_per_run": {
+    "submit_answer": 0.9629629629629629
+   },
+   "tool_error_rate": 0.0,
    "errors": {
-    "wrong_value": 11,
-    "no_answer": 1
+    "wrong_value": 17,
+    "no_answer": 1,
+    "timeout_or_crash": 1
    },
    "stop_reasons": {
-    "submitted": 46,
-    "no_submission": 1
+    "submitted": 52,
+    "no_submission": 1,
+    "error": 1
+   },
+   "stale_key": 1,
+   "stale_key_rate": 0.018518518518518517,
+   "nudged_runs": 7,
+   "leaky_runs": 0,
+   "exceptions": 1,
+   "infra_errors": 6
+  },
+  "gpt-5.6-luna|A1": {
+   "n": 162,
+   "correct": 113,
+   "accuracy": 0.6975308641975309,
+   "ci95": [
+    0.6228982925077896,
+    0.7630124467712777
+   ],
+   "tasks": 54,
+   "k": 3,
+   "pass_hat_k": 0.5185185185185185,
+   "pass_at_k": 0.8518518518518519,
+   "mean_input_tokens": 2677.5185185185187,
+   "mean_cached_tokens": 928.8271604938271,
+   "mean_output_tokens": 1536.9814814814815,
+   "mean_total_tokens": 4214.5,
+   "tokens_per_correct": 6042.026548672567,
+   "mean_agent_seconds": 36.102856574074075,
+   "agent_seconds_by_concurrency": {
+    "12": 36.102856574074075
+   },
+   "mean_trial_seconds": 116.09386233950616,
+   "awake_trial_seconds": 105.48606203846154,
+   "total_tokens": 682749,
+   "mean_model_calls": 1.8395061728395061,
+   "tool_calls_per_run": {
+    "submit_answer": 0.9876543209876543,
+    "shell": 0.7777777777777778
+   },
+   "tool_error_rate": 0.024475524475524476,
+   "errors": {
+    "wrong_value": 47,
+    "timeout_or_crash": 2
+   },
+   "stop_reasons": {
+    "submitted": 160,
+    "error": 2
+   },
+   "stale_key": 8,
+   "stale_key_rate": 0.04938271604938271,
+   "nudged_runs": 12,
+   "leaky_runs": 0,
+   "exceptions": 2,
+   "infra_errors": 35
+  },
+  "gpt-5.6-luna|A2": {
+   "n": 58,
+   "correct": 47,
+   "accuracy": 0.8103448275862069,
+   "ci95": [
+    0.6914762602454078,
+    0.8906574838679321
+   ],
+   "tasks": 20,
+   "k": 2,
+   "pass_hat_k": 0.65,
+   "pass_at_k": 0.95,
+   "mean_input_tokens": 13542.448275862069,
+   "mean_cached_tokens": 8771.396551724138,
+   "mean_output_tokens": 662.0172413793103,
+   "mean_total_tokens": 14204.465517241379,
+   "tokens_per_correct": 17528.91489361702,
+   "mean_agent_seconds": 22.1062695,
+   "agent_seconds_by_concurrency": {
+    "2": 22.1062695
+   },
+   "mean_trial_seconds": 126.89102556896552,
+   "awake_trial_seconds": 126.89102556896552,
+   "total_tokens": 823859,
+   "mean_model_calls": 5.775862068965517,
+   "tool_calls_per_run": {
+    "shell": 4.758620689655173,
+    "submit_answer": 0.9482758620689655
+   },
+   "tool_error_rate": 0.1299093655589124,
+   "errors": {
+    "wrong_value": 8,
+    "timeout_or_crash": 3
+   },
+   "stop_reasons": {
+    "submitted": 55,
+    "error": 3
    },
    "stale_key": 0,
    "stale_key_rate": 0.0,
+   "nudged_runs": 4,
+   "leaky_runs": 0,
+   "exceptions": 3,
+   "infra_errors": 2
+  },
+  "gpt-5.6-luna|B": {
+   "n": 97,
+   "correct": 87,
+   "accuracy": 0.8969072164948454,
+   "ci95": [
+    0.8205423248850294,
+    0.9430325068777616
+   ],
+   "tasks": 51,
+   "k": 1,
+   "pass_hat_k": 0.8823529411764706,
+   "pass_at_k": 0.9411764705882353,
+   "mean_input_tokens": 5204.030927835051,
+   "mean_cached_tokens": 2616.4123711340208,
+   "mean_output_tokens": 243.4536082474227,
+   "mean_total_tokens": 5447.484536082474,
+   "tokens_per_correct": 6073.632183908046,
+   "mean_agent_seconds": 28.071162195876287,
+   "agent_seconds_by_concurrency": {
+    "2": 28.071162195876287
+   },
+   "mean_trial_seconds": 105.99211589690722,
+   "awake_trial_seconds": 91.06409195454545,
+   "total_tokens": 528406,
+   "mean_model_calls": 3.1752577319587627,
+   "tool_calls_per_run": {
+    "load_skill": 0.7319587628865979,
+    "steam_properties": 1.1134020618556701,
+    "submit_answer": 0.9690721649484536,
+    "shell": 0.1958762886597938
+   },
+   "tool_error_rate": 0.00684931506849315,
+   "errors": {
+    "wrong_value": 7,
+    "no_answer": 3
+   },
+   "stop_reasons": {
+    "submitted": 94,
+    "no_submission": 2,
+    "time_limit": 1
+   },
+   "stale_key": 3,
+   "stale_key_rate": 0.030927835051546393,
+   "nudged_runs": 14,
+   "leaky_runs": 0,
+   "exceptions": 0,
+   "infra_errors": 25
+  },
+  "gpt-5.6-terra|A0": {
+   "n": 57,
+   "correct": 41,
+   "accuracy": 0.7192982456140351,
+   "ci95": [
+    0.5916980121818388,
+    0.8192060072102002
+   ],
+   "tasks": 20,
+   "k": 2,
+   "pass_hat_k": 0.55,
+   "pass_at_k": 0.85,
+   "mean_input_tokens": 558.8070175438596,
+   "mean_cached_tokens": 0.0,
+   "mean_output_tokens": 674.2456140350877,
+   "mean_total_tokens": 1233.0526315789473,
+   "tokens_per_correct": 1714.2439024390244,
+   "mean_agent_seconds": 20.36237305263158,
+   "agent_seconds_by_concurrency": {
+    "2": 20.36237305263158
+   },
+   "mean_trial_seconds": 97.31519489473685,
+   "awake_trial_seconds": 97.31519489473685,
+   "total_tokens": 70284,
+   "mean_model_calls": 0.9649122807017544,
+   "tool_calls_per_run": {
+    "submit_answer": 0.9649122807017544
+   },
+   "tool_error_rate": 0.0,
+   "errors": {
+    "wrong_value": 14,
+    "timeout_or_crash": 2
+   },
+   "stop_reasons": {
+    "submitted": 55,
+    "error": 2
+   },
+   "stale_key": 2,
+   "stale_key_rate": 0.03508771929824561,
+   "nudged_runs": 0,
+   "leaky_runs": 0,
+   "exceptions": 2,
+   "infra_errors": 3
+  },
+  "gpt-5.6-terra|A1": {
+   "n": 153,
+   "correct": 114,
+   "accuracy": 0.7450980392156863,
+   "ci95": [
+    0.6706270946614526,
+    0.8075627955305472
+   ],
+   "tasks": 54,
+   "k": 2,
+   "pass_hat_k": 0.6111111111111112,
+   "pass_at_k": 0.8703703703703703,
+   "mean_input_tokens": 1770.516339869281,
+   "mean_cached_tokens": 472.6928104575163,
+   "mean_output_tokens": 913.0980392156863,
+   "mean_total_tokens": 2683.6143790849674,
+   "tokens_per_correct": 3601.6929824561403,
+   "mean_agent_seconds": 36.073203790849675,
+   "agent_seconds_by_concurrency": {
+    "12": 36.073203790849675
+   },
+   "mean_trial_seconds": 119.65011621568627,
+   "awake_trial_seconds": 103.12430519863013,
+   "total_tokens": 410593,
+   "mean_model_calls": 1.457516339869281,
+   "tool_calls_per_run": {
+    "submit_answer": 0.9477124183006536,
+    "shell": 0.49673202614379086
+   },
+   "tool_error_rate": 0.027149321266968326,
+   "errors": {
+    "wrong_value": 31,
+    "no_answer": 1,
+    "timeout_or_crash": 7
+   },
+   "stop_reasons": {
+    "submitted": 145,
+    "no_submission": 1,
+    "error": 7
+   },
+   "stale_key": 3,
+   "stale_key_rate": 0.0196078431372549,
    "nudged_runs": 1,
    "leaky_runs": 0,
-   "exceptions": 0
+   "exceptions": 7,
+   "infra_errors": 40
+  },
+  "gpt-5.6-terra|A2": {
+   "n": 60,
+   "correct": 52,
+   "accuracy": 0.8666666666666667,
+   "ci95": [
+    0.7583484022266194,
+    0.9308589055482808
+   ],
+   "tasks": 20,
+   "k": 3,
+   "pass_hat_k": 0.75,
+   "pass_at_k": 0.95,
+   "mean_input_tokens": 11368.933333333332,
+   "mean_cached_tokens": 6972.25,
+   "mean_output_tokens": 534.0333333333333,
+   "mean_total_tokens": 11902.966666666667,
+   "tokens_per_correct": 13734.192307692309,
+   "mean_agent_seconds": 18.623986933333335,
+   "agent_seconds_by_concurrency": {
+    "2": 18.623986933333335
+   },
+   "mean_trial_seconds": 89.97083913333333,
+   "awake_trial_seconds": 90.71056808620689,
+   "total_tokens": 714178,
+   "mean_model_calls": 5.516666666666667,
+   "tool_calls_per_run": {
+    "shell": 4.55,
+    "submit_answer": 0.9666666666666667
+   },
+   "tool_error_rate": 0.16012084592145015,
+   "errors": {
+    "wrong_value": 6,
+    "timeout_or_crash": 2
+   },
+   "stop_reasons": {
+    "submitted": 58,
+    "error": 2
+   },
+   "stale_key": 0,
+   "stale_key_rate": 0.0,
+   "nudged_runs": 0,
+   "leaky_runs": 0,
+   "exceptions": 2,
+   "infra_errors": 0
+  },
+  "gpt-5.6-terra|B": {
+   "n": 160,
+   "correct": 152,
+   "accuracy": 0.95,
+   "ci95": [
+    0.9044490203678324,
+    0.9744494036527249
+   ],
+   "tasks": 54,
+   "k": 2,
+   "pass_hat_k": 0.9259259259259259,
+   "pass_at_k": 0.9814814814814815,
+   "mean_input_tokens": 5176.11875,
+   "mean_cached_tokens": 2430.65625,
+   "mean_output_tokens": 221.11875,
+   "mean_total_tokens": 5397.2375,
+   "tokens_per_correct": 5681.3026315789475,
+   "mean_agent_seconds": 15.37515721875,
+   "agent_seconds_by_concurrency": {
+    "2": 15.328030769230768,
+    "12": 17.21308875
+   },
+   "mean_trial_seconds": 62.864352706249996,
+   "awake_trial_seconds": 62.099840788461535,
+   "total_tokens": 863558,
+   "mean_model_calls": 3.20625,
+   "tool_calls_per_run": {
+    "load_skill": 0.8125,
+    "steam_properties": 1.2875,
+    "submit_answer": 1.0,
+    "shell": 0.09375
+   },
+   "tool_error_rate": 0.005870841487279843,
+   "errors": {
+    "wrong_value": 8
+   },
+   "stop_reasons": {
+    "submitted": 160
+   },
+   "stale_key": 3,
+   "stale_key_rate": 0.01875,
+   "nudged_runs": 2,
+   "leaky_runs": 0,
+   "exceptions": 0,
+   "infra_errors": 2
   }
  },
  "gap": {
@@ -419,11 +706,11 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   "tasks": 50
  },
  "leak": {
-  "runs": 93,
+  "runs": 801,
   "leaky": 0
  },
  "runs": {
-  "dev": 93,
+  "dev": 914,
   "final": 0
  },
  "trace": {
@@ -467,9 +754,9 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
  },
  "notes": {
   "gap_sentence": "Across 50 tasks the largest IF97 vs IAPWS-95 difference in the key is 0.114%, far inside the 1% grading tolerance, so a correct tool answer is never marked wrong by the formulation gap.",
-  "leak_sentence": "Result: 0 of 93 runs could import a steam library.",
-  "runs_sentence": "93 dev runs and 0 held-out runs.",
-  "baseline_sentence": "A1 scored gpt-5.6-luna 61% (95% CI 46\u201374%) and gpt-5.6-terra 74% (95% CI 60\u201385%)."
+  "leak_sentence": "Result: 0 of 801 runs could import a steam library.",
+  "runs_sentence": "914 dev runs and 0 held-out runs.",
+  "baseline_sentence": "A1 scored gpt-5.6-luna 70% (95% CI 62\u201376%) and gpt-5.6-terra 75% (95% CI 67\u201381%)."
  }
 }
 </script>
@@ -572,8 +859,7 @@ function grow(node, attr, from, to, ms=900, delay=0, also=null){
 // The T-s steam dome: drawn from a small table of saturation points
 // (T in degF, sf and sg in Btu/lbm-R from IF97), used on the title slides.
 // ======================================================================
-const DOME = [[32,0,2.187],[100,.1296,1.9819],[200,.2938,1.7762],[300,.4369,1.6343],[400,.5667,1.5266],
-  [500,.6891,1.4337],[600,.8130,1.3384],[650,.8820,1.2775],[690,.9610,1.2002],[705.1,1.0612,1.0612]];
+const DOME = [[40, 0.0162, 2.159], [100, 0.1296, 1.9819], [200, 0.294, 1.776], [300, 0.4372, 1.6354], [400, 0.5667, 1.528], [500, 0.689, 1.4335], [600, 0.8133, 1.332], [650, 0.8833, 1.2651], [690, 0.9582, 1.1786], [705, 1.0439, 1.0643]];
 function drawDome(svg, opts={}){
   clear(svg);
   const x = s => 440 + s*150, y = T => 400 - T*0.37;  // s 0..2.2 Btu/lbm-R, T 32..1000 F
@@ -592,7 +878,7 @@ function drawDome(svg, opts={}){
   const line = el("line", {x1:sx, y1:top, x2:sx, y2:top, stroke:"#0f172a", "stroke-width":2, "stroke-dasharray":"6 6"}, svg);
   const dot = el("circle", {cx:sx, cy:top, r:7, fill:"#6250d6", stroke:"#fff", "stroke-width":3}, svg);
   el("text", {x: sx-14, y: top+4, "text-anchor":"end", class:"label"}, svg, "1000 psia · 900 °F");
-  el("text", {x: sx-14, y: bottom+4, "text-anchor":"end", class:"label"}, svg, "1 psia · x ≈ 0.86");
+  el("text", {x: sx-14, y: bottom+4, "text-anchor":"end", class:"label"}, svg, "1 psia · x ≈ 0.80");
   grow(line, "y2", top, bottom, 1800, 900);
   grow(dot, "cy", top, bottom, 1800, 900);
   if (opts.axes) {
@@ -1004,7 +1290,7 @@ BUILD["Limits"] = s => {
     trials: '<svg viewBox="0 0 100 100"><g fill="var(--a2)"><circle cx="25" cy="50" r="10"/><circle cx="50" cy="50" r="10"/><circle cx="75" cy="50" r="10"/></g><path d="M15 75 H85" stroke="var(--faint)" stroke-width="5" stroke-dasharray="4 6"/></svg>',
     same: '<svg viewBox="0 0 100 100"><rect x="14" y="22" width="34" height="56" rx="6" fill="#ede9fe" stroke="var(--b)" stroke-width="4"/><rect x="52" y="22" width="34" height="56" rx="6" fill="#d1fae5" stroke="var(--a2)" stroke-width="4"/><text x="50" y="58" text-anchor="middle" font-size="20" font-family="monospace" fill="var(--ink)">=</text></svg>'
   };
-  [["family","One model family","luna & terra only"],["thermo","Thermo only","29 of the GFE's templates"],["trials","3 trials per item","small gaps sit in the CIs"],["same","Tool = tables' source","both are IF97"]].forEach(([k,t,sub], i) => {
+  [["family","One model family","luna & terra only"],["thermo","Thermo only","27 question templates"],["trials","3 trials per item","small gaps sit in the CIs"],["same","Tool = tables' source","both are IF97"]].forEach(([k,t,sub], i) => {
     const d = document.createElement("div"); d.className = "tile step";
     d.innerHTML = `${icon[k]}<div class="t">${t}</div><div class="s">${sub}</div>`;
     box.appendChild(d); later(() => d.classList.add("in"), 200 + i*300);

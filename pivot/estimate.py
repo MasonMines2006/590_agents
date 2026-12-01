@@ -6,7 +6,7 @@ Uses pivot/results/dev_summary.json (from analyze_pivot.py). Per model x arm cel
 the final set has the same number of tasks as dev (54), so:
     runs   = tasks x trials
     tokens = runs x (mean tokens per dev run)
-    time   = sum over cells of runs x (mean trial seconds) / concurrency
+    time   = sum over cells of runs x (mean awake trial seconds) / concurrency
 Trial seconds include container setup (~30 s of uv install), which dominates short runs.
 """
 
@@ -31,7 +31,7 @@ def main() -> None:
     for key, cell in dev["cells"].items():
         runs = args.final_tasks * args.trials
         tokens = runs * cell["mean_total_tokens"]
-        seconds = runs * cell["mean_trial_seconds"]
+        seconds = runs * cell["awake_trial_seconds"]
         total_runs += runs
         total_tokens += tokens
         total_seconds += seconds

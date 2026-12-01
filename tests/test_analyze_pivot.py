@@ -140,14 +140,6 @@ def test_same_unit_in_other_spellings_is_not_a_wrong_unit(submitted: str, asked:
     assert ap.unit_words(submitted) & ap.unit_words(asked)
 
 
-def test_infrastructure_errors_are_not_model_failures() -> None:
-    trial = make_trial(0.0, None, exception="EnvironmentStartTimeoutError")
-
-    ap.classify(trial, make_task())
-
-    assert trial.error_code == "infra"  # type: ignore[attr-defined]
-
-
 def test_infra_trials_are_reported_but_left_out_of_accuracy() -> None:
     infra = make_trial(0.0, None, exception="NetworkConnectionError", error_code="infra")
     trials = [make_trial(1.0, 209.6), make_trial(0.0, 250.0), infra]
@@ -187,23 +179,65 @@ def test_agent_time_is_reported_per_concurrency_setting() -> None:
 
 
 @pytest.mark.parametrize(
-    ("model_calls", "code"),
-    [(0, "infra"), (3, "timeout_or_crash")],
+    ("exception", "fields", "code"),
+    [
+        # Never reached the agent: image build, uv/apt install, DNS during setup.
+        ("EnvironmentStartTimeoutError", {"agent_started": False}, "infra"),
+        ("NonZeroAgentExitCodeError", {"agent_started": False}, "infra"),
+        ("CancelledError", {}, "infra"),
+        # Same exception, two causes: only the one during machine sleep is infrastructure.
+        ("NetworkConnectionError", {"message": "openai.APITimeoutError", "slept": 98.0}, "infra"),
+        ("NetworkConnectionError", {"message": "openai.APITimeoutError"}, "timeout_or_crash"),
+        ("NonZeroAgentExitCodeError", {"message": "openai.APIConnectionError"}, "infra"),
+        # The API rejected our request: ours, even though the model returned nothing.
+        ("NonZeroAgentExitCodeError", {"message": "code: invalid_prompt"}, "timeout_or_crash"),
+        ("AgentTimeoutError", {}, "timeout_or_crash"),
+        ("AgentTimeoutError", {"slept": 310.0}, "infra"),
+        ("RuntimeError", {}, "timeout_or_crash"),
+    ],
 )
-def test_crash_before_any_model_output_is_infra_not_a_model_failure(
-    model_calls: int, code: str
+def test_only_evidence_of_infrastructure_excludes_a_trial(
+    exception: str, fields: dict[str, object], code: str
 ) -> None:
-    # Seen on Nov 29-30: `uv sync` failed or the API connection dropped before the first reply.
-    trial = make_trial(0.0, None, exception="NonZeroAgentExitCodeError", model_calls=model_calls)
+    trial = make_trial(0.0, None, exception=exception, **fields)
 
     ap.classify(trial, make_task())
 
     assert trial.error_code == code  # type: ignore[attr-defined]
 
 
-def test_an_agent_timeout_counts_as_a_failure_even_without_diagnostics() -> None:
-    trial = make_trial(0.0, None, exception="AgentTimeoutError", model_calls=0)
+def test_a_retry_never_replaces_a_failure() -> None:
+    def trial(started: str, reward: float, code: str = "") -> object:
+        return ap.Trial(
+            job="j", model="m", arm="A1", task="t", template="x", reward=reward,
+            started_at=started, error_code=code, trial_id=started,
+        )  # fmt: skip
 
-    ap.classify(trial, make_task())
+    failed, infra = trial("1", 0.0, "timeout_or_crash"), trial("0", 0.0, "infra")
+    trials = [trial("4", 1.0), trial("2", 1.0), failed, trial("3", 1.0), infra, failed]
 
-    assert trial.error_code == "timeout_or_crash"  # type: ignore[attr-defined]
+    kept, surplus = ap.first_scored(trials, 3)
+
+    assert [t.started_at for t in kept if t.error_code != "infra"] == ["1", "2", "3"]
+    assert infra in kept
+    assert surplus == 1
+
+
+def test_sleep_overlap_counts_only_the_shared_seconds() -> None:
+    sleep = [("2026-11-30T10:00:00+00:00", "2026-11-30T10:10:00+00:00")]
+    block = {"started_at": "2026-11-30T10:09:00Z", "finished_at": "2026-11-30T10:20:00Z"}
+
+    assert ap.slept_during(block, sleep) == 60.0
+
+
+def test_paired_results_use_only_tasks_every_arm_ran() -> None:
+    def trial(arm: str, task: str, reward: float) -> object:
+        return ap.Trial(job="j", model="m", arm=arm, task=task, template="t", reward=reward)
+
+    trials = [trial("A1", "t1", 0.0), trial("B", "t1", 1.0), trial("B", "only_b", 1.0)]
+
+    paired = ap.paired(trials, "m", ["A1", "B"])
+
+    assert paired["tasks"] == 1
+    assert paired["cells"]["A1"]["n"] == paired["cells"]["B"]["n"] == 1
+    assert paired["gain_a1_to_b"] == 1.0
