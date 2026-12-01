@@ -118,6 +118,8 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
 <p>If the tool and the grader were the same code, arm B would be graded against itself. The tool uses <strong>IAPWS-IF97</strong> (the industrial formulation, Python <code>iapws</code>); the keys were computed with <strong>IAPWS-95</strong> (the scientific reference, via CoolProp) by the frozen question generator. <span data-fill="gap_sentence"></span></p>
 <h3>The leak check: A0–A2 must not reach a steam library</h3>
 <p>The easiest way to fool ourselves would be arm A importing the steam library through the agent's own Python. Three layers stop that: only arm B's container installs <code>iapws</code> and <code>pint</code> (an optional <code>pipe</code> extra); arm shells run without the agent's virtualenv on <code>PATH</code> and refuse <code>pip</code>, <code>uv</code> and downloads; and at the start of every run the agent asks its own shell's <code>python3</code> whether it can import <code>iapws</code>, <code>CoolProp</code>, <code>pyXSteam</code>, <code>thermo</code>, <code>cantera</code> or <code>pyromat</code>, and records the answer. <span data-fill="leak_sentence"></span></p>
+<h3>Change after the freeze</h3>
+<p>The held-out run stopped on a rate-limit error after 55 of 480 trials. Before restarting, Mason decided that rate-limit (429) errors are infrastructure for every arm: excluded, rerun and counted. This was <strong>not</strong> decided blind: the assistant, which recommended it, had read partial accuracy for three cells. It changes one trial. Round 1 ran 2 trials at a time and later rounds up to 6, so results are also reported without the first session and without round 1. Details: <code>pivot/RUNBOOK.md</code>.</p>
 <h3>Fixes from the first live trial (before any measured run)</h3>
 <p>The first A1 trial reconstructed the IAPWS saturation-pressure equation from memory, got the right superheat, and then replied with nothing. It never submitted. Two harness fixes went in for every arm before the dev baseline: (1) arm shells accept a quoted <code>python3 - &lt;&lt;'EOF'</code> heredoc (it had wasted turns on "a second line is not allowed"); (2) the agent replays the model's encrypted reasoning between turns (<code>include=["reasoning.encrypted_content"]</code>, as Yewon's agent did) and gives one logged reminder after an empty reply.</p>
 
@@ -247,7 +249,8 @@ python3 pivot/build_assets.py</code></pre>
    "leaky_runs": 0,
    "table_leaks": 0,
    "exceptions": 1,
-   "infra_errors": 6
+   "infra_errors": 6,
+   "rate_limited": 0
   },
   "gpt-5.6-luna|A1": {
    "n": 162,
@@ -293,7 +296,8 @@ python3 pivot/build_assets.py</code></pre>
    "leaky_runs": 0,
    "table_leaks": 0,
    "exceptions": 2,
-   "infra_errors": 35
+   "infra_errors": 35,
+   "rate_limited": 0
   },
   "gpt-5.6-luna|A2": {
    "n": 60,
@@ -339,7 +343,8 @@ python3 pivot/build_assets.py</code></pre>
    "leaky_runs": 0,
    "table_leaks": 0,
    "exceptions": 3,
-   "infra_errors": 2
+   "infra_errors": 2,
+   "rate_limited": 0
   },
   "gpt-5.6-luna|B": {
    "n": 162,
@@ -388,7 +393,8 @@ python3 pivot/build_assets.py</code></pre>
    "leaky_runs": 0,
    "table_leaks": 0,
    "exceptions": 0,
-   "infra_errors": 25
+   "infra_errors": 25,
+   "rate_limited": 0
   },
   "gpt-5.6-terra|A0": {
    "n": 60,
@@ -433,7 +439,8 @@ python3 pivot/build_assets.py</code></pre>
    "leaky_runs": 0,
    "table_leaks": 0,
    "exceptions": 2,
-   "infra_errors": 3
+   "infra_errors": 3,
+   "rate_limited": 0
   },
   "gpt-5.6-terra|A1": {
    "n": 162,
@@ -482,7 +489,8 @@ python3 pivot/build_assets.py</code></pre>
    "leaky_runs": 0,
    "table_leaks": 2,
    "exceptions": 7,
-   "infra_errors": 40
+   "infra_errors": 40,
+   "rate_limited": 0
   },
   "gpt-5.6-terra|A2": {
    "n": 60,
@@ -528,7 +536,8 @@ python3 pivot/build_assets.py</code></pre>
    "leaky_runs": 0,
    "table_leaks": 0,
    "exceptions": 2,
-   "infra_errors": 0
+   "infra_errors": 0,
+   "rate_limited": 0
   },
   "gpt-5.6-terra|B": {
    "n": 162,
@@ -575,7 +584,8 @@ python3 pivot/build_assets.py</code></pre>
    "leaky_runs": 0,
    "table_leaks": 0,
    "exceptions": 0,
-   "infra_errors": 2
+   "infra_errors": 2,
+   "rate_limited": 0
   }
  },
  "gap": {

@@ -70,7 +70,7 @@ pivot-dev:
 # PIVOT held-out set (the 20-task pivot/final_subset.txt). Freeze first
 # (git tag pivot-final-v1): run_arms.sh refuses the final set without a clean tag.
 pivot-final:
-	pivot/run_plan.sh final $(FINAL_TRIALS) $(PIVOT_CELLS_FINAL)
+	python3 pivot/run_final.py --trials $(FINAL_TRIALS) $(PIVOT_CELLS_FINAL)
 	python3 pivot/analyze_pivot.py final
 	python3 pivot/build_assets.py
 

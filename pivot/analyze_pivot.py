@@ -143,6 +143,36 @@ def first_number(text: str) -> float | None:
         return None
 
 
+# The final run began Nov 30 at concurrency 2 and stopped on a 429 after 55 graded trials.
+FIRST_SESSION_END_UTC = "2026-12-01T04:42:00"
+FINAL_SCORED_TRIALS = 480
+
+
+def blocks_scoring(set_name: str, trials: list[Trial]) -> bool:
+    """Final results stay unread until every planned trial is graded."""
+    scored = sum(1 for t in trials if t.error_code != "infra")
+    return set_name == "final" and scored < FINAL_SCORED_TRIALS
+
+
+def sensitivity(trials: list[Trial], models: list[str]) -> dict[str, object]:
+    """Paired results again: without the first 55 trials, and without all of round 1."""
+    seen: set[tuple[str, str, str]] = set()
+    later_rounds: list[Trial] = []
+    for t in sorted(trials, key=lambda t: t.started_at):
+        key = (t.model, t.arm, t.task)
+        if key in seen:
+            later_rounds.append(t)
+        seen.add(key)
+    views = {
+        "without_first_session": [t for t in trials if t.started_at >= FIRST_SESSION_END_UTC],
+        "without_round_1": later_rounds,
+    }
+    return {
+        name: {"n": len(view), **{m: paired(view, m, ARMS) for m in models}}
+        for name, view in views.items()
+    }
+
+
 def load_tasks(tasks_dir: Path, variants_dir: Path) -> dict[str, Task]:
     """Every exported task, joined with its variant record and parent question."""
     parents: dict[str, dict[str, object]] = {}
@@ -307,6 +337,11 @@ def close(value: float, target: float, task: Task) -> bool:
     return abs(value - target) <= max(task.rel_tol * abs(target), task.abs_floor)
 
 
+def is_rate_limited(trial: Trial) -> bool:
+    """The API refused a call with a 429. Mason decided this is infrastructure, every arm."""
+    return trial.exception == "ApiRateLimitError" or "Error code: 429" in trial.message
+
+
 def is_infra(trial: Trial) -> bool:
     """One rule for every arm: excluded only on evidence that the agent was not at fault.
 
@@ -319,6 +354,8 @@ def is_infra(trial: Trial) -> bool:
     if not trial.exception:
         return False
     if trial.exception == "CancelledError" or not trial.agent_started:
+        return True
+    if is_rate_limited(trial):  # post-freeze amendment, Dec 1 2026 (see RUNBOOK.md)
         return True
     return trial.slept > 0 or any(text in trial.message for text in NO_CONNECTION)
 
@@ -434,6 +471,7 @@ def mean(values: list[float]) -> float:
 def cell_summary(trials: list[Trial]) -> dict[str, object]:
     """Accuracy, CI, pass^k, cost and errors for one model x arm cell."""
     infra_errors = sum(1 for t in trials if t.error_code == "infra")
+    rate_limited = sum(1 for t in trials if is_rate_limited(t))
     trials = [t for t in trials if t.error_code != "infra"]  # scored trials only
     n = len(trials)
     correct = sum(1 for t in trials if t.reward >= 1.0)
@@ -496,6 +534,7 @@ def cell_summary(trials: list[Trial]) -> dict[str, object]:
         "table_leaks": sum(1 for t in trials if t.tables_read and t.arm != "A2"),
         "exceptions": sum(1 for t in trials if t.exception),
         "infra_errors": infra_errors,
+        "rate_limited": rate_limited,
     }
 
 
@@ -615,6 +654,9 @@ def main() -> None:
     # Per-task views (lost/gained, templates) use scored trials only, never infra failures.
     scored = [t for t in trials if t.error_code != "infra"]
     models = sorted({t.model for t in trials})
+    if blocks_scoring(args.set, trials):
+        print(f"{len(scored)} of {FINAL_SCORED_TRIALS} graded: results stay unread until all are.")
+        return
     cells: dict[str, object] = {}
     for model in models:
         for arm in ARMS:
@@ -648,6 +690,7 @@ def main() -> None:
             }
             for model in models
         },
+        "sensitivity": sensitivity(scored, models) if args.set == "final" else {},
         "surplus_trials_dropped": surplus,
         "tool_vs_grader_gap": {
             "tasks": len(gaps),

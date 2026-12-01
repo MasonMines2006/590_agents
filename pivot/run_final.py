@@ -85,7 +85,7 @@ class Runner:
                     last_graded += self.wait_until_ready()
                     chunk = missing[:concurrency]
                     say(
-                        f"round {round_number} {cell}: {len(chunk)} of {len(missing)}, at {concurrency}"
+                        f"round {round_number} {cell}: {len(chunk)}/{len(missing)}, at {concurrency}"
                     )
                     result = outcome(self.job(cell, chunk, concurrency))
                     if result == "fatal":

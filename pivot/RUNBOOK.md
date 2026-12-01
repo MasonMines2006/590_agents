@@ -113,10 +113,29 @@ harness was not changed to rescue them.
   Yewon, to be made before any restart and reported as a post-freeze amendment.
 - Nothing has been restarted or retried. `jobs/STOPPED-final.txt` blocks `run_plan.sh`.
 
+## Post-freeze amendment (Dec 1, 2026, about 01:05 ET), decided by Mason before any restart
+
+1. **A 429 is infrastructure for every arm and model**: excluded, rerun, counted per cell
+   (`rate_limited`). Nothing else is rescored. A 429 can hit any call, so runs with more
+   calls are likelier to be excluded; the per-cell counts show how much.
+2. **Who had seen scores.** `analyze_pivot.py` had scored the 55 graded trials, and Claude
+   printed and read the accuracy of luna A1, terra A1 and the partial luna B cell, plus a
+   running mean in Harbor's log (kept in `results/partial/`). At about 01:06 on Dec 1, after
+   being told nobody should look, Claude printed the same partial figures **again**: a failed
+   edit in a chained command let the old script run without the guard. Claude recommended
+   the rule after the first look. Mason was not given the figures. So the rule was **not**
+   made blind. It changes one trial (luna B, p1875, from a failure to a rerun).
+3. From here the analysis refuses to score until all 480 are graded.
+4. **Runner** (`run_final.py`, tag `pivot-final-v1-amended`): cooldown on a 429 instead of a
+   stop; one concurrency per round. Round 1 began at 2 and finishes at 2; rounds 2 and 3
+   start at 6. Agent, tasks, dependencies, adapter and grader are still `pivot-final-v1`.
+5. The 55 trials stay. Concurrency is recorded per trial, and the summary has sensitivity
+   analyses without the first session and without all of round 1 (the balanced version).
+
 ## Order of operations
 
 ```bash
 make pivot-dev          # tops dev up to 3 scored trials per task
 git tag pivot-final-v1  # freeze; run_arms.sh compares the frozen files with this tag
-CONCURRENCY_FIXED=2 make pivot-final   # 20 held-out tasks, 3 trials, 480 runs, in balanced rounds
+make pivot-final   # 20 held-out tasks, 3 trials, 480 runs, in balanced rounds
 ```

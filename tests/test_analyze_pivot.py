@@ -194,6 +194,8 @@ def test_agent_time_is_reported_per_concurrency_setting() -> None:
         ("AgentTimeoutError", {}, "timeout_or_crash"),
         ("AgentTimeoutError", {"slept": 310.0}, "infra"),
         ("RuntimeError", {}, "timeout_or_crash"),
+        # Post-freeze amendment: a 429 says nothing about the agent.
+        ("ApiRateLimitError", {"message": "Error code: 429"}, "infra"),
     ],
 )
 def test_only_evidence_of_infrastructure_excludes_a_trial(
@@ -241,3 +243,11 @@ def test_paired_results_use_only_tasks_every_arm_ran() -> None:
     assert paired["tasks"] == 1
     assert paired["cells"]["A1"]["n"] == paired["cells"]["B"]["n"] == 1
     assert paired["gain_a1_to_b"] == 1.0
+
+
+def test_final_results_stay_unread_until_every_trial_is_graded() -> None:
+    graded = [make_trial(1.0, 209.6)] * 479
+
+    assert ap.blocks_scoring("final", graded)
+    assert not ap.blocks_scoring("final", [*graded, make_trial(1.0, 209.6)])
+    assert not ap.blocks_scoring("dev", graded)

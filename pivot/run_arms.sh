@@ -38,10 +38,12 @@ case "$SET" in
     # Never run the held-out set on unfrozen code: everything that can change a run (agent,
     # dependencies, adapter, scoring, task list) must equal the pivot-final-v1 tag. Committing
     # results while the final run is going is fine.
-    FROZEN=(src pyproject.toml uv.lock pivot/harbor pivot/run_arms.sh pivot/run_plan.sh
-      pivot/plan_missing.py pivot/analyze_pivot.py pivot/final_subset.txt)
+    # The runner changed on Dec 1 (pivot-final-v1-amended); these files did not and may not.
+    FROZEN=(src pyproject.toml uv.lock pivot/harbor pivot/plan_missing.py pivot/final_subset.txt)
+    AMENDED=(pivot/analyze_pivot.py pivot/run_arms.sh pivot/run_final.py)
     if ! git -C "$REPO" rev-parse -q --verify refs/tags/pivot-final-v1 >/dev/null ||
        ! git -C "$REPO" diff --quiet pivot-final-v1 -- "${FROZEN[@]}" ||
+       ! git -C "$REPO" diff --quiet pivot-final-v1-amended -- "${AMENDED[@]}" ||
        [ -n "$(git -C "$REPO" status --porcelain -- src pivot/harbor)" ]; then
       echo "refusing the final set: frozen files must match the tag pivot-final-v1" >&2
       exit 1
