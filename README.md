@@ -13,8 +13,8 @@ model, and at what token and time cost? Writeup: [`docs/index.html`](docs/index.
 (GitHub Pages) · slides: [`docs/slides/index.html`](docs/slides/index.html) (open
 offline in a browser; `N` = presenter view, `M` = motion on/off).
 
-The same agent (`masons_special_agent`, with Yewon's shell, run limits, redaction and
-diagnostics merged in) runs in four arms, registered as separate agent names:
+The same agent (`masons_special_agent`, with Yewon's shell, run limits and redaction
+merged in) runs in four arms, registered as separate agent names:
 
 | Agent name | Arm | Tools |
 |---|---|---|
