@@ -140,6 +140,13 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
 </figure>
 <div class="tablewrap wide"><table id="results-table"></table></div>
 <p class="note">Tokens are input + output per run (cached input included in input). Agent time excludes container setup.</p>
+<h3>Paired results: the same questions in every arm</h3>
+<div id="paired"></div>
+<h3>Excluded runs, every cell</h3>
+<div class="tablewrap"><table id="excluded"></table></div>
+<p class="note">Excluded: the agent never started, we cancelled it, it failed while the laptop slept or was offline, or the API returned a 429. Everything else is scored.</p>
+<h3>Sensitivity: without the first session, and without round 1</h3>
+<div id="sensitivity"></div>
 <h3>Questions gained and lost, A1 → B</h3>
 <div id="flips"></div>
 <h3>Error codes on wrong runs</h3>
@@ -732,10 +739,29 @@ cellsTable(document.getElementById("results-table"), D.final, D.models, ARMS);
   table.innerHTML = html;
 })();
 
+// Paired gains, exclusions and sensitivity (all computed by analyze_pivot.py).
+const pts = x => (x >= 0 ? "+" : "−") + Math.abs(100*x).toFixed(1);
+function pairedTable(view){
+  const ms = (D.models||[]).filter(m => view && view[m]);
+  if (!ms.length) return "<p class='note'>pending</p>";
+  return "<div class='tablewrap'><table><tr><th>Model</th><th>Questions</th>" + ARMS.map(a => `<th>${a}</th>`).join("") + "<th>A1 → B (points)</th><th>95% CI</th></tr>" +
+    ms.map(m => { const p = view[m].all_arms || view[m]; return `<tr><td>${short(m)}</td><td>${p.tasks}</td>` + ARMS.map(a => `<td>${pct(p.task_mean[a])}</td>`).join("") +
+      `<td><strong>${pts(p.gain_a1_to_b)}</strong></td><td>${p.gain_ci95 ? p.gain_ci95.map(pts).join(" to ") : "–"}</td></tr>`; }).join("") +
+    "</table></div><p class='note'>Each question counts equally. Intervals resample whole questions (5,000 bootstraps), because the trials of one question are not independent.</p>";
+}
+document.getElementById("paired").innerHTML = pairedTable(D.paired);
+(function(){
+  const S = D.sensitivity || {}, names = {without_first_session: "Without the 55 trials graded before the 429 stop", without_round_1: "Without all of round 1 (the rest ran up to 6 at a time)"};
+  document.getElementById("sensitivity").innerHTML = Object.keys(S).length ? Object.entries(S).map(([k, v]) => `<p class='note'>${names[k]||k}: ${v.n} trials</p>` + pairedTable(v)).join("") : "<p class='note'>pending</p>";
+  if (!D.final) return;
+  document.getElementById("excluded").innerHTML = "<tr><th>Model</th><th>Arm</th><th>Scored</th><th>Excluded</th><th>of which 429</th></tr>" +
+    (D.models||[]).map(m => ARMS.map(a => { const c = D.final[`${m}|${a}`]; return c ? `<tr><td>${short(m)}</td><td>${a}</td><td>${c.n}</td><td>${c.infra_errors}</td><td>${c.rate_limited}</td></tr>` : ""; }).join("")).join("");
+})();
+
 // Trace.
 (function(){
   const T = D.trace; if (!T) return;
-  document.getElementById("trace-intro").textContent = T.intro || "";
+  document.getElementById("trace-intro").textContent = (T.intro || "") + (T.trial ? ` (trial ${T.trial})` : "");
   const label = {q:"question", call:"→ tool", out:"← result", ok:"✓ graded", bad:"✗ graded", think:"· model"};
   document.getElementById("trace-box").innerHTML = T.steps.map(s => `<div class="row"><span class="who">${label[s.k]||s.k}</span><span class="${s.k}">${esc(s.t)}</span></div>`).join("");
 })();

@@ -157,6 +157,8 @@ def build_data() -> dict[str, object]:
         data["dev"] = dev["cells"]
     if final:
         data["final"] = final["cells"]
+        data["paired"] = final["paired"]
+        data["sensitivity"] = final.get("sensitivity", {})
         rows = [
             dict(row, model=model)
             for model, model_rows in final["lost_gained"].items()
@@ -183,10 +185,11 @@ def build_data() -> dict[str, object]:
         "leaky": sum(c["leaky_runs"] for c in all_cells),
         "tables": sum(c["table_leaks"] for c in all_cells),
     }
-    data["runs"] = {
-        "dev": dev["n_trials"] if dev else 0,
-        "final": final["n_trials"] if final else 0,
-    }  # type: ignore[index]
+    scored = {
+        s["set"]: sum(c["n"] for c in s["cells"].values())  # type: ignore[union-attr]
+        for s in summaries
+    }
+    data["runs"] = {"dev": scored.get("dev", 0), "final": scored.get("final", 0)}
     if trace:
         data["trace"] = {**trace, **narrative.get("trace", {})}  # type: ignore[dict-item]
     notes = automatic_notes(data, dev)
@@ -214,7 +217,9 @@ def automatic_notes(data: dict[str, object], dev: dict[str, object] | None) -> d
         "were removed from the other arms' containers)."
     )
     runs = data["runs"]  # type: ignore[assignment]
-    notes["runs_sentence"] = f"{runs['dev']:,} dev runs and {runs['final']:,} held-out runs."  # type: ignore[index]
+    notes["runs_sentence"] = (
+        f"{runs['dev']:,} dev runs and {runs['final']:,} held-out runs, scored."  # type: ignore[index]
+    )
     if dev:
         models = data["models"]  # type: ignore[assignment]
         parts = []

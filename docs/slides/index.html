@@ -45,8 +45,9 @@ h1 em{font-style:normal;color:var(--b)}
   color:var(--bad);border:.15cqw solid var(--bad);padding:.35cqw .8cqw;border-radius:.4cqw;transform:rotate(4deg);
   background:#fff8;display:none}
 body.placeholder .slide[data-results] .stamp{display:block}
-.label{font-family:var(--mono);font-size:1cqw;fill:var(--mute);letter-spacing:.06em}
-.label-ink{font-family:var(--mono);font-size:1.1cqw;fill:var(--ink)}
+/* SVG text uses viewBox units (px here), which scale with the slide; cqw would scale twice. */
+.label{font-family:var(--mono);font-size:12px;fill:var(--mute);letter-spacing:.06em}
+.label-ink{font-family:var(--mono);font-size:13px;fill:var(--ink)}
 .big{font-family:var(--display);font-weight:800;fill:var(--ink)}
 /* Steps revealed by clicks */
 .step{opacity:0;transform:translateY(.8cqw);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.3,1)}
@@ -1078,6 +1079,7 @@ BUILD["Leak check"] = s => {
   if (still) t.textContent = `${L.leaky} leaky runs of ${L.runs.toLocaleString()}`;
   else later(() => countUp(t, L.runs, v => `${L.leaky} leaky runs of ${Math.round(v).toLocaleString()}`, 1400), 1300);
   el("text", {x:500, y:380, "text-anchor":"middle", class:"label"}, svg, "every PIVOT run asks its own shell: can python3 import iapws, CoolProp, pyXSteam, thermo…?");
+  if (L.tables) el("text", {x:500, y:405, "text-anchor":"middle", class:"label"}, svg, `${L.tables} dev A1 run(s) read A2's printed tables; tables then removed from every other arm`);
 };
 
 // --- 9: trace replay ------------------------------------------------------------
@@ -1123,7 +1125,7 @@ BUILD["Budget"] = s => {
   });
   const total = (D.runs.dev || 0) + (D.runs.final || 0);
   const t = el("text", {x:500, y:405, "text-anchor":"middle", class:"label-ink"}, svg, "");
-  const msg = v => `${Math.round(v).toLocaleString()} graded runs · 4 arms × 2 models × 54 questions × 3 trials, on dev and held-out sets`;
+  const msg = v => `${Math.round(v).toLocaleString()} scored runs · dev + held-out · 4 arms × 2 models × 3 trials per question`;
   if (still) t.textContent = msg(total); else later(() => countUp(t, total, msg, 1200), 1200);
 };
 
@@ -1165,7 +1167,7 @@ BUILD["Accuracy"] = s => {
   });
   const tl = el("line", {x1:70, x2:70, y1:y(.95), y2:y(.95), stroke:"var(--target)", "stroke-width":2.5, "stroke-dasharray":"9 6"}, svg);
   grow(tl, "x2", 70, 980, 900, 2300);
-  el("text", {x:980, y:y(.95)-8, "text-anchor":"end", class:"label-ink", "font-weight":700}, svg, "target 95%");
+  el("text", {x:528, y:y(.95)-8, "text-anchor":"middle", class:"label-ink", "font-weight":700}, svg, "target 95%");
 };
 
 // --- 13: items lost and gained, as flowing dots ------------------------------------------
@@ -1234,7 +1236,7 @@ BUILD["Cost"] = s => {
       const g = el("g", {class:"step"}, svg);
       el("circle", {cx:X(c.mean_total_tokens), cy:Y(c.accuracy), r: 10 + gi*4, fill:ARM_COLOR[arm], stroke:"#fff", "stroke-width":2.5}, g);
       // Labels: the first model's go below its dots, the second model's above, so they never collide.
-      el("text", {x:X(c.mean_total_tokens) + 16, y:Y(c.accuracy) + (gi ? -12 : 24), class:"label-ink"}, g, `${arm} · ${short(model)}`);
+      el("text", {x:X(c.mean_total_tokens) + 16, y:Y(c.accuracy) + (gi ? -14 : 24) + (arm === "A1" ? (gi ? -14 : 14) : 0), class:"label-ink"}, g, `${arm} · ${short(model)}`);
       el("title", {}, g, `${short(model)} ${arm}: ${pct(c.accuracy,1)}, ${Math.round(c.mean_total_tokens)} tokens/run, ${c.tokens_per_correct ? Math.round(c.tokens_per_correct) : "-"} tokens per correct answer, ${c.mean_agent_seconds.toFixed(1)} s/run`);
       later(() => g.classList.add("in"), 300 + gi*700 + i*200);
     });
