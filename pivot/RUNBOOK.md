@@ -132,6 +132,21 @@ harness was not changed to rescue them.
 5. The 55 trials stay. Concurrency is recorded per trial, and the summary has sensitivity
    analyses without the first session and without all of round 1 (the balanced version).
 
+### Further disclosure and the 429's cause (Dec 1)
+
+- At 01:07 the coordinating Claude session read the tail of `final-rounds.log` and saw a
+  running mean ("8/10 Mean: 0.500") for the partial luna B job, after Mason had decided the
+  429 rule (about 01:02). It must not influence any choice. That log is now compressed in
+  `jobs/old-logs/`, and the runner sends Harbor's output to a file nobody needs to open.
+- Cause of the 429: unknown. Hypothesis checked: Azure counts prompt + max output tokens, so
+  our 8,192 cap could reserve about 27k per trial. Response headers at 01:08 (one tiny call
+  per model) show separate limits for luna and terra, each 5,000,000 tokens and 5,000
+  requests a minute, nearly all free. Two trials at 27k are about 1% of that, so our own
+  reservations do not explain it, at least at the layer those headers describe. Other users
+  of the shared deployment, or a regional capacity limit, could.
+- So the runner was not changed: no split across models and no staggered starts. The
+  cooldown and the step-down between rounds handle any new 429s.
+
 ## Order of operations
 
 ```bash
