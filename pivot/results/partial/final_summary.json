@@ -1,0 +1,1134 @@
+{
+  "set": "final",
+  "n_trials": 58,
+  "models": [
+    "gpt-5.6-luna",
+    "gpt-5.6-terra"
+  ],
+  "cells": {
+    "gpt-5.6-luna|A1": {
+      "n": 20,
+      "correct": 15,
+      "accuracy": 0.75,
+      "ci95": [
+        0.5312991206074114,
+        0.8881382993000237
+      ],
+      "tasks": 20,
+      "k": 1,
+      "pass_hat_k": 0.75,
+      "pass_at_k": 0.75,
+      "mean_input_tokens": 2695.85,
+      "mean_cached_tokens": 696.0,
+      "mean_output_tokens": 1358.35,
+      "mean_total_tokens": 4054.2,
+      "tokens_per_correct": 5405.6,
+      "mean_agent_seconds": 26.760661449999997,
+      "agent_seconds_by_concurrency": {
+        "2": 26.760661449999997
+      },
+      "mean_trial_seconds": 91.1097986,
+      "awake_trial_seconds": 91.1097986,
+      "total_tokens": 81084,
+      "mean_model_calls": 1.8,
+      "tool_calls_per_run": {
+        "submit_answer": 1.0,
+        "shell": 0.65
+      },
+      "tool_error_rate": 0.06060606060606061,
+      "errors": {
+        "wrong_value": 5
+      },
+      "stop_reasons": {
+        "submitted": 20
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 3,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0
+    },
+    "gpt-5.6-luna|B": {
+      "n": 16,
+      "correct": 12,
+      "accuracy": 0.75,
+      "ci95": [
+        0.5050168327029684,
+        0.8981793257983292
+      ],
+      "tasks": 16,
+      "k": 1,
+      "pass_hat_k": 0.75,
+      "pass_at_k": 0.75,
+      "mean_input_tokens": 5253.75,
+      "mean_cached_tokens": 2826.4375,
+      "mean_output_tokens": 220.5,
+      "mean_total_tokens": 5474.25,
+      "tokens_per_correct": 7299.0,
+      "mean_agent_seconds": 23.2191593125,
+      "agent_seconds_by_concurrency": {
+        "2": 23.2191593125
+      },
+      "mean_trial_seconds": 90.4050745,
+      "awake_trial_seconds": 90.4050745,
+      "total_tokens": 87588,
+      "mean_model_calls": 3.1875,
+      "tool_calls_per_run": {
+        "submit_answer": 0.875,
+        "load_skill": 0.75,
+        "steam_properties": 1.0,
+        "shell": 0.25
+      },
+      "tool_error_rate": 0.021739130434782608,
+      "errors": {
+        "wrong_value": 2,
+        "no_answer": 1,
+        "timeout_or_crash": 1
+      },
+      "stop_reasons": {
+        "submitted": 14,
+        "no_submission": 1,
+        "error": 1
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 4,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 1,
+      "infra_errors": 2
+    },
+    "gpt-5.6-terra|A1": {
+      "n": 20,
+      "correct": 15,
+      "accuracy": 0.75,
+      "ci95": [
+        0.5312991206074114,
+        0.8881382993000237
+      ],
+      "tasks": 20,
+      "k": 1,
+      "pass_hat_k": 0.75,
+      "pass_at_k": 0.75,
+      "mean_input_tokens": 1351.65,
+      "mean_cached_tokens": 92.25,
+      "mean_output_tokens": 802.25,
+      "mean_total_tokens": 2153.9,
+      "tokens_per_correct": 2871.866666666667,
+      "mean_agent_seconds": 21.4386238,
+      "agent_seconds_by_concurrency": {
+        "2": 21.4386238
+      },
+      "mean_trial_seconds": 74.2728293,
+      "awake_trial_seconds": 74.2728293,
+      "total_tokens": 43078,
+      "mean_model_calls": 1.45,
+      "tool_calls_per_run": {
+        "submit_answer": 1.0,
+        "shell": 0.45
+      },
+      "tool_error_rate": 0.034482758620689655,
+      "errors": {
+        "wrong_value": 5
+      },
+      "stop_reasons": {
+        "submitted": 20
+      },
+      "stale_key": 0,
+      "stale_key_rate": 0.0,
+      "nudged_runs": 0,
+      "leaky_runs": 0,
+      "table_leaks": 0,
+      "exceptions": 0,
+      "infra_errors": 0
+    }
+  },
+  "lost_gained": {
+    "gpt-5.6-luna": [
+      {
+        "from": "A1",
+        "to": "B",
+        "tasks": 16,
+        "gained": [
+          "pivot-final-p1277-s590-v0"
+        ],
+        "lost": [
+          "pivot-final-b1484-s590-v0",
+          "pivot-final-p1875-s590-v0",
+          "pivot-final-p6339-s590-v0"
+        ],
+        "both_right": 11,
+        "both_wrong": 1
+      }
+    ],
+    "gpt-5.6-terra": []
+  },
+  "per_task": {
+    "gpt-5.6-luna|A0": {},
+    "gpt-5.6-luna|A1": {
+      "pivot-final-b3378-s590-v0": 1.0,
+      "pivot-final-b7240-s590-v0": 0.0,
+      "pivot-final-p1773-s590-v2": 1.0,
+      "pivot-final-p1976-s590-v0": 1.0,
+      "pivot-final-p275-s590-v0": 1.0,
+      "pivot-final-p2778-s590-v0": 1.0,
+      "pivot-final-p474-s590-v0": 1.0,
+      "pivot-final-p6339-s590-v0": 1.0,
+      "pivot-final-p6939-s590-v0": 1.0,
+      "pivot-final-p7439-s590-v0": 1.0,
+      "pivot-final-b1484-s590-v0": 1.0,
+      "pivot-final-p1275-s590-v0": 1.0,
+      "pivot-final-p1277-s590-v0": 0.0,
+      "pivot-final-p141-s590-v0": 1.0,
+      "pivot-final-p1875-s590-v0": 1.0,
+      "pivot-final-p2173-s590-v0": 1.0,
+      "pivot-final-p2377-s590-v0": 0.0,
+      "pivot-final-p2475-s590-v0": 0.0,
+      "pivot-final-p2478-s590-v0": 0.0,
+      "pivot-final-p4739-s590-v0": 1.0
+    },
+    "gpt-5.6-luna|A2": {},
+    "gpt-5.6-luna|B": {
+      "pivot-final-b3378-s590-v0": 1.0,
+      "pivot-final-b7240-s590-v0": 0.0,
+      "pivot-final-p1773-s590-v2": 1.0,
+      "pivot-final-p1976-s590-v0": 1.0,
+      "pivot-final-p275-s590-v0": 1.0,
+      "pivot-final-p2778-s590-v0": 1.0,
+      "pivot-final-p474-s590-v0": 1.0,
+      "pivot-final-p6339-s590-v0": 0.0,
+      "pivot-final-p6939-s590-v0": 1.0,
+      "pivot-final-p7439-s590-v0": 1.0,
+      "pivot-final-b1484-s590-v0": 0.0,
+      "pivot-final-p1275-s590-v0": 1.0,
+      "pivot-final-p1277-s590-v0": 1.0,
+      "pivot-final-p141-s590-v0": 1.0,
+      "pivot-final-p1875-s590-v0": 0.0,
+      "pivot-final-p2173-s590-v0": 1.0
+    },
+    "gpt-5.6-terra|A0": {},
+    "gpt-5.6-terra|A1": {
+      "pivot-final-b3378-s590-v0": 1.0,
+      "pivot-final-b7240-s590-v0": 0.0,
+      "pivot-final-p1773-s590-v2": 1.0,
+      "pivot-final-p1976-s590-v0": 0.0,
+      "pivot-final-p275-s590-v0": 1.0,
+      "pivot-final-p2778-s590-v0": 1.0,
+      "pivot-final-p474-s590-v0": 1.0,
+      "pivot-final-p6339-s590-v0": 1.0,
+      "pivot-final-p6939-s590-v0": 1.0,
+      "pivot-final-p7439-s590-v0": 1.0,
+      "pivot-final-b1484-s590-v0": 1.0,
+      "pivot-final-p1275-s590-v0": 1.0,
+      "pivot-final-p1277-s590-v0": 0.0,
+      "pivot-final-p141-s590-v0": 1.0,
+      "pivot-final-p1875-s590-v0": 1.0,
+      "pivot-final-p2173-s590-v0": 1.0,
+      "pivot-final-p2377-s590-v0": 0.0,
+      "pivot-final-p2475-s590-v0": 0.0,
+      "pivot-final-p2478-s590-v0": 1.0,
+      "pivot-final-p4739-s590-v0": 1.0
+    },
+    "gpt-5.6-terra|A2": {},
+    "gpt-5.6-terra|B": {}
+  },
+  "templates": {
+    "carnot": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "condenser_pressure": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "decay_heat_feed": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "gauge_abs": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "generator_output": {
+      "gpt-5.6-luna|A1": 0.0,
+      "gpt-5.6-terra|A1": 0.0,
+      "gpt-5.6-luna|B": 0.0
+    },
+    "mixture_quality": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 0.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "moisture_removed": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "pool_boiloff": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "reheater_exit_temp": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 0.0
+    },
+    "sat_pressure": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "subcooling": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 0.0
+    },
+    "subcooling_margin": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "superheat": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "superheat_heat": {
+      "gpt-5.6-luna|A1": 0.0,
+      "gpt-5.6-terra|A1": 0.0
+    },
+    "throttle_temp_phase": {
+      "gpt-5.6-luna|A1": 0.0,
+      "gpt-5.6-terra|A1": 0.0
+    },
+    "throttle_temperature": {
+      "gpt-5.6-luna|A1": 0.0,
+      "gpt-5.6-terra|A1": 0.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "turbine_ideal": {
+      "gpt-5.6-luna|A1": 0.0,
+      "gpt-5.6-terra|A1": 1.0
+    },
+    "turbine_work": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 0.0
+    },
+    "vacuum": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0,
+      "gpt-5.6-luna|B": 1.0
+    },
+    "vaporize_remaining": {
+      "gpt-5.6-luna|A1": 1.0,
+      "gpt-5.6-terra|A1": 1.0
+    }
+  },
+  "paired": {
+    "gpt-5.6-luna": {
+      "all_arms": {
+        "arms": [
+          "A0",
+          "A1",
+          "A2",
+          "B"
+        ],
+        "tasks": 0,
+        "cells": {
+          "A0": {
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "tasks": 0,
+            "k": 0,
+            "pass_hat_k": 0.0,
+            "pass_at_k": 0.0,
+            "mean_input_tokens": 0.0,
+            "mean_cached_tokens": 0.0,
+            "mean_output_tokens": 0.0,
+            "mean_total_tokens": 0.0,
+            "tokens_per_correct": null,
+            "mean_agent_seconds": 0.0,
+            "agent_seconds_by_concurrency": {},
+            "mean_trial_seconds": 0.0,
+            "awake_trial_seconds": 0.0,
+            "total_tokens": 0,
+            "mean_model_calls": 0.0,
+            "tool_calls_per_run": {},
+            "tool_error_rate": 0.0,
+            "errors": {},
+            "stop_reasons": {},
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 0,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          },
+          "A1": {
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "tasks": 0,
+            "k": 0,
+            "pass_hat_k": 0.0,
+            "pass_at_k": 0.0,
+            "mean_input_tokens": 0.0,
+            "mean_cached_tokens": 0.0,
+            "mean_output_tokens": 0.0,
+            "mean_total_tokens": 0.0,
+            "tokens_per_correct": null,
+            "mean_agent_seconds": 0.0,
+            "agent_seconds_by_concurrency": {},
+            "mean_trial_seconds": 0.0,
+            "awake_trial_seconds": 0.0,
+            "total_tokens": 0,
+            "mean_model_calls": 0.0,
+            "tool_calls_per_run": {},
+            "tool_error_rate": 0.0,
+            "errors": {},
+            "stop_reasons": {},
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 0,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          },
+          "A2": {
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "tasks": 0,
+            "k": 0,
+            "pass_hat_k": 0.0,
+            "pass_at_k": 0.0,
+            "mean_input_tokens": 0.0,
+            "mean_cached_tokens": 0.0,
+            "mean_output_tokens": 0.0,
+            "mean_total_tokens": 0.0,
+            "tokens_per_correct": null,
+            "mean_agent_seconds": 0.0,
+            "agent_seconds_by_concurrency": {},
+            "mean_trial_seconds": 0.0,
+            "awake_trial_seconds": 0.0,
+            "total_tokens": 0,
+            "mean_model_calls": 0.0,
+            "tool_calls_per_run": {},
+            "tool_error_rate": 0.0,
+            "errors": {},
+            "stop_reasons": {},
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 0,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          },
+          "B": {
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "tasks": 0,
+            "k": 0,
+            "pass_hat_k": 0.0,
+            "pass_at_k": 0.0,
+            "mean_input_tokens": 0.0,
+            "mean_cached_tokens": 0.0,
+            "mean_output_tokens": 0.0,
+            "mean_total_tokens": 0.0,
+            "tokens_per_correct": null,
+            "mean_agent_seconds": 0.0,
+            "agent_seconds_by_concurrency": {},
+            "mean_trial_seconds": 0.0,
+            "awake_trial_seconds": 0.0,
+            "total_tokens": 0,
+            "mean_model_calls": 0.0,
+            "tool_calls_per_run": {},
+            "tool_error_rate": 0.0,
+            "errors": {},
+            "stop_reasons": {},
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 0,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          }
+        },
+        "task_mean": {
+          "A0": 0.0,
+          "A1": 0.0,
+          "A2": 0.0,
+          "B": 0.0
+        },
+        "gain_a1_to_b": 0.0,
+        "gain_ci95": null
+      },
+      "a1_b": {
+        "arms": [
+          "A1",
+          "B"
+        ],
+        "tasks": 16,
+        "cells": {
+          "A1": {
+            "n": 16,
+            "correct": 14,
+            "accuracy": 0.875,
+            "ci95": [
+              0.6397717251782153,
+              0.9650225125737311
+            ],
+            "tasks": 16,
+            "k": 1,
+            "pass_hat_k": 0.875,
+            "pass_at_k": 0.875,
+            "mean_input_tokens": 1817.9375,
+            "mean_cached_tokens": 329.3125,
+            "mean_output_tokens": 1070.125,
+            "mean_total_tokens": 2888.0625,
+            "tokens_per_correct": 3300.6428571428573,
+            "mean_agent_seconds": 24.948241125,
+            "agent_seconds_by_concurrency": {
+              "2": 24.948241125
+            },
+            "mean_trial_seconds": 91.68039656250001,
+            "awake_trial_seconds": 91.68039656250001,
+            "total_tokens": 46209,
+            "mean_model_calls": 1.5625,
+            "tool_calls_per_run": {
+              "submit_answer": 1.0,
+              "shell": 0.4375
+            },
+            "tool_error_rate": 0.043478260869565216,
+            "errors": {
+              "wrong_value": 2
+            },
+            "stop_reasons": {
+              "submitted": 16
+            },
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 2,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          },
+          "B": {
+            "n": 16,
+            "correct": 12,
+            "accuracy": 0.75,
+            "ci95": [
+              0.5050168327029684,
+              0.8981793257983292
+            ],
+            "tasks": 16,
+            "k": 1,
+            "pass_hat_k": 0.75,
+            "pass_at_k": 0.75,
+            "mean_input_tokens": 5253.75,
+            "mean_cached_tokens": 2826.4375,
+            "mean_output_tokens": 220.5,
+            "mean_total_tokens": 5474.25,
+            "tokens_per_correct": 7299.0,
+            "mean_agent_seconds": 23.2191593125,
+            "agent_seconds_by_concurrency": {
+              "2": 23.2191593125
+            },
+            "mean_trial_seconds": 90.4050745,
+            "awake_trial_seconds": 90.4050745,
+            "total_tokens": 87588,
+            "mean_model_calls": 3.1875,
+            "tool_calls_per_run": {
+              "submit_answer": 0.875,
+              "load_skill": 0.75,
+              "steam_properties": 1.0,
+              "shell": 0.25
+            },
+            "tool_error_rate": 0.021739130434782608,
+            "errors": {
+              "wrong_value": 2,
+              "no_answer": 1,
+              "timeout_or_crash": 1
+            },
+            "stop_reasons": {
+              "submitted": 14,
+              "no_submission": 1,
+              "error": 1
+            },
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 4,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 1,
+            "infra_errors": 0
+          }
+        },
+        "task_mean": {
+          "A1": 0.875,
+          "B": 0.75
+        },
+        "gain_a1_to_b": -0.125,
+        "gain_ci95": [
+          -0.375,
+          0.125
+        ]
+      }
+    },
+    "gpt-5.6-terra": {
+      "all_arms": {
+        "arms": [
+          "A0",
+          "A1",
+          "A2",
+          "B"
+        ],
+        "tasks": 0,
+        "cells": {
+          "A0": {
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "tasks": 0,
+            "k": 0,
+            "pass_hat_k": 0.0,
+            "pass_at_k": 0.0,
+            "mean_input_tokens": 0.0,
+            "mean_cached_tokens": 0.0,
+            "mean_output_tokens": 0.0,
+            "mean_total_tokens": 0.0,
+            "tokens_per_correct": null,
+            "mean_agent_seconds": 0.0,
+            "agent_seconds_by_concurrency": {},
+            "mean_trial_seconds": 0.0,
+            "awake_trial_seconds": 0.0,
+            "total_tokens": 0,
+            "mean_model_calls": 0.0,
+            "tool_calls_per_run": {},
+            "tool_error_rate": 0.0,
+            "errors": {},
+            "stop_reasons": {},
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 0,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          },
+          "A1": {
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "tasks": 0,
+            "k": 0,
+            "pass_hat_k": 0.0,
+            "pass_at_k": 0.0,
+            "mean_input_tokens": 0.0,
+            "mean_cached_tokens": 0.0,
+            "mean_output_tokens": 0.0,
+            "mean_total_tokens": 0.0,
+            "tokens_per_correct": null,
+            "mean_agent_seconds": 0.0,
+            "agent_seconds_by_concurrency": {},
+            "mean_trial_seconds": 0.0,
+            "awake_trial_seconds": 0.0,
+            "total_tokens": 0,
+            "mean_model_calls": 0.0,
+            "tool_calls_per_run": {},
+            "tool_error_rate": 0.0,
+            "errors": {},
+            "stop_reasons": {},
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 0,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          },
+          "A2": {
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "tasks": 0,
+            "k": 0,
+            "pass_hat_k": 0.0,
+            "pass_at_k": 0.0,
+            "mean_input_tokens": 0.0,
+            "mean_cached_tokens": 0.0,
+            "mean_output_tokens": 0.0,
+            "mean_total_tokens": 0.0,
+            "tokens_per_correct": null,
+            "mean_agent_seconds": 0.0,
+            "agent_seconds_by_concurrency": {},
+            "mean_trial_seconds": 0.0,
+            "awake_trial_seconds": 0.0,
+            "total_tokens": 0,
+            "mean_model_calls": 0.0,
+            "tool_calls_per_run": {},
+            "tool_error_rate": 0.0,
+            "errors": {},
+            "stop_reasons": {},
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 0,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          },
+          "B": {
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "tasks": 0,
+            "k": 0,
+            "pass_hat_k": 0.0,
+            "pass_at_k": 0.0,
+            "mean_input_tokens": 0.0,
+            "mean_cached_tokens": 0.0,
+            "mean_output_tokens": 0.0,
+            "mean_total_tokens": 0.0,
+            "tokens_per_correct": null,
+            "mean_agent_seconds": 0.0,
+            "agent_seconds_by_concurrency": {},
+            "mean_trial_seconds": 0.0,
+            "awake_trial_seconds": 0.0,
+            "total_tokens": 0,
+            "mean_model_calls": 0.0,
+            "tool_calls_per_run": {},
+            "tool_error_rate": 0.0,
+            "errors": {},
+            "stop_reasons": {},
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 0,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          }
+        },
+        "task_mean": {
+          "A0": 0.0,
+          "A1": 0.0,
+          "A2": 0.0,
+          "B": 0.0
+        },
+        "gain_a1_to_b": 0.0,
+        "gain_ci95": null
+      },
+      "a1_b": {
+        "arms": [
+          "A1",
+          "B"
+        ],
+        "tasks": 0,
+        "cells": {
+          "A1": {
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "tasks": 0,
+            "k": 0,
+            "pass_hat_k": 0.0,
+            "pass_at_k": 0.0,
+            "mean_input_tokens": 0.0,
+            "mean_cached_tokens": 0.0,
+            "mean_output_tokens": 0.0,
+            "mean_total_tokens": 0.0,
+            "tokens_per_correct": null,
+            "mean_agent_seconds": 0.0,
+            "agent_seconds_by_concurrency": {},
+            "mean_trial_seconds": 0.0,
+            "awake_trial_seconds": 0.0,
+            "total_tokens": 0,
+            "mean_model_calls": 0.0,
+            "tool_calls_per_run": {},
+            "tool_error_rate": 0.0,
+            "errors": {},
+            "stop_reasons": {},
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 0,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          },
+          "B": {
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "tasks": 0,
+            "k": 0,
+            "pass_hat_k": 0.0,
+            "pass_at_k": 0.0,
+            "mean_input_tokens": 0.0,
+            "mean_cached_tokens": 0.0,
+            "mean_output_tokens": 0.0,
+            "mean_total_tokens": 0.0,
+            "tokens_per_correct": null,
+            "mean_agent_seconds": 0.0,
+            "agent_seconds_by_concurrency": {},
+            "mean_trial_seconds": 0.0,
+            "awake_trial_seconds": 0.0,
+            "total_tokens": 0,
+            "mean_model_calls": 0.0,
+            "tool_calls_per_run": {},
+            "tool_error_rate": 0.0,
+            "errors": {},
+            "stop_reasons": {},
+            "stale_key": 0,
+            "stale_key_rate": 0.0,
+            "nudged_runs": 0,
+            "leaky_runs": 0,
+            "table_leaks": 0,
+            "exceptions": 0,
+            "infra_errors": 0
+          }
+        },
+        "task_mean": {
+          "A1": 0.0,
+          "B": 0.0
+        },
+        "gain_a1_to_b": 0.0,
+        "gain_ci95": null
+      }
+    }
+  },
+  "surplus_trials_dropped": 0,
+  "tool_vs_grader_gap": {
+    "tasks": 50,
+    "max_relative": 0.0007852243040978903,
+    "mean_relative": 6.354984300567172e-05
+  },
+  "task_info": {
+    "pivot-final-b1484-s590-v0": {
+      "template": "subcooling",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-final-b1876-s590-v0": {
+      "template": "subcooling",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-final-b3173-s590-v0": {
+      "template": "hydrostatic",
+      "kind": "unit_conversion",
+      "unit": "feet (level) or psid (D/P)"
+    },
+    "pivot-final-b3378-s590-v0": {
+      "template": "moisture_removed",
+      "kind": "other_numeric",
+      "unit": "lbm"
+    },
+    "pivot-final-b3778-s590-v1": {
+      "template": "moisture_removed",
+      "kind": "other_numeric",
+      "unit": "lbm"
+    },
+    "pivot-final-b3873-s590-v1": {
+      "template": "hydrostatic",
+      "kind": "unit_conversion",
+      "unit": "feet (level) or psid (D/P)"
+    },
+    "pivot-final-b7240-s590-v0": {
+      "template": "generator_output",
+      "kind": "other_numeric",
+      "unit": "MW"
+    },
+    "pivot-final-b7700-s590-v0": {
+      "template": "generator_output",
+      "kind": "other_numeric",
+      "unit": "MW"
+    },
+    "pivot-final-p1275-s590-v0": {
+      "template": "superheat",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-final-p1275-s590-v1": {
+      "template": "superheat",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-final-p1277-s590-v0": {
+      "template": "throttle_temperature",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-final-p141-s590-v0": {
+      "template": "subcooling_margin",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-final-p1477-s590-v0": {
+      "template": "throttle_temperature",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-final-p1773-s590-v2": {
+      "template": "gauge_abs",
+      "kind": "unit_conversion",
+      "unit": "psi (gauge or absolute, as the question asks)"
+    },
+    "pivot-final-p1775-s590-v0": {
+      "template": "heat_to_steam",
+      "kind": "state_property",
+      "unit": "Btu"
+    },
+    "pivot-final-p1875-s590-v0": {
+      "template": "turbine_work",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-final-p1976-s590-v0": {
+      "template": "mixture_quality",
+      "kind": "state_property",
+      "unit": "percent"
+    },
+    "pivot-final-p1976-s590-v1": {
+      "template": "mixture_quality",
+      "kind": "state_property",
+      "unit": "percent"
+    },
+    "pivot-final-p2077-s590-v0": {
+      "template": "throttle_quality",
+      "kind": "state_property",
+      "unit": "percent quality (or 'superheated')"
+    },
+    "pivot-final-p2173-s590-v0": {
+      "template": "vacuum",
+      "kind": "unit_conversion",
+      "unit": "psia or inches Hg vacuum"
+    },
+    "pivot-final-p2375-s590-v0": {
+      "template": "heat_to_steam",
+      "kind": "state_property",
+      "unit": "Btu"
+    },
+    "pivot-final-p2377-s590-v0": {
+      "template": "throttle_temp_phase",
+      "kind": "state_property",
+      "unit": "degF + phase"
+    },
+    "pivot-final-p2475-s590-v0": {
+      "template": "superheat_heat",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-final-p2478-s590-v0": {
+      "template": "turbine_ideal",
+      "kind": "state_property",
+      "unit": "Btu/lbm + percent moisture"
+    },
+    "pivot-final-p2478-s590-v2": {
+      "template": "turbine_ideal",
+      "kind": "state_property",
+      "unit": "Btu/lbm + percent moisture"
+    },
+    "pivot-final-p273-s590-v0": {
+      "template": "vacuum",
+      "kind": "unit_conversion",
+      "unit": "psia or inches Hg vacuum"
+    },
+    "pivot-final-p275-s590-v0": {
+      "template": "sat_pressure",
+      "kind": "state_property",
+      "unit": "psig"
+    },
+    "pivot-final-p275-s590-v1": {
+      "template": "sat_pressure",
+      "kind": "state_property",
+      "unit": "psig"
+    },
+    "pivot-final-p2778-s590-v0": {
+      "template": "carnot",
+      "kind": "state_property",
+      "unit": "percent"
+    },
+    "pivot-final-p2778-s590-v1": {
+      "template": "carnot",
+      "kind": "state_property",
+      "unit": "percent"
+    },
+    "pivot-final-p3175-s590-v0": {
+      "template": "superheat_heat",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-final-p376-s590-v0": {
+      "template": "mixture_enthalpy",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-final-p376-s590-v1": {
+      "template": "mixture_enthalpy",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-final-p377-s590-v0": {
+      "template": "throttle_temp_phase",
+      "kind": "state_property",
+      "unit": "degF + phase"
+    },
+    "pivot-final-p4739-s590-v0": {
+      "template": "vaporize_remaining",
+      "kind": "state_property",
+      "unit": "Btu"
+    },
+    "pivot-final-p4739-s590-v1": {
+      "template": "vaporize_remaining",
+      "kind": "state_property",
+      "unit": "Btu"
+    },
+    "pivot-final-p474-s590-v0": {
+      "template": "condenser_pressure",
+      "kind": "state_property",
+      "unit": "psia"
+    },
+    "pivot-final-p474-s590-v1": {
+      "template": "condenser_pressure",
+      "kind": "state_property",
+      "unit": "psia"
+    },
+    "pivot-final-p5340-s590-v0": {
+      "template": "throttle_quality",
+      "kind": "state_property",
+      "unit": "percent quality (or 'superheated')"
+    },
+    "pivot-final-p5439-s590-v0": {
+      "template": "turbine_work",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-final-p575-s590-v0": {
+      "template": "sg_pressure_margin",
+      "kind": "state_property",
+      "unit": "psia"
+    },
+    "pivot-final-p6339-s590-v0": {
+      "template": "reheater_exit_temp",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-final-p6339-s590-v1": {
+      "template": "reheater_exit_temp",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-final-p675-s590-v0": {
+      "template": "sg_pressure_margin",
+      "kind": "state_property",
+      "unit": "psia"
+    },
+    "pivot-final-p6939-s590-v0": {
+      "template": "pool_boiloff",
+      "kind": "state_property",
+      "unit": "lbm/hr"
+    },
+    "pivot-final-p7439-s590-v0": {
+      "template": "decay_heat_feed",
+      "kind": "state_property",
+      "unit": "lbm/hr"
+    },
+    "pivot-final-p7439-s590-v1": {
+      "template": "decay_heat_feed",
+      "kind": "state_property",
+      "unit": "lbm/hr"
+    },
+    "pivot-final-p75-s590-v0": {
+      "template": "subcooling_margin",
+      "kind": "state_property",
+      "unit": "degF"
+    },
+    "pivot-final-p7659-s590-v1": {
+      "template": "turbine_exhaust_dry",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-final-p7659-s590-v2": {
+      "template": "turbine_exhaust_dry",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-final-p7719-s590-v0": {
+      "template": "pool_boiloff",
+      "kind": "state_property",
+      "unit": "lbm/hr"
+    },
+    "pivot-final-p7800-s590-v1": {
+      "template": "makeup_heat",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-final-p7800-s590-v2": {
+      "template": "makeup_heat",
+      "kind": "state_property",
+      "unit": "Btu/lbm"
+    },
+    "pivot-final-p873-s590-v0": {
+      "template": "gauge_abs",
+      "kind": "unit_conversion",
+      "unit": "psi (gauge or absolute, as the question asks)"
+    }
+  }
+}

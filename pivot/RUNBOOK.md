@@ -97,6 +97,22 @@ is the one cheap step that helps.
 (one more hit the time limit while the Mac slept). They are scored as failures, and the
 harness was not changed to rescue them.
 
+## Final run stopped on a 429 (Nov 30, 23:41)
+
+- Started 22:47, stopped by the standing rule at the first rate-limit error: HTTP 429,
+  `rate_limit_exceeded`, "exceeded token rate limit" for gpt-5.6-luna in eastus2. That is
+  a tokens-per-minute limit on the deployment, not an exhausted quota. Our client does not
+  retry, and the run was at 2 trials at a time. The key is shared, so the limit may have
+  been used by others; we cannot see that.
+- 58 trial folders: 55 graded, 1 ended by the 429, 2 cancelled by the stop. Round 1 is
+  incomplete (luna A1 20, terra A1 20, luna B 15 graded plus the 429), so these numbers are
+  **unbalanced and must not be reported as results**. They are in `results/partial/`.
+- They have been looked at. Nothing in the frozen files may change because of them.
+- Under the frozen rule the 429 trial counts as a failure (the agent had started, awake,
+  with a connection). Whether a 429 should be infrastructure is a decision for Mason and
+  Yewon, to be made before any restart and reported as a post-freeze amendment.
+- Nothing has been restarted or retried. `jobs/STOPPED-final.txt` blocks `run_plan.sh`.
+
 ## Order of operations
 
 ```bash
