@@ -90,12 +90,16 @@ class UNCOpenAISettings:
             max_retries=0,
         )
 
-    def create_async_client(self) -> AsyncOpenAI:
-        """Provide the same routing for the future Harbor model/tool loop."""
+    def create_async_client(self, *, timeout: float = 30.0, max_retries: int = 0) -> AsyncOpenAI:
+        """Provide the same routing for the future Harbor model/tool loop.
+
+        The defaults (30 s, no retries) are what every original PIVOT arm used. The Dec 2
+        follow-up arms (A1v2, Bv2) ask for a longer timeout and two retries instead.
+        """
         return AsyncOpenAI(
             api_key=self.api_key,
             base_url=_base_url(self.endpoint),
             default_headers={"Authorization": f"Bearer {self.api_key}"},
-            timeout=30.0,
-            max_retries=0,
+            timeout=timeout,
+            max_retries=max_retries,
         )

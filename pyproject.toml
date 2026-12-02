@@ -35,6 +35,9 @@ pivot_a0 = "agents590.masons_special_agent.arms:pivot_a0"
 pivot_a1 = "agents590.masons_special_agent.arms:pivot_a1"
 pivot_a2 = "agents590.masons_special_agent.arms:pivot_a2"
 pivot_b = "agents590.masons_special_agent.arms:pivot_b"
+pivot_a1v2 = "agents590.masons_special_agent.arms:pivot_a1v2"
+pivot_bv2 = "agents590.masons_special_agent.arms:pivot_bv2"
+pivot_bp = "agents590.masons_special_agent.arms:pivot_bp"
 
 [dependency-groups]
 dev = [

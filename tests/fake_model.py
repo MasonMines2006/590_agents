@@ -90,8 +90,11 @@ class FakeSettings:
     def __init__(self, replies: list[Response | Exception]) -> None:
         self.replies = replies
         self.requests: list[dict[str, object]] = []
+        self.client_options: dict[str, object] = {}
 
-    def create_async_client(self) -> FakeClient:
+    def create_async_client(self, **options: object) -> FakeClient:
+        # Remember the client options (timeout, retries) so tests can check them.
+        self.client_options = options
         return FakeClient(self)
 
 

@@ -26,3 +26,21 @@ def pivot_a2() -> MasonsSpecialAgent:
 def pivot_b() -> MasonsSpecialAgent:
     """A1 plus the typed steam_properties tool (PIPE) and its skill doc."""
     return MasonsSpecialAgent(arm=ARMS["B"])
+
+
+# --- Dec 2 follow-ups (exploratory; see pivot/OVERNIGHT_PLAN.md) ----------------------
+
+
+def pivot_a1v2() -> MasonsSpecialAgent:
+    """A1 plus the submit reminder and the patient API client."""
+    return MasonsSpecialAgent(arm=ARMS["A1v2"])
+
+
+def pivot_bv2() -> MasonsSpecialAgent:
+    """B plus the submit reminder and the patient API client."""
+    return MasonsSpecialAgent(arm=ARMS["Bv2"])
+
+
+def pivot_bp() -> MasonsSpecialAgent:
+    """B-prime: A1 plus the pyXSteam library in the shell, no typed tool."""
+    return MasonsSpecialAgent(arm=ARMS["Bp"])

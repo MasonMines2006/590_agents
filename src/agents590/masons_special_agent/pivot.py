@@ -89,6 +89,12 @@ Printed steam tables (IAPWS-IF97, US units) are in {directory}. README.txt there
 says what each file holds. Read them with cat, grep or sed, and interpolate \
 linearly between rows when a value falls between them."""
 
+LIBRARY_HELP = """
+
+The Python package pyXSteam (IAPWS-IF97 steam tables) is installed for python3. For US \
+units (degF, psia, Btu/lbm) use: from pyXSteam.XSteam import XSteam; \
+steam = XSteam(XSteam.UNIT_SYSTEM_FLS)"""
+
 TOOL_HELP = """
 
 The steam_properties tool returns the full water/steam state (IAPWS-IF97) for two \
@@ -104,6 +110,10 @@ class Arm:
     shell: bool
     steam_tables: bool
     steam_tool: bool
+    # Dec 2 follow-ups (exploratory; the original four arms leave all three False):
+    submit_nudge: bool = False  # one reminder when the model answers in text, not submit_answer
+    patient_api: bool = False  # API client with a 120 s timeout and 2 retries (not 30 s, none)
+    steam_library: bool = False  # pyXSteam installed for the shell's python3 (arm Bp)
 
     def help_text(self) -> str:
         """The arm-specific paragraph that follows BASE_PROMPT."""
@@ -114,6 +124,8 @@ class Arm:
             text += TABLES_HELP.format(directory=STEAM_TABLES_DIR)
         if self.steam_tool:
             text += TOOL_HELP
+        if self.steam_library:
+            text += LIBRARY_HELP
         return text
 
 
@@ -122,6 +134,24 @@ ARMS = {
     "A1": Arm("A1", shell=True, steam_tables=False, steam_tool=False),
     "A2": Arm("A2", shell=True, steam_tables=True, steam_tool=False),
     "B": Arm("B", shell=True, steam_tables=False, steam_tool=True),
+    # Dec 2 follow-ups, see pivot/OVERNIGHT_PLAN.md.
+    "A1v2": Arm(
+        "A1v2",
+        shell=True,
+        steam_tables=False,
+        steam_tool=False,
+        submit_nudge=True,
+        patient_api=True,
+    ),
+    "Bv2": Arm(
+        "Bv2",
+        shell=True,
+        steam_tables=False,
+        steam_tool=True,
+        submit_nudge=True,
+        patient_api=True,
+    ),
+    "Bp": Arm("Bp", shell=True, steam_tables=False, steam_tool=False, steam_library=True),
 }
 
 

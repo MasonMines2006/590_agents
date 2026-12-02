@@ -122,6 +122,13 @@ PLAN MODE (--plan): this run is read-only. Do not change anything.
   what to change in each, and how to verify it."""
 
 
+# Sent once (arms with submit_nudge only) when the model answered in text instead of
+# calling submit_answer. In the primary run luna did this twice with the right number.
+TEXT_ANSWER_NUDGE = (
+    "You replied in text but did not call submit_answer, so nothing was recorded. "
+    "Call submit_answer now with your final value and unit."
+)
+
 # Sent once to a PIVOT arm whose reply had neither a tool call nor text.
 EMPTY_REPLY_NUDGE = (
     "Your last reply had no tool call and no text. If you have your answer, call "
@@ -568,7 +575,15 @@ class MasonsSpecialAgent:
         context: RunContext,
         tracer: RunTracer,
     ) -> str:
-        async with UNC_provider.create_async_client() as UNC_client:
+        # The Dec 2 follow-up arms ask for a patient client; every other run keeps the
+        # original 30 s timeout with no retries.
+        patient = self.arm is not None and self.arm.patient_api
+        client = (
+            UNC_provider.create_async_client(timeout=120.0, max_retries=2)
+            if patient
+            else UNC_provider.create_async_client()
+        )
+        async with client as UNC_client:
             items: list[Any] = [{"role": "user", "content": instruction}]
             # `or` falls back to the default when the flag was not given (None).
             default_turns = MAX_LOOPS if self.arm is None else PIVOT_MAX_TURNS
@@ -576,6 +591,7 @@ class MasonsSpecialAgent:
             tool_calls_made = 0
             # PIVOT arms get ONE reminder after an empty reply (see below).
             nudges_left = 1 if self.arm is not None else 0
+            submit_nudges_left = 1 if self.arm is not None and self.arm.submit_nudge else 0
 
             for _turn in range(max_turns):
                 UNC_client_response: Response = await UNC_client.responses.create(
@@ -627,6 +643,14 @@ class MasonsSpecialAgent:
                         logger.info("stopping: empty model reply (output items: %s)", kinds)
                         tracer.stop_reason = "empty_reply"
                         return "Stopped: the model returned neither a tool call nor an answer."
+                    if submit_nudges_left > 0:
+                        # Follow-up arms only: one reminder to record the text answer.
+                        submit_nudges_left -= 1
+                        tracer.extra["submit_nudges"] = 1
+                        logger.info("text answer without submit_answer; sending one reminder")
+                        items += UNC_client_response.output
+                        items.append({"role": "user", "content": TEXT_ANSWER_NUDGE})
+                        continue
                     # For an arm this means it answered in text without submit_answer.
                     tracer.stop_reason = "answered" if self.arm is None else "no_submission"
                     return UNC_client_response.output_text

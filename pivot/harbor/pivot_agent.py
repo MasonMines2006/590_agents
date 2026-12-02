@@ -28,7 +28,11 @@ from eval_adapters.local import (  # pyright: ignore[reportMissingImports]
 from harbor.environments.base import BaseEnvironment  # pyright: ignore[reportMissingImports]
 
 # Agents whose container needs the steam library.
-AGENTS_WITH_STEAM_TOOL = {"pivot_b"}
+AGENTS_WITH_STEAM_TOOL = {"pivot_b", "pivot_bv2"}
+# Dec 2 follow-up arm Bp: pyXSteam goes into the SYSTEM python3, the one the shell uses
+# (shell_env.py hides the agent's own venv from the shell). Pinned; no dependencies.
+AGENTS_WITH_STEAM_LIBRARY = {"pivot_bp"}
+STEAM_LIBRARY_PIN = "pyXSteam==0.4.10"
 # Agents whose container gets the printed tables. In dev, 4 of 312 A1 runs found them on
 # disk (they used to ship in every container), which gave A1 the help only A2 should have.
 AGENTS_WITH_TABLES = {"pivot_a2"}
@@ -75,3 +79,8 @@ class PivotAgent(LocalCliAgent):  # type: ignore[misc]
             command=f"mkdir -p {_INSTALL_DIR} && chown -R {user} {_INSTALL_DIR}",
         )
         await self.exec_as_agent(environment, command=self.sync_command(), timeout_sec=300)
+        if self.options.agent in AGENTS_WITH_STEAM_LIBRARY:
+            await self.exec_as_root(
+                environment,
+                command=f"python3 -m pip install --no-cache-dir --quiet {STEAM_LIBRARY_PIN}",
+            )
