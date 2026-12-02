@@ -256,7 +256,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">the problem, on one real exam question</div>
   <h1>Ask the same question, get a different key each time</h1>
   <div class="viz"><svg id="problem-viz" viewBox="0 0 1000 430" role="img" aria-label="Answers to one held-out question by setup: memory and Python scatter, the steam tool lands on the key every time"></svg></div>
-  <aside class="notes" data-who="Mason">Here is a real held-out question: steam at 390 psia and 577 degrees, how much heat can it lose before droplets form? The key is 89.5. From memory, the two models answered anywhere from 60 to 90. With Python they got none of six right. With our steam tool, all six runs landed on the key. Across all twenty questions, memory alone got 68 and 73 percent. (≈35 s)</aside>
+  <aside class="notes" data-who="Mason">Here is a real held-out question: steam at 390 psia and 577 degrees, how much heat can it lose before droplets form? The key is 89.5. From memory, the two models answered anywhere from 60 to 90. With Python they got none of six right. With our steam tool, five of six runs landed on the key, and the sixth never submitted an answer. Across all twenty questions, memory alone got 68 and 73 percent. (≈35 s)</aside>
 </section>
 
 <!-- BACKGROUND ============================================================== -->
@@ -3478,18 +3478,19 @@ BUILD["Mission"] = s => reveal(s, ".step", 600);
 BUILD["Problem"] = s => {
   const svg = s.querySelector("#problem-viz"); clear(svg);
   const key = 89.47, lo = 50, hi = 100, X = v => 250 + (v-lo)/(hi-lo)*700;
-  const rows = [["A0", [90,85,60,90,90,70]], ["A1", [71,70,64,92,93,93]], ["B", [89.434,89.434,89.434,89.4,89.4,89.4]]];
+  const rows = [["A0", [90,85,60,90,90,70]], ["A1", [71,70,64,92,93,93]], ["B", [null,89.434,89.434,89.4,89.4,89.4]]];  // luna's first B run never submitted (no_answer);
   el("text", {x:250, y:28, class:"label-ink"}, svg, "Steam at 390 psia and 577 °F: how much heat can it lose before moisture forms? (Btu/lbm)");
   el("rect", {x:X(key*0.99), width:X(key*1.01)-X(key*0.99), y:50, height:300, fill:"#dcfce7"}, svg);
   el("line", {x1:X(key), x2:X(key), y1:50, y2:350, stroke:"var(--good)", "stroke-width":2.5}, svg);
   el("text", {x:X(key), y:378, "text-anchor":"middle", class:"label-ink", "font-weight":700, fill:"var(--good)"}, svg, "key 89.5");
   [50,60,70,80,90,100].forEach(v => { el("line", {x1:X(v), x2:X(v), y1:345, y2:352, stroke:"var(--faint)"}, svg); el("text", {x:X(v), y:400, "text-anchor":"middle", class:"label"}, svg, v); });
   rows.forEach(([arm, vals], r) => {
-    const y = 105 + r*95, right = vals.filter(v => Math.abs(v-key) <= key*0.01).length;
+    const y = 105 + r*95, right = vals.filter(v => v !== null && Math.abs(v-key) <= key*0.01).length, none = vals.filter(v => v === null).length;
     el("text", {x:230, y:y+6, "text-anchor":"end", class:"big", "font-size":30, fill:ARM_COLOR[arm]}, svg, ARM_NAME[arm]);
-    el("text", {x:230, y:y+30, "text-anchor":"end", class:"label"}, svg, `${right} of ${vals.length} right`);
+    el("text", {x:230, y:y+30, "text-anchor":"end", class:"label"}, svg, `${right} of ${vals.length} right` + (none ? ` · ${none} no answer` : ""));
     el("line", {x1:250, x2:950, y1:y, y2:y, stroke:"var(--line)"}, svg);
     vals.forEach((v, i) => {
+      if (v === null) return;
       const g = el("g", {class:"step"}, svg);
       el("circle", {cx:X(v), cy:y + (i - 2.5) * 9, r:10, fill:ARM_COLOR[arm], opacity:.85, stroke:"#fff", "stroke-width":2}, g);
       later(() => g.classList.add("in"), 300 + r*900 + i*110);
