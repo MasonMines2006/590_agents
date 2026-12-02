@@ -1,15 +1,15 @@
 {
   "title": "One run, step by step",
-  "trial": "final-pivot_b-gpt-5.6-luna-20261201-010840/pivot-final-p2478-s590-v0__ZggYehR",
+  "trial": "final-pivot_b-gpt-5.6-luna-20261201-030257/pivot-final-p1275-s590-v0__itwAufH",
   "arm": "B",
   "model": "gpt-5.6-luna",
   "reward": 1,
-  "tokens": 7188,
-  "seconds": 12,
+  "tokens": 4485,
+  "seconds": 11,
   "steps": [
     {
       "k": "q",
-      "t": "Turbine X is an ideal steam turbine that exhausts to a condenser at 3.0 psia. Turbine X is driven by dry saturated steam at 950 psia. Which one of the following lists the approximate specific work output of turbine X an\u2026"
+      "t": "For steam at 490 psia and 860\u00b0F, what is the approximate amount of superheat?"
     },
     {
       "k": "call",
@@ -21,27 +21,19 @@
     },
     {
       "k": "call",
-      "t": "steam_properties(pressure=950 psia, quality=1)"
+      "t": "steam_properties(pressure=490 psia, quality=1)"
     },
     {
       "k": "out",
-      "t": "phase: saturated vapor \u00b7 temperature_F: 538.4643 \u00b7 pressure_psia: 950.0 \u00b7 specific_enthalpy_Btu_per_lbm: 1194.422 \u00b7 specific_entropy_Btu_per_lbmR: 1.396711 \u00b7 quality: 1.0 \u00b7 satura\u2026"
+      "t": "phase: saturated vapor \u00b7 temperature_F: 464.9687 \u00b7 pressure_psia: 490.0 \u00b7 specific_enthalpy_Btu_per_lbm: 1205.075 \u00b7 specific_entropy_Btu_per_lbmR: 1.466213 \u00b7 quality: 1.0 \u00b7 satura\u2026"
     },
     {
       "k": "call",
-      "t": "steam_properties(pressure=3 psia, entropy=1.396711 Btu/lbm-R)"
-    },
-    {
-      "k": "out",
-      "t": "phase: two-phase mixture \u00b7 temperature_F: 141.4177 \u00b7 pressure_psia: 3.0 \u00b7 specific_enthalpy_Btu_per_lbm: 828.1868 \u00b7 specific_entropy_Btu_per_lbmR: 1.396711 \u00b7 quality: 0.709711 \u00b7 s\u2026"
-    },
-    {
-      "k": "call",
-      "t": "submit_answer(value=366.24, unit=\"Btu/lbm\", flagged=False)"
+      "t": "submit_answer(value=395.03, unit=\"degF\", flagged=False)"
     },
     {
       "k": "ok",
-      "t": "graded: 366.24 vs key 366.2 Btu/lbm + percent moisture \u2192 correct (\u00b11%)"
+      "t": "graded: 395.03 vs key 395 degF \u2192 correct (\u00b11%)"
     }
   ]
 }
