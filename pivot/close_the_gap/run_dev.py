@@ -56,6 +56,14 @@ MAX_BAD_JOBS_IN_A_ROW = 3
 WORDING_DIR = rf.JOBS / "orig_wording"
 SLEEP_FILE = HERE / "sleep_intervals.json"
 CODE_PATHS = ["src", "pyproject.toml", "uv.lock", "pivot/harbor"]
+# The agent code every trial of this experiment must use (commit f3f3ab0, the arms). Round 1
+# ran on it; a resumed run refuses to start if src/, pyproject, uv.lock or the adapter differ.
+AGENT_COMMIT = "f3f3ab0"
+
+
+def code_matches_agent_commit() -> bool:
+    command = ["git", "-C", str(rf.REPO), "diff", "--quiet", AGENT_COMMIT, "--", *CODE_PATHS]
+    return subprocess.run(command, check=False).returncode == 0
 
 
 def code_fingerprint() -> str:
@@ -194,6 +202,8 @@ def main() -> None:
     for folder in (ORIGINAL_TASKS, FIXED_TASKS):
         if not (folder / WORDING_TASKS[0]).is_dir():
             sys.exit(f"missing task folder {folder / WORDING_TASKS[0]}")
+    if not code_matches_agent_commit():
+        sys.exit(f"agent code differs from {AGENT_COMMIT}; resuming would mix two agents")
     if args.dry_run:
         print(f"fixed tasks: {FIXED_TASKS}\noriginal tasks: {ORIGINAL_TASKS}")
         print(f"wording check: {WORDING_TASKS} x {MODELS} x {TRIALS} = 12 runs")
