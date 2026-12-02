@@ -158,9 +158,9 @@ is reported and the next one starts. `--yes` skips the question (only for unatte
 | Tier | Models | Stage | Estimated cost |
 |---|---|---|---|
 | `smoke` | 17: one cheap model per family (gpt-4o-mini on UNC, gpt-oss-20b, Claude Haiku 5.5, Qwen3.5-9B, Llama 3.1 8B, Gemma 4 26B, Mistral Small 3.2, DeepSeek V4 Flash, Grok 4.20, Nova Micro, Command R7B, GLM 4.7 Flash, Granite 4.2, Nemotron 3 Nano, Kimi K2.5, MiniMax M3.1 Flash, LFM 2.5) | dev pass, 80 runs each | **$1.62** (about $4.87 if you ran a full matrix on them) |
-| `paper` | 32: 4 UNC (gpt-4o-mini, gpt-4o, gpt-4.1, gpt-5-nano) + 28 paid, spanning GPT-3.5 to o3 and gpt-oss, Claude Haiku 4.5/5.5, Sonnet 4.5/5.5, Opus 5.5, Qwen 2.5/3/3.5, Llama 3.1/3.3/4, Gemma 3/4, Gemini 3.5, Mistral 8B/24B/Large, DeepSeek V3/V4, Grok, Cohere, Kimi, GLM | dev pass | **$12.18** |
-| `paper` | same 32 | full held-out matrix, 240 runs each | **$36.53** (Claude Opus 5.5 $7.86, GPT-3.5 16k $4.13, Sonnet 4.5 $5.90, o3 $3.61 are the big ones) |
-| `all` | 291: every tool-capable model, 41 families | dev pass | **$300** |
+| `paper` | 36: 8 UNC (gpt-4o-mini, gpt-4o, gpt-4.1, o3-mini, gpt-5-nano, gpt-5-mini, gpt-5.2, gpt-5.5) + 28 paid, spanning GPT-3.5 to o3 and gpt-oss, Claude Haiku 4.5/5.5, Sonnet 4.5/5.5, Opus 5.5, Qwen 2.5/3/3.5, Llama 3.1/3.3/4, Gemma 3/4, Gemini 3.5, Mistral 8B/24B/Large, DeepSeek V3/V4, Grok, Cohere, Kimi, GLM | dev pass | **$12.18** |
+| `paper` | same 36 | full held-out matrix, 240 runs each | **$36.53** (Claude Opus 5.5 $7.86, GPT-3.5 16k $4.13, Sonnet 4.5 $5.90, o3 $3.61 are the big ones) |
+| `all` | 303: every tool-capable model (275 paid), 41 families | dev pass | **$300** |
 | `all` | same | full matrix | **$900** (the `-pro` models alone, e.g. gpt-5.4-pro, are about $64 each) |
 
 All costs are list prices without cache discount; reasoning-heavy models can cost up to
@@ -173,12 +173,15 @@ broken in smoke can be swapped in `models.toml` (edit the `tiers` list).
 A request with `max_output_tokens=1` is rejected before any model runs, so it reveals
 whether a deployment exists without spending tokens.
 
-- Exist: gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini, gpt-5-nano, gpt-6.1-sol, gpt-5.6-luna,
-  gpt-5.6-terra (the last two have frozen results).
-- Absent: gpt-35-turbo, gpt-3.5-turbo, gpt-4, gpt-4-turbo, gpt-4.5-preview, gpt-5-codex,
-  gpt-5.1-codex, gpt-5.1-mini, gpt-5.2-mini, gpt-5.3, gpt-5.6-mini, gpt-6-terra,
-  gpt-6-luna-pro, gpt-6.1-luna, gpt-6.2-luna, codex-mini, gpt-4o-2024-11-20.
-- Unconfirmed (see the end of this section): gpt-4.1-nano, o1, o3, o4-mini, gpt-5, gpt-5-mini, gpt-5.1/5.2/5.4/5.5 and others.
+- Exist (20): gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini, gpt-4.1-nano, o1, o3-mini, gpt-5,
+  gpt-5-mini, gpt-5-nano, gpt-5.1, gpt-5.2, gpt-5.4, gpt-5.4-mini, gpt-5.4-nano, gpt-5.5,
+  gpt-5.6-sol, gpt-5.6-luna, gpt-5.6-terra, gpt-6.1-sol (luna and terra have frozen results).
+- Absent: gpt-35-turbo, gpt-3.5-turbo, gpt-4, gpt-4-turbo, gpt-4.5-preview, gpt-5-chat,
+  gpt-5-codex, gpt-5.1-codex, gpt-5.1-mini, gpt-5.2-mini, gpt-5.3, gpt-5.6-mini, o3, gpt-6,
+  gpt-6.1, gpt-6-terra, gpt-6.1-terra, gpt-6-luna-pro, gpt-6.1-luna, gpt-6.1-luna-mini,
+  gpt-6.2-luna, codex-mini, gpt-4o-2024-11-20.
+- Unclear: o1-mini and o4-mini answer `BadRequestForDependentService` (probably deployed but
+  broken upstream); not in models.toml.
 
 Non-reasoning deployments accept the request the agent sends (`include=
 ["reasoning.encrypted_content"]`; checked for gpt-4o-mini and gpt-4.1), so the UNC path
