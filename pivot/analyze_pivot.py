@@ -29,7 +29,16 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 ARMS = ["A0", "A1", "A2", "B"]
-ARM_OF_AGENT = {"pivot_a0": "A0", "pivot_a1": "A1", "pivot_a2": "A2", "pivot_b": "B"}
+ARM_OF_AGENT = {
+    "pivot_a0": "A0",
+    "pivot_a1": "A1",
+    "pivot_a2": "A2",
+    "pivot_b": "B",
+    # Dec 2 follow-ups (pivot/OVERNIGHT_PLAN.md)
+    "pivot_a1v2": "A1v2",
+    "pivot_bv2": "Bv2",
+    "pivot_bp": "Bp",
+}
 # Which pairs of arms to compare item by item (lost/gained), most important first.
 ARM_PAIRS = [("A1", "B"), ("A0", "A1"), ("A1", "A2"), ("A2", "B"), ("A0", "B")]
 Z_95 = 1.959964  # two-sided 95% normal quantile
