@@ -232,6 +232,20 @@ def test_chat_length_finish_is_incomplete_and_filter_is_refusal() -> None:
     assert turn(conversation).status == "refusal"
 
 
+def test_openrouter_reasoning_details_go_back_unchanged() -> None:
+    reply = chat_reply(tool=("submit_answer", ANSWER))
+    details = [{"type": "reasoning.encrypted", "data": "opaque", "index": 0}]
+    reply.choices[0].message = reply.choices[0].message.model_copy(
+        update={"reasoning_details": details}
+    )
+    conversation, client = chat([reply, chat_reply(text="ok")])
+    first = turn(conversation)
+    conversation.add_tool_result(first.tool_calls[0], "done")
+    turn(conversation)
+    messages = cast(list[dict[str, Any]], client.chat.completions.requests[1]["messages"])
+    assert messages[2]["reasoning_details"] == details
+
+
 def test_chat_reply_without_choices_is_a_failed_turn() -> None:
     reply = chat_reply(text="x")
     reply.choices = []

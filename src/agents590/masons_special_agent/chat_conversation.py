@@ -13,8 +13,10 @@ all speak `POST /v1/chat/completions`. How it differs from the Responses API:
 | `max_output_tokens`                | `max_tokens`                                      |
 
 Reasoning models on these servers (gpt-oss, Qwen3, DeepSeek-R1) may return their
-reasoning as extra text fields. It is not sent back: reasoning replay is OpenAI-only,
-and DeepSeek's API rejects requests that include it.
+reasoning as extra text fields (`reasoning`, `reasoning_content`). Those are not sent
+back; DeepSeek's API rejects requests that include them. The one exception is
+OpenRouter's `reasoning_details`, which OpenRouter asks callers to return in tool
+loops (see _keep_last_reply).
 """
 
 from typing import Any, cast
@@ -154,6 +156,13 @@ class ChatConversation:
                 }
                 for call in calls
             ]
+        # OpenRouter returns reasoning models' (often encrypted) reasoning as
+        # `reasoning_details` and asks for it back, unchanged, in tool loops; Claude and
+        # GPT-5 through OpenRouter need it. Only this field is passed through, and only
+        # when the server sent it, so other servers' requests are unchanged.
+        details = (message.model_extra or {}).get("reasoning_details")
+        if details:
+            entry["reasoning_details"] = details
         self.messages.append(cast(ChatCompletionMessageParam, entry))
 
     def add_tool_result(self, call: ToolCall, output: str) -> None:
