@@ -15,6 +15,7 @@ import argparse
 import os
 import subprocess
 import sys
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 
@@ -24,7 +25,7 @@ import run_final as rf  # noqa: E402
 FULL_SPEED = 6
 
 
-def make_plan(tasks_file: str):
+def make_plan(tasks_file: str) -> Callable[[str, int], list[str]]:
     """Like run_final.real_plan, but for any task list."""
 
     def plan(cell: str, want: int) -> list[str]:
