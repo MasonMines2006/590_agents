@@ -1,0 +1,8 @@
+# The task folders are copied unchanged from the frozen Harbor export (see README.md here),
+# so they keep the export's style: same rules as the repo, except that the copied pytest
+# files have no return-type annotations (ANN201). The repo's pyproject.toml is a frozen file
+# for the held-out runs, which is why this exception lives here instead.
+extend = "../../pyproject.toml"
+
+[lint]
+ignore = ["ANN201"]

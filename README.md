@@ -32,13 +32,16 @@ trial's row and the summaries).
 
 ### Run the comparison
 
-Needs Docker, `uv`, a UNC key in `.env`, and two sibling checkouts next to this repo:
-`agent_evals` (Harbor) and `nureth22-gfe-variants` (the frozen tasks, branch
-`feat/steam-bank`, `exports/harbor/`).
+Needs Docker, `uv`, a UNC key in `.env`, and a sibling checkout of `agent_evals` (Harbor)
+next to this repo. The 74 evaluation tasks and their scoring code (54 dev, 20 held-out) are in
+[`pivot/tasks/`](pivot/tasks/README.md); point the runners at them with
+`TASKS_DIR="$PWD/pivot/tasks"`. By default the runners read the same tasks from a sibling
+`nureth22-gfe-variants` checkout (branch `feat/steam-bank`, `exports/harbor/`).
 
 ```bash
 uv sync && make check && make test
 # Dev set: one model, chosen arms, 3 trials each, 6 trials at a time
+# (add TASKS_DIR="$PWD/pivot/tasks" to use the copies in this repo)
 TRIALS=3 CONCURRENCY=6 pivot/run_matrix.sh dev gpt-5.6-luna pivot_a0 pivot_a1 pivot_a2 pivot_b
 # Held-out set: refuses to run unless HEAD is a clean pivot-final-* tag
 TRIALS=3 CONCURRENCY=6 pivot/run_matrix.sh final gpt-5.6-terra pivot_a0 pivot_a1 pivot_a2 pivot_b

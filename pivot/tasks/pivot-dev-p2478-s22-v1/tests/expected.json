@@ -1,0 +1,7 @@
+{
+  "variant_id": "P2478-s22-v1",
+  "answer": 359.39895723404425,
+  "unit": "Btu/lbm + percent moisture",
+  "rel_tol": 0.01,
+  "abs_tol_floor": 1.0
+}

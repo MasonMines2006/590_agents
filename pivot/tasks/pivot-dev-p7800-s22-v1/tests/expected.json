@@ -1,0 +1,7 @@
+{
+  "variant_id": "P7800-s22-v1",
+  "answer": 1133.0514807433585,
+  "unit": "Btu/lbm",
+  "rel_tol": 0.01,
+  "abs_tol_floor": 2.0
+}

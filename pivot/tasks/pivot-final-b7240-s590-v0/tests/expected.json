@@ -1,0 +1,7 @@
+{
+  "variant_id": "B7240-s590-v0",
+  "answer": 954.0,
+  "unit": "MW",
+  "rel_tol": 0.01,
+  "abs_tol_floor": 1.0
+}

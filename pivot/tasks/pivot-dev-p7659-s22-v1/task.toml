@@ -1,0 +1,23 @@
+version = "1.0"
+
+[metadata]
+category = "nuclear-thermodynamics"
+tags = ["pivot", "gfe", "turbine_exhaust_dry", "dev"]
+difficulty = "medium"
+variant_id = "P7659-s22-v1"
+template_id = "turbine_exhaust_dry"
+parent_qid = "P7659"
+seed = 22
+item_set = "dev"
+
+[agent]
+timeout_sec = 660.0
+
+[verifier]
+timeout_sec = 60.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 1
+memory_mb = 1024
+storage_mb = 1024
