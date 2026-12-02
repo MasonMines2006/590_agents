@@ -243,7 +243,7 @@ def label(run: tuple[str, Path, ap.Trial], post: Post, dry_run: bool) -> dict[st
         "template": trial.template,
         "submitted": trial.submitted_value,
         "key": task.answer,
-        "trial_dir": str(directory),
+        "trial_dir": str(directory.relative_to(ao.WORKTREES)),  # no home-folder path in results
         "known_source": known_source(trial, steps) or "",
     }
     row["cause"] = code_cause(trial, task.answer, steps)
