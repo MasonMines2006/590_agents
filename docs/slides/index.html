@@ -188,7 +188,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">04 · harness choice <span class="who">· Yewon</span></div>
   <h1>Two harnesses, <em>one</em> agent</h1>
   <div class="viz"><svg id="merge-viz" viewBox="0 0 1000 420" role="img" aria-label="Mason's harness and Yewon's harness merge into one"></svg></div>
-  <aside class="notes" data-who="Yewon">We each had a harness. Mason's had multi-tool dispatch, Harbor tracing and skills. Mine had the safer basics: a shell that keeps the end of long output, a whole-run time limit, a per-call token cap, status checks and secret redaction. We kept Mason's as the base and merged my pieces in, so every arm shares one loop and only the tools change. (≈40 s)</aside>
+  <aside class="notes" data-who="Yewon">We each had a harness. Mason's had multi-tool dispatch, Harbor tracing and skills; mine had safer basics: bounded shell output, run and token limits, status checks and secret redaction. We kept Mason's as the base and merged mine in, so every arm shares one loop and only the tools change. (≈35 s)</aside>
 </section>
 
 <!-- 6 · LADDER =========================================================== -->
@@ -196,7 +196,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">05 · what we changed <span class="who">· Yewon</span></div>
   <h1>Four arms, one change each</h1>
   <div class="viz" id="ladder"></div>
-  <aside class="notes" data-who="Yewon">Four arms, same build. A0 is closed book: it can only submit. A1 adds the shell. A2 adds printed steam tables, what an exam candidate is handed. B is A1 plus PIPE, our typed steam_properties function with pint units and clear range errors, plus a one-page skill doc, after Hsieh et al. on tool documentation. B is built on A1, so B versus A1 isolates the tool. (≈45 s)</aside>
+  <aside class="notes" data-who="Yewon">Four arms, one build. A0 is closed book: it can only submit. A1 adds the shell. A2 adds printed steam tables, like an exam candidate gets. B is A1 plus PIPE, our typed steam_properties tool, with a one-page skill doc after Hsieh et al. So B versus A1 isolates the tool. (≈40 s)</aside>
 </section>
 
 <!-- 7 · TWO LIBRARIES ==================================================== -->
@@ -214,7 +214,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">07 · keeping arms honest <span class="who">· Yewon</span></div>
   <h1>Arms A0–A2 can't import steam</h1>
   <div class="viz"><svg id="leak-viz" viewBox="0 0 1000 420" role="img" aria-label="Only arm B's container has the steam library; every run checks this"></svg></div>
-  <aside class="notes" data-who="Yewon">The easy way to fool yourself: arm A quietly imports the steam library through the agent's own Python. Only B's container installs it; the A shells run without the agent's virtualenv and refuse pip, uv and downloads; and every run records whether its shell could import any steam library. <span data-fill="leak_sentence">…</span> (≈30 s)</aside>
+  <aside class="notes" data-who="Yewon">The easy way to fool yourself: the baseline quietly imports a steam library. Only B's container has one, the other shells can't install anything, and every run records whether it could import one. <span data-fill="leak_sentence">…</span> (≈20 s)</aside>
 </section>
 
 <!-- 9 · TRACE ============================================================ -->
@@ -226,7 +226,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
     <div class="term" id="term"></div>
     <div class="side" id="trace-side"></div>
   </div>
-  <aside class="notes" data-who="Yewon"><span data-fill="trace_notes">Walk through the trace: the question, the tool calls, the submission.</span> (≈60 s)</aside>
+  <aside class="notes" data-who="Yewon"><span data-fill="trace_notes">Walk through the trace: the question, the tool calls, the submission.</span> (≈40 s)</aside>
 </section>
 
 <!-- 10 · BUDGET ========================================================== -->
@@ -253,7 +253,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">11 · accuracy, held-out · Wilson 95% intervals</div>
   <h1>Accuracy by arm and model</h1>
   <div class="viz"><svg id="bars-viz" viewBox="0 0 1000 430" role="img" aria-label="Accuracy by arm for each model with 95 percent intervals and the 95 percent target"></svg></div>
-  <aside class="notes" data-who="Mason"><span data-fill="bars_notes">Read the bars left to right.</span> (≈60 s)</aside>
+  <aside class="notes" data-who="Mason"><span data-fill="bars_notes">Read the bars left to right.</span> (≈45 s)</aside>
 </section>
 
 <!-- 13 · LOST / GAINED =================================================== -->
@@ -262,7 +262,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">12 · item by item, A1 → B</div>
   <h1>Questions gained and lost</h1>
   <div class="viz"><svg id="flow-viz" viewBox="0 0 1000 430" role="img" aria-label="Questions gained and lost when moving from arm A1 to arm B"></svg></div>
-  <aside class="notes" data-who="Mason"><span data-fill="flow_notes">Each dot is one question.</span> (≈45 s)</aside>
+  <aside class="notes" data-who="Mason"><span data-fill="flow_notes">Each dot is one question.</span> (≈30 s)</aside>
 </section>
 
 <!-- 14 · COST ============================================================ -->
@@ -271,7 +271,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">13 · what it costs</div>
   <h1>What each answer costs</h1>
   <div class="viz"><svg id="cost-viz" viewBox="0 0 1000 430" role="img" aria-label="Accuracy against tokens per run, for each arm and model"></svg></div>
-  <aside class="notes" data-who="Mason"><span data-fill="cost_notes">Cost per arm.</span> (≈45 s)</aside>
+  <aside class="notes" data-who="Mason"><span data-fill="cost_notes">Cost per arm.</span> (≈35 s)</aside>
 </section>
 
 <!-- 15 · ERRORS ========================================================== -->
@@ -2783,12 +2783,12 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   "runs_sentence": "888 dev runs and 480 held-out runs, scored.",
   "baseline_sentence": "A1 scored gpt-5.6-luna 70% (95% CI 62\u201376%) and gpt-5.6-terra 76% (95% CI 69\u201382%).",
   "headline_notes": "On held-out questions, luna with the tool got 54 of 60 right: 90 percent. Terra got 55 of 60: 91.7. The shell-only baseline got 70.0 and 73.3. So the tool helps by about 18 to 20 points, and both models still miss our 95 percent target.",
-  "bars_notes": "Read each group left to right. Closed book and shell are about the same: having Python barely helps when you don't have the steam data. Printed tables help, and the typed tool helps more. The whiskers are wide because it's 20 questions and 60 runs per bar, and the three runs of a question aren't independent.",
-  "flow_notes": "Each dot is a question, by majority of three runs, for luna. Moving from shell to tool, five questions are gained and one is lost. The loss is a reheater question where luna computed the right number with the tool and then never submitted it.",
-  "cost_notes": "The tool costs more tokens than the shell baseline, so we also miss the token target: 6,742 tokens per correct answer against 4,942 for luna, and 5,604 against 3,003 for terra. It is far cheaper than printed tables, at about 16,800 and 12,200, and more accurate. Time per run is similar across arms, 13 to 27 seconds.",
+  "bars_notes": "Left to right in each group: closed book and shell are about the same, because Python doesn't help without steam data. Printed tables help; the tool helps more. The whiskers are wide: 20 questions, 60 runs per bar.",
+  "flow_notes": "Each dot is a question for luna. From shell to tool, five questions are gained and one is lost: luna got that one right with the tool and never submitted it.",
+  "cost_notes": "The tool costs more tokens than the shell, so we miss the token target: 6,742 against 4,942 per right answer for luna, 5,604 against 3,003 for terra. It's far cheaper than printed tables, and more accurate. Time per run is similar across arms.",
   "errors_notes": "We read every B loss. Six of the eleven are one question with ambiguous wording: improve efficiency by 2 percent. Our key reads it as two percentage points; every B run read it as relative. Three are rounding or skipping the tool. Two are luna getting the right number and never calling submit. When B used the tool, terra was right 47 of 47 times and luna 45 of 48.",
   "target_notes": "We missed. 90.0 and 91.7 against 95. The upper ends of both intervals reach past 95, so we can't rule it out, but we did not show it. And the hypothesis that the smaller model gains more isn't supported: 20.0 points against 18.3, a difference of 1.7 with an interval from minus 15 to plus 17.",
-  "trace_notes": "Question: ideal turbine, 950 psia down to 3. First call loads the skill doc. Second gets the inlet state. Third keeps the same entropy at the exhaust pressure. Subtract, submit: 366.24, correct. Luna without the tool got this wrong three times, though two were API timeouts, so don't oversell it.",
+  "trace_notes": "Ideal turbine, 950 psia down to 3. The agent loads the skill doc, gets the inlet state, keeps the same entropy at 3 psia, subtracts and submits 366.24: correct. Luna without the tool missed it all three times, but two of those were API timeouts.",
   "flip_detail": "For luna A1 to B the one lost question is p6339: luna computed the right value with the tool and never called submit_answer in two of three runs."
  },
  "headline_title": "Tool helps. Target missed.",
