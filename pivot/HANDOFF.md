@@ -57,7 +57,7 @@ Then on GitHub: Settings > Pages > Deploy from a branch > `claude/pivot-final-a9
 > it made some mistakes it logged in pivot/RUNBOOK.md. Please review your half (slides 5 to
 > 10, 15, 17 and the harness text) and the AI disclosure. Your shell, run limits, status
 > checks and redaction are merged and credited; tell me if I've got anything wrong. Talk is
-> Sat Dec 5. Free to rehearse Thursday or Friday?
+> Fri Dec 4 (our 12–3 PM slot). Free to rehearse Wednesday 5–6:30 or Thursday night?
 
 ## Draft to Kris (optional)
 > Hi Kris, our PIVOT final run finished: 480 held-out trials (3 per question, not the 5 we
