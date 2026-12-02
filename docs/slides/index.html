@@ -115,6 +115,7 @@ svg .step.in{transform:none}
 .tile svg{width:9cqw;height:9cqw}
 .tile .t{font-family:var(--display);font-weight:800;font-size:2.4cqw;line-height:1}
 .tile .s{font-family:var(--mono);font-size:.9cqw;color:var(--mute)}
+.tiles.primer .tile .s{font-family:var(--body,inherit);font-size:1.5cqw;line-height:1.35;color:var(--ink,#1f2433);margin-top:1.2cqw}
 
 /* ---------- presenter view ---------- */
 #presenter{display:none}
@@ -149,13 +150,26 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="t3"><b>Mason Mines</b> · <b>Yewon Song</b><br>COMP 590H · Fri Dec 4, 2026</div>
     </div>
   </div>
-  <aside class="notes" data-who="Mason">Hi, we're Mason and Yewon. PIVOT asks one narrow question: when a small model has to answer nuclear-plant steam questions, does handing it a real steam-table tool help, and what does that cost? (≈15 s)</aside>
+  <aside class="notes" data-who="Mason">Hi, we're Mason and Yewon. We gave a coding agent a calculator for steam and measured whether it got more exam questions right, and what that cost in tokens. You don't need any nuclear background; the next slide is all of it. (≈15 s)</aside>
+</section>
+
+<!-- 1b · PRIMER (for a non-nuclear audience) ============================== -->
+<section class="slide" data-title="Primer">
+  <div class="eyebrow">00 · the nuclear part, in 30 seconds</div>
+  <h1>A power plant is a big steam engine</h1>
+  <div class="viz"><div class="tiles primer">
+    <div class="tile"><div class="t">1 · Heat</div><div class="s">the reactor boils water,<br>like a stove under a kettle</div></div>
+    <div class="tile"><div class="t">2 · Steam</div><div class="s">the steam spins a turbine,<br>which makes electricity</div></div>
+    <div class="tile"><div class="t">3 · Look it up</div><div class="s">operators read steam's energy<br>from printed tables, by<br>pressure and temperature</div></div>
+    <div class="tile"><div class="t">4 · Get tested</div><div class="s">every US operator passes an<br>NRC exam full of these lookups</div></div>
+  </div></div>
+  <aside class="notes" data-who="Mason">Here's all the nuclear you need. The reactor is a heater: it boils water, and the steam spins a turbine. To run the plant you need numbers like how much energy the steam carries, and you get them from printed tables, the way people once used log tables. Every US reactor operator takes a federal exam full of these lookups. Two words you'll see: psia is just pressure, and superheat is how many degrees the steam is above boiling. (≈30 s)</aside>
 </section>
 
 <!-- 2 · VARIANTS ========================================================= -->
 <section class="slide" data-title="Variants">
   <div class="eyebrow">01 · the finding that motivated us</div>
-  <h1>Change the numbers. <em>Recompute</em> the key.</h1>
+  <h1>Same question, <em>new numbers</em></h1>
   <div class="viz" id="morph">
     <div class="qcard parent" id="parent-card">
       <div class="tag">NRC GFE · P1275 · printed key</div>
@@ -163,15 +177,15 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="key">key: <span id="parent-key">506 °F (C)</span></div>
     </div>
   </div>
-  <aside class="notes" data-who="Mason">This is a real question from the NRC's Generic Fundamentals Exam, the test every US reactor operator takes. Our generator keeps the question but draws new numbers with a seed and recomputes the key with physics code, never an LLM. A model that remembers "506" from the public bank now gets it wrong: we call that a stale key. 54 dev and 54 held-out variants from 27 templates. (≈30 s)</aside>
+  <aside class="notes" data-who="Mason">This is a real question from that exam. The question bank is public, so a model may have seen the answer, 506, in training. That's test-set contamination, and you know it from benchmarks. So we keep the wording, draw new numbers, and recompute the answer with physics code. No LLM writes a key. A model that only remembers 506 now gets it wrong. We built 27 templates this way. (≈30 s)</aside>
 </section>
 
 <!-- 3 · QUESTION ========================================================= -->
 <section class="slide" data-title="Question">
   <div class="eyebrow">02 · research question</div>
-  <h1>Can a tool close the gap?</h1>
+  <h1>Does a steam calculator help?</h1>
   <div class="viz"><svg id="question-viz" viewBox="0 0 1000 420" role="img" aria-label="Hypothesis: the tool lifts the smaller model more, toward a 95 percent target"></svg></div>
-  <aside class="notes" data-who="Mason">Question: does a typed IAPWS-IF97 steam-property tool raise accuracy on these variants, for a smaller and a larger model of the same family, and at what token and time cost? Hypothesis: the gain is biggest for the smaller model, because its errors are property lookups and arithmetic, the error class PAL (Gao et al. 2023) and Goodell et al. (2025) removed by moving computation into code. Target: 95% with the tool, the bar a regulator would want. (≈30 s)</aside>
+  <aside class="notes" data-who="Mason">Our question: if the agent can call a steam calculator, a typed tool built on the international standard for steam, does it answer more of these right, and what does it cost? We tried a smaller and a larger model from the same family. We guessed the smaller model would gain more, because its mistakes look like bad lookups and bad arithmetic. PAL, Gao and others in 2023, fixed that kind of mistake by moving the math into code. Our target was 95 percent with the tool. (≈30 s)</aside>
 </section>
 
 <!-- 4 · BASELINE ========================================================= -->
@@ -180,23 +194,23 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">03 · baseline (dev set)</div>
   <h1>Baseline: shell, no steam data</h1>
   <div class="viz"><div class="hero" id="baseline-hero"></div></div>
-  <aside class="notes" data-who="Mason">Baseline is arm A1, our merged harness as it was: a shell with Python but no steam data. On the 54 dev questions, three trials each: <span data-fill="baseline_sentence">…</span> That's well short of 95%, which is the gap we tried to close. (≈30 s)</aside>
+  <aside class="notes" data-who="Mason">The baseline is our agent as it was: it can run Python in a shell, but it has no steam data. On the 54 dev questions, three trials each: <span data-fill="baseline_sentence">…</span> That's well short of 95%, which is the gap we tried to close. (≈30 s)</aside>
 </section>
 
 <!-- 5 · HARNESS MERGE ==================================================== -->
 <section class="slide" data-title="Harness">
   <div class="eyebrow">04 · harness choice <span class="who">· Yewon</span></div>
-  <h1>Two harnesses, <em>one</em> agent</h1>
+  <h1>We merged our two harnesses</h1>
   <div class="viz"><svg id="merge-viz" viewBox="0 0 1000 420" role="img" aria-label="Mason's harness and Yewon's harness merge into one"></svg></div>
-  <aside class="notes" data-who="Yewon">We each had a harness. Mason's had multi-tool dispatch, Harbor tracing and skills; mine had safer basics: bounded shell output, run and token limits, status checks and secret redaction. We kept Mason's as the base and merged mine in, so every arm shares one loop and only the tools change. (≈35 s)</aside>
+  <aside class="notes" data-who="Yewon">We each built a harness this semester. Mason's could call several tools, log every step for Harbor, and load skill files. Mine had the safety basics: it capped shell output, limited run time and tokens, checked that each reply was complete, and hid secrets in the logs. We used Mason's as the base and added my parts. Every setup runs the same loop, and only the tools change. (≈35 s)</aside>
 </section>
 
 <!-- 6 · LADDER =========================================================== -->
 <section class="slide" data-title="Arms">
   <div class="eyebrow">05 · what we changed <span class="who">· Yewon</span></div>
-  <h1>Four arms, one change each</h1>
+  <h1>Four setups, adding one thing at a time</h1>
   <div class="viz" id="ladder"></div>
-  <aside class="notes" data-who="Yewon">Four arms, one build. A0 is closed book: it can only submit. A1 adds the shell. A2 adds printed steam tables, like an exam candidate gets. B is A1 plus PIPE, our typed steam_properties tool, with a one-page skill doc after Hsieh et al. So B versus A1 isolates the tool. (≈40 s)</aside>
+  <aside class="notes" data-who="Yewon">We call the setups arms. A0 is closed book: the model can only answer. A1 adds the Python shell; that's our baseline. A2 adds the printed steam tables a human candidate gets. B is the baseline plus our steam tool, which we named PIPE, and a one-page instruction file, following Hsieh and others on tool documentation. B against A1 changes one thing, the tool. (≈40 s)</aside>
 </section>
 
 <!-- 7 · TWO LIBRARIES ==================================================== -->
@@ -205,16 +219,16 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">06 · how we score <span class="who">· Yewon</span></div>
   <h1>The tool never grades itself</h1>
   <div class="viz"><svg id="libs-viz" viewBox="0 0 1000 420" role="img" aria-label="The tool uses IF97, the grader uses IAPWS-95; their gap is far inside the 1 percent tolerance"></svg></div>
-  <aside class="notes" data-who="Yewon">If the tool and the grader were the same code, B would be graded against itself. So the tool uses IF97, the industrial formulation, and the grader uses IAPWS-95 through CoolProp, the scientific one. Free numeric answers, graded at 1% with a small absolute floor, no LLM judge. <span data-fill="gap_sentence">…</span> (≈35 s)</aside>
+  <aside class="notes" data-who="Yewon">If the tool and the grader ran the same code, B would be grading itself. So they use two different standard steam formulas from two different libraries. The agent types a number, and code marks it right if it's within 1 percent of the key. No LLM judge. <span data-fill="gap_sentence">…</span> (≈35 s)</aside>
 </section>
 
 <!-- 8 · LEAK CHECK ======================================================= -->
 <section class="slide" data-title="Leak check" data-results>
   <div class="stamp">PLACEHOLDER</div>
-  <div class="eyebrow">07 · keeping arms honest <span class="who">· Yewon</span></div>
-  <h1>Arms A0–A2 can't import steam</h1>
+  <div class="eyebrow">07 · keeping the baseline fair <span class="who">· Yewon</span></div>
+  <h1>The baseline can't sneak in a steam library</h1>
   <div class="viz"><svg id="leak-viz" viewBox="0 0 1000 420" role="img" aria-label="Only arm B's container has the steam library; every run checks this"></svg></div>
-  <aside class="notes" data-who="Yewon">The easy way to fool yourself: the baseline quietly imports a steam library. Only B's container has one, the other shells can't install anything, and every run records whether it could import one. <span data-fill="leak_sentence">…</span> (≈20 s)</aside>
+  <aside class="notes" data-who="Yewon">A study like this is easy to fool by accident. If the baseline could pip install a steam library, it would have the tool too. So only B's container has one, the other shells can't install anything, and every run logs whether a steam library was there. <span data-fill="leak_sentence">…</span> (≈20 s)</aside>
 </section>
 
 <!-- 9 · TRACE ============================================================ -->
@@ -233,9 +247,9 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <section class="slide" data-title="Budget" data-results>
   <div class="stamp">PLACEHOLDER</div>
   <div class="eyebrow">09 · controlled comparison <span class="who">· Yewon</span></div>
-  <h1>Same budget, every arm</h1>
+  <h1>Every setup gets the same budget</h1>
   <div class="viz"><svg id="budget-viz" viewBox="0 0 1000 420" role="img" aria-label="Fixed budget: 15 turns, 8,192 output tokens per call, 300 seconds"></svg></div>
-  <aside class="notes" data-who="Yewon">Every arm gets the same budget: 15 model turns, 8,192 output tokens per call, a 600-second run limit and a 300-second Harbor timeout. Two models from one family. Dev set for building, a held-out final set run once on frozen, tagged code. <span data-fill="runs_sentence">…</span> Every run's result is kept. (≈30 s)</aside>
+  <aside class="notes" data-who="Yewon">Each run gets 15 model turns, about 8,000 output tokens per call, and ten minutes. We built everything on a development set. Then we froze the code, tagged it, and ran a separate held-out set once. <span data-fill="runs_sentence">…</span> Every run's result is kept. (≈30 s)</aside>
 </section>
 
 <!-- 11 · HEADLINE ======================================================== -->
@@ -295,17 +309,17 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <!-- 17 · LIMITS ========================================================== -->
 <section class="slide" data-title="Limits">
   <div class="eyebrow">16 · what we can't claim <span class="who">· Yewon</span></div>
-  <h1>Four honest limits</h1>
+  <h1>What we can't claim</h1>
   <div class="viz"><div class="tiles" id="limits"></div></div>
-  <aside class="notes" data-who="Yewon">What we can't claim: one model family; thermodynamics only, 27 templates, so not all of the GFE; twenty questions, which is the real limit: more trials barely narrow the intervals, more questions do; and no ill-posed items in this set, so we couldn't measure missed flags. Also, the tool and A2's tables come from the same IF97 code. (≈30 s)</aside>
+  <aside class="notes" data-who="Yewon">We tested one model family, and only the steam part of the exam. The biggest limit is that the final set has twenty questions. Running each one more times barely narrows the error bars; more questions would. And every question here had a right answer, so we can't say whether the agent notices a broken one. (≈30 s)</aside>
 </section>
 
 <!-- 18 · NEXT ============================================================ -->
 <section class="slide" data-title="Next">
   <div class="eyebrow">17 · next steps</div>
-  <h1>From course pilot to <em>CORA</em></h1>
+  <h1>Next: more questions, then a tutor</h1>
   <div class="viz"><svg id="next-viz" viewBox="0 0 1000 400" role="img" aria-label="Path from this course project to the NURETH-22 paper to the CORA tutor"></svg></div>
-  <aside class="notes" data-who="Mason">This was the pilot. It held up: on 34 new questions and a full rerun after the freeze, the gain held. Next: the NURETH-22 paper in January with many more questions, more models and more GFE topics; then the same tool behind CORA, NC State's reactor tutor, and the grader as a key-checker for CORA's own quizzes. (≈40 s)</aside>
+  <aside class="notes" data-who="Mason">This was a pilot. In January it becomes a paper for NURETH, a nuclear engineering conference, with many more questions, more models and more of the exam. After that, the same tool goes into CORA, a tutor for an NC State reactor course, and the grader checks the answer keys on CORA's own quizzes. (≈35 s)</aside>
 </section>
 
 <!-- 19 · THANKS ========================================================== -->
@@ -2782,16 +2796,16 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   "leak_sentence": "Result: 0 of 1,368 runs could import a steam library, and 2 runs outside A2 read A2's printed tables (all in dev, before they were removed from the other arms' containers).",
   "runs_sentence": "888 dev runs and 480 held-out runs, scored.",
   "baseline_sentence": "A1 scored gpt-5.6-luna 70% (95% CI 62\u201376%) and gpt-5.6-terra 76% (95% CI 69\u201382%).",
-  "headline_notes": "On held-out questions, luna with the tool got 54 of 60 right: 90 percent. Terra got 55 of 60: 91.7. The shell-only baseline got 70.0 and 73.3. So the tool helps by about 18 to 20 points, and both models still miss our 95 percent target.",
-  "bars_notes": "Left to right in each group: closed book and shell are about the same, because Python doesn't help without steam data. Printed tables help; the tool helps a little more, within the noise. The whiskers are wide: 20 questions, 60 runs per bar.",
-  "flow_notes": "Each dot is a question for luna. From shell to tool, five questions are gained and one is lost: luna got that one right with the tool and never submitted it.",
-  "cost_notes": "The tool costs more tokens than the shell, so we miss the token target: 6,742 against 4,942 per right answer for luna, 5,604 against 3,003 for terra. But the fair rival is printed tables, what exam candidates get: tables cost about two and a half times as many tokens per right answer, and were no more accurate. Time per run is similar across arms.",
-  "errors_notes": "We read every B loss. Six of the eleven are one question with ambiguous wording: improve efficiency by 2 percent. Our key reads it as two percentage points; every B run read it as relative. Three are rounding or skipping the tool. Two are luna getting the right number and never calling submit. When B used the tool, terra was right 47 of 47 times and luna 45 of 48.",
-  "target_notes": "We missed. 90.0 and 91.7 against 95. The upper ends of both intervals reach past 95, so we can't rule it out, but we did not show it. And the hypothesis that the smaller model gains more isn't supported: 20.0 points against 18.3, a difference of 1.7 with an interval from minus 15 to plus 17. Most of the gap is one ambiguous question and two answers never submitted, not the physics.",
-  "trace_notes": "Ideal turbine, 950 psia down to 3. The agent loads the skill doc, gets the inlet state, keeps the same entropy at 3 psia, subtracts and submits 366.24: correct. Luna without the tool missed it all three times, but two of those were API timeouts.",
+  "headline_notes": "These are the held-out questions. Luna, the smaller model, got 54 of 60 right with the tool, 90 percent. Terra, the larger one, got 55 of 60, 91.7. Without the tool they got 70 and 73. So the tool adds about 18 to 20 points, and both models still fall short of 95.",
+  "bars_notes": "In each group, closed book and the shell score about the same, because Python doesn't help if you don't know the steam numbers. Printed tables help, and the tool helps a bit more, but that last gap is within the noise. The error bars are wide because each bar is only 20 questions.",
+  "flow_notes": "Each dot is one question, for luna. Going from the shell to the tool, it gains five questions and loses one. On that one it had the right number from the tool and never submitted it.",
+  "cost_notes": "The tool costs more tokens than the shell, so we missed our token target: about 6,700 tokens per right answer against 4,900 for luna. But the fair comparison is the printed tables, which is what a human gets. Tables took about two and a half times as many tokens per right answer and weren't more accurate. Time per run was about the same everywhere.",
+  "errors_notes": "We read all eleven runs the tool setup got wrong. Six are one badly worded question. It asks to improve efficiency by 2 percent, and the key means two percentage points, while the model read it as 2 percent of the current value. Three are rounding or skipping the tool. Two are luna finding the right number and never submitting it. When the model did call the tool, it was right 92 times out of 95.",
+  "target_notes": "We missed 95: 90.0 and 91.7. The error bars reach past 95, so we can't rule it out, but we didn't show it. Our guess that the smaller model gains more also didn't hold: 20 points against 18, well within the noise. Most of the remaining misses are one badly worded question and two answers never submitted, not physics.",
+  "trace_notes": "Here's one real run. The question is how much work a turbine gets from steam. The agent reads the instruction file, asks the tool for the steam's state going in, asks again for the state coming out, subtracts, and submits 366.24, which is right. Luna without the tool missed this one all three times, though two of those were API timeouts.",
   "flip_detail": "For luna A1 to B the one lost question is p6339: luna computed the right value with the tool and never called submit_answer in two of three runs."
  },
- "headline_title": "Tool helps. Target missed.",
+ "headline_title": "The tool added about 20 points, short of 95%",
  "target_title": "Both models miss 95%",
  "discussion_html": "\n<p><strong>The tool helped both models, and both missed the target.<\/strong> On 20 held-out questions with 3 trials each, adding the steam tool to the shell baseline (A1 to B) raised accuracy from 70.0% to 90.0% for luna (+20.0 points, 95% CI +3.3 to +38.3) and from 73.3% to 91.7% for terra (+18.3, CI +3.3 to +35.0). The target was 95%.<\/p>\n<p><strong>The hypothesis is not supported.<\/strong> We expected the smaller model to gain more. The gains differ by 1.7 points (CI \u221215.0 to +16.7; this difference was not pre-specified). Twenty questions are too few to settle it either way.<\/p>\n<p><strong>The token target was missed too.<\/strong> Tokens per correct answer rose from 4,942 to 6,742 for luna and from 3,003 to 5,604 for terra. Printed tables (A2) cost far more, 16,820 and 12,209, and were not clearly less accurate: the tables-to-tool differences, +8.3 and +5.0 points, are within the noise (exploratory, computed Dec 2). Agent time per run was similar in every arm (13 to 27 s).<\/p>\n<p><strong>A shell without steam data hardly helped.<\/strong> A0 and A1 are 68.3% and 70.0% for luna and 73.3% for both with terra. In A1, 36 of luna's 60 and 43 of terra's 60 runs never used the shell. Some that did rebuilt a saturation equation or an equation of state from memory.<\/p>\n<h3>Why B still missed (all 11 losses were read)<\/h3>\n<ul>\n<li><strong>Six of the 11 losses are one question, b7240<\/strong> (\"improve plant thermal efficiency by 2 percent\"). The key means 2 percentage points (954 MW), as the NRC's own key for the parent question does (37.5% + 2 points gives its 1,264 MW). All six B runs answered 918 MW, a 2% relative gain, without using the steam tool, which cannot help here. The result stands as scored. Without that question, which is an <em>exploratory, after-the-fact<\/em> view, B would be 94.7% and 96.5%, A1 73.7% and 75.4%.<\/li>\n<li><strong>Two are luna not submitting.<\/strong> On p6339 it got the right answer from the tool, then emitted stray text and never called <code>submit_answer<\/code>. The same failure cost 12 of 162 luna B runs in development.<\/li>\n<li><strong>Three are rounding or not using the tool<\/strong>: 20 and 21 for 18.76 \u00b0F, and 26 for 25.70 psi.<\/li>\n<li>When B called the tool, terra was right 47 of 47 times and luna 45 of 48; without a call, 8 of 13 and 9 of 12. The model chose when to call it, so this is a pattern, not a causal effect.<\/li>\n<\/ul>\n<h3>Checks on the result<\/h3>\n<p>Excluded runs: 3, all luna B (one 429 and two cancelled when the run stopped), rerun later. Six runs, all in A0 or A1, hit our client's 30 s API timeout and count as failures, as planned; the timeout was not part of the budget we proposed and it works against arms with slow replies. Leaving those six out (exploratory), A1 is 73.7% for luna and 73.3% for terra, so the luna gain would be about 16 points instead of 20. Without the first session, the A1 to B gains are +25.0 (CI +10.0 to +45.0) and +19.2 (+1.7 to +37.5). Without round 1 they are +25.0 (+10.0 to +45.0) and +17.5 (0.0 to +37.5), so terra's gain is borderline there. No run could import a steam library, and no A1 or A2 run read arm B's skill doc or tool code; one A1 run saw the skill doc's filename while searching the disk.<\/p>\n<p><strong>What remains uncertain.<\/strong> 20 questions from 27 templates of one exam topic, one model family, two sizes, and three trials that are not independent. The result may not carry to questions where the hard part is choosing the physics rather than looking up a property.<\/p>"
 }
