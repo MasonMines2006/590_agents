@@ -28,7 +28,8 @@ from eval_adapters.local import (  # pyright: ignore[reportMissingImports]
 from harbor.environments.base import BaseEnvironment  # pyright: ignore[reportMissingImports]
 
 # Agents whose container needs the steam library.
-AGENTS_WITH_STEAM_TOOL = {"pivot_b", "pivot_bv2"}
+# The "close the gap" arms (pivot/CLOSE_THE_GAP_PLAN.md) are all B-based.
+AGENTS_WITH_STEAM_TOOL = {"pivot_b", "pivot_bv2", "pivot_b3p", "pivot_b3t", "pivot_b3v"}
 # Dec 2 follow-up arm Bp: pyXSteam goes into the SYSTEM python3, the one the shell uses
 # (shell_env.py hides the agent's own venv from the shell). Pinned; no dependencies.
 AGENTS_WITH_STEAM_LIBRARY = {"pivot_bp"}

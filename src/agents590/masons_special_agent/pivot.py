@@ -101,6 +101,30 @@ The steam_properties tool returns the full water/steam state (IAPWS-IF97) for tw
 given properties. Call load_skill with "steam-properties" before your first \
 steam_properties call: it lists the valid input pairs and units."""
 
+# --- Dec 2 "close the gap" arms (exploratory, see pivot/CLOSE_THE_GAP_PLAN.md) ------------
+# Written after reading every wrong B run: answers rounded away from the computed value
+# ("approximately 20 F" when the tool gave 18.7), steam values or arithmetic done in the
+# head, and inches-Hg / psig pressures converted by hand.
+
+PRECISION_HELP = """
+
+Rules for the number you submit:
+- Compute every number with a tool: steam_properties for any water or steam property \
+(saturation temperature or pressure, enthalpy, entropy, specific volume or density), \
+python3 for all arithmetic and unit conversions. Do not use remembered table values or \
+mental arithmetic.
+- Submit the value you computed at full precision (at least 4 significant figures). Do not \
+round it to a "nice" number, even when the question says "approximately": the answer is \
+graded against an exact value with a 1% tolerance.
+- steam_properties takes absolute pressure. psia = psig + atmospheric pressure, and inches \
+Hg vacuum is how far the pressure is BELOW atmospheric, not an absolute pressure."""
+
+PRESSURE_TOOL_HELP = """
+
+The convert_pressure tool converts between psia, psig, inches Hg absolute and inches Hg \
+vacuum, using the atmospheric pressure the question states (or the standard 14.696 psia \
+when it states none). Use it for every gauge, vacuum or inches-Hg pressure."""
+
 
 @dataclass(frozen=True)
 class Arm:
@@ -114,6 +138,10 @@ class Arm:
     submit_nudge: bool = False  # one reminder when the model answers in text, not submit_answer
     patient_api: bool = False  # API client with a 120 s timeout and 2 retries (not 30 s, none)
     steam_library: bool = False  # pyXSteam installed for the shell's python3 (arm Bp)
+    # Dec 2 "close the gap" arms (exploratory; every earlier arm leaves all three False):
+    precision_rules: bool = False  # compute everything with tools, submit unrounded
+    pressure_tool: bool = False  # the convert_pressure helper (psig, inches Hg)
+    verify_submit: bool = False  # the first submit_answer is provisional plus one check
 
     def help_text(self) -> str:
         """The arm-specific paragraph that follows BASE_PROMPT."""
@@ -126,6 +154,10 @@ class Arm:
             text += TOOL_HELP
         if self.steam_library:
             text += LIBRARY_HELP
+        if self.pressure_tool:
+            text += PRESSURE_TOOL_HELP
+        if self.precision_rules:
+            text += PRECISION_HELP
         return text
 
 
@@ -152,6 +184,41 @@ ARMS = {
         patient_api=True,
     ),
     "Bp": Arm("Bp", shell=True, steam_tables=False, steam_tool=False, steam_library=True),
+    # Dec 2 "close the gap" arms, see pivot/CLOSE_THE_GAP_PLAN.md. A ladder: each adds one
+    # thing to the one before, so neighbouring arms isolate one fix.
+    # B3p = Bv2 + precision rules in the prompt.
+    "B3p": Arm(
+        "B3p",
+        shell=True,
+        steam_tables=False,
+        steam_tool=True,
+        submit_nudge=True,
+        patient_api=True,
+        precision_rules=True,
+    ),
+    # B3t = B3p + the convert_pressure helper.
+    "B3t": Arm(
+        "B3t",
+        shell=True,
+        steam_tables=False,
+        steam_tool=True,
+        submit_nudge=True,
+        patient_api=True,
+        precision_rules=True,
+        pressure_tool=True,
+    ),
+    # B3v = B3t + a check before the answer is final.
+    "B3v": Arm(
+        "B3v",
+        shell=True,
+        steam_tables=False,
+        steam_tool=True,
+        submit_nudge=True,
+        patient_api=True,
+        precision_rules=True,
+        pressure_tool=True,
+        verify_submit=True,
+    ),
 }
 
 

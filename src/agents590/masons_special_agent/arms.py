@@ -44,3 +44,21 @@ def pivot_bv2() -> MasonsSpecialAgent:
 def pivot_bp() -> MasonsSpecialAgent:
     """B-prime: A1 plus the pyXSteam library in the shell, no typed tool."""
     return MasonsSpecialAgent(arm=ARMS["Bp"])
+
+
+# --- Dec 2 "close the gap" arms (exploratory; see pivot/CLOSE_THE_GAP_PLAN.md) ---------
+
+
+def pivot_b3p() -> MasonsSpecialAgent:
+    """Bv2 plus precision rules: compute everything with tools, submit unrounded."""
+    return MasonsSpecialAgent(arm=ARMS["B3p"])
+
+
+def pivot_b3t() -> MasonsSpecialAgent:
+    """B3p plus the convert_pressure helper (psig and inches Hg to psia)."""
+    return MasonsSpecialAgent(arm=ARMS["B3t"])
+
+
+def pivot_b3v() -> MasonsSpecialAgent:
+    """B3t plus one check: the first submit_answer is provisional."""
+    return MasonsSpecialAgent(arm=ARMS["B3v"])

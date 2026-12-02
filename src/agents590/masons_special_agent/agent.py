@@ -40,6 +40,10 @@ from agents590.masons_special_agent.policy import (
     plan_mode_refusal,
     shell_refusal,
 )
+from agents590.masons_special_agent.pressure_tool import (
+    CONVERT_PRESSURE_TOOL,
+    run_convert_pressure,
+)
 from agents590.masons_special_agent.redaction import redact
 from agents590.masons_special_agent.shell_env import shell_environment
 from agents590.masons_special_agent.shell_output import read_bounded
@@ -127,6 +131,17 @@ PLAN MODE (--plan): this run is read-only. Do not change anything.
 TEXT_ANSWER_NUDGE = (
     "You replied in text but did not call submit_answer, so nothing was recorded. "
     "Call submit_answer now with your final value and unit."
+)
+
+# Arm B3v only (exploratory, pivot/CLOSE_THE_GAP_PLAN.md): the reply to the FIRST valid
+# submit_answer. The answer file is already written, so if the model stops here the
+# provisional answer is graded; a second submit_answer overwrites it and ends the run.
+VERIFY_REQUEST = (
+    "Recorded provisionally: {answer}. Check it once before it is final: "
+    "(1) re-read the question: which quantity, which unit, gauge or absolute pressure; "
+    "(2) recompute the final number with python3 from your tool results, without rounding; "
+    "(3) call submit_answer again with the checked value (the same value if it was right). "
+    "If you do not call submit_answer again, this answer stands."
 )
 
 # Sent once to a PIVOT arm whose reply had neither a tool call nor text.
@@ -295,6 +310,8 @@ class MasonsSpecialAgent:
                 arm_tools.append(self.tool_named("shell"))
             if self.arm.steam_tool:
                 arm_tools += [STEAM_PROPERTIES_TOOL, self.tool_named("load_skill")]
+            if self.arm.pressure_tool:
+                arm_tools.append(CONVERT_PRESSURE_TOOL)
             return [*arm_tools, SUBMIT_ANSWER_TOOL]
         if self.depth < MAX_DELEGATION_DEPTH:
             return [*self.tools, DELEGATE_TOOL]
@@ -496,6 +513,9 @@ class MasonsSpecialAgent:
         if name == "steam_properties":
             logger.info("steam_properties %s", json.dumps(args))
             return run_steam_properties(args)
+        if name == "convert_pressure":
+            logger.info("convert_pressure %s", json.dumps(args))
+            return run_convert_pressure(args)
         # load_skill: only the PIVOT skills folder (the steam-properties doc).
         skill = args.get("name")
         if not isinstance(skill, str):
@@ -592,6 +612,9 @@ class MasonsSpecialAgent:
             # PIVOT arms get ONE reminder after an empty reply (see below).
             nudges_left = 1 if self.arm is not None else 0
             submit_nudges_left = 1 if self.arm is not None and self.arm.submit_nudge else 0
+            # Arm B3v only: the first valid submission is provisional (see VERIFY_REQUEST).
+            verifies_left = 1 if self.arm is not None and self.arm.verify_submit else 0
+            provisional = False  # True once a provisional answer has been written
 
             for _turn in range(max_turns):
                 UNC_client_response: Response = await UNC_client.responses.create(
@@ -628,6 +651,11 @@ class MasonsSpecialAgent:
 
                 # no pending actions, so were done!
                 if not actions:
+                    if provisional:
+                        # B3v: the model stopped after its provisional answer, which stands.
+                        logger.info("no resubmission after the check; provisional answer stands")
+                        tracer.stop_reason = "submitted"
+                        return UNC_client_response.output_text or "Provisional answer stands."
                     if not UNC_client_response.output_text.strip() and nudges_left > 0:
                         # Seen in the first live A1 trial: the model computed the right
                         # number, then replied with nothing. One logged reminder gives
@@ -668,6 +696,17 @@ class MasonsSpecialAgent:
                     # redact() blanks out API keys before the model, the ATIF
                     # file or the logs can see them (e.g. after `cat .env`).
                     output = redact(await self.handle_tool_call(action, context, tracer))
+                    submitted = action.name == "submit_answer" and output.startswith(
+                        SUBMITTED_PREFIX
+                    )
+                    if submitted and verifies_left > 0:
+                        # B3v: keep the answer file, but ask for one check before ending.
+                        verifies_left -= 1
+                        provisional = True
+                        submitted = False
+                        tracer.extra["verify_first"] = tracer.extra.get("submitted")
+                        logger.info("provisional answer; asking for one check")
+                        output = VERIFY_REQUEST.format(answer=output.removeprefix(SUBMITTED_PREFIX))
                     tracer.record_tool_result(action.call_id, output, action.name)
                     items += [
                         {
@@ -678,9 +717,10 @@ class MasonsSpecialAgent:
                     ]
                     # A valid submit_answer ends the run: the answer file is written,
                     # so another model call would only cost tokens.
-                    if action.name == "submit_answer" and output.startswith(SUBMITTED_PREFIX):
+                    if submitted:
                         tracer.stop_reason = "submitted"
                         return output
 
-        tracer.stop_reason = "turn_limit"
+        # B3v: out of turns after a provisional answer, which is still on disk and graded.
+        tracer.stop_reason = "submitted" if provisional else "turn_limit"
         return f"Could not finish the task in {max_turns} model calls."
