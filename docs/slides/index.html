@@ -138,11 +138,11 @@ svg .step.in{transform:none}
 .quiz .key{margin-top:1.4cqw;padding-top:1cqw;border-top:1px dashed var(--line);font-family:var(--mono);font-size:1.2cqw;color:var(--ink)}
 .quiz .qmark{display:inline-block;font-family:var(--display);font-weight:800;font-size:3.4cqw;line-height:1;color:var(--a1);vertical-align:-.6cqw}
 .quiz .ok{color:var(--good)}
-.flow{position:absolute;inset:3cqw 0 5cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2.6cqw;align-items:stretch}
-.fcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:1.2cqw;padding:2.4cqw 2cqw;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw}
+.flow{position:absolute;inset:1.2cqw 0 3.6cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2.6cqw;align-items:stretch}
+.fcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:1.2cqw;padding:1.6cqw 1.6cqw;display:flex;flex-direction:column;justify-content:flex-start;gap:.9cqw}
 .fcard b{font-family:var(--display);font-size:4cqw;line-height:1;color:var(--b)}
-.fcard .t{font-family:var(--display);font-weight:800;font-size:2.7cqw;line-height:1.05;color:var(--ink)}
-.fcard .s{font-size:1.65cqw;line-height:1.4;color:var(--ink2)}
+.fcard .t{font-family:var(--display);font-weight:800;font-size:2.3cqw;line-height:1.05;color:var(--ink)}
+.fcard .s{font-size:1.45cqw;line-height:1.4;color:var(--ink2)}
 .fcard:not(:last-child)::after{content:"→";position:absolute;right:-2.2cqw;top:45%;font-size:2.2cqw;color:var(--faint)}
 .fcard.bad{border-color:var(--bad);background:#fff5f5}.fcard.bad b{color:var(--bad)}
 .mission{position:absolute;inset:1cqw 0 1.8cqw;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:2cqw}
@@ -176,6 +176,23 @@ svg .step.in{transform:none}
 .wcol .k{font-family:var(--mono);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b);margin-bottom:.8cqw}
 .wcol ul{margin:0;padding-left:1.6cqw;font-size:1.75cqw;line-height:1.5;color:var(--ink2)}
 .wcol li{margin-bottom:.7cqw}
+
+.ygrid{justify-self:end;display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;width:40cqw}
+.yp{background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:.8cqw;display:flex;flex-direction:column;align-items:center;gap:.3cqw}
+.yp span{font-family:var(--mono);font-size:.85cqw;letter-spacing:.06em;color:var(--mute)}
+.yp .yfig{width:100%;aspect-ratio:200/150}
+.yfig svg{width:100%;height:100%;display:block}
+.fcard .yfig{width:100%;aspect-ratio:200/150;margin:-.4cqw 0 .2cqw}
+.rings{position:absolute;inset:0;display:grid;grid-template-columns:30cqw 1fr;gap:3cqw;align-items:center}
+.rings svg{width:30cqw;height:30cqw}
+.rlist{display:grid;gap:1.1cqw;font-size:1.5cqw;line-height:1.35;color:var(--ink2)}
+.rl b{display:block;font-family:var(--display);font-weight:800;font-size:2.4cqw;line-height:1.05}
+.qht2{display:grid;grid-template-columns:1fr 1.4fr .8fr;gap:1cqw;margin-top:.6cqw;font-size:1.2cqw;line-height:1.35}
+.qht2 div{background:var(--wash);border-radius:.7cqw;padding:.8cqw 1cqw}
+.qht2 b{display:block;font-family:var(--mono);font-size:.8cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b);margin-bottom:.3cqw}
+.click{opacity:0;transform:translateY(.6cqw);transition:opacity .45s ease,transform .45s ease}
+.click.in{opacity:1;transform:none}
+svg .click{transform:none}
 /* ---------- presenter view ---------- */
 #presenter{display:none}
 body.presenter{place-items:stretch;background:#111827}
@@ -199,7 +216,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <body>
 <div id="stage" aria-live="polite">
 
-<!-- 1 · TITLE: a practice-quiz card instead of a chart ===================== -->
+<!-- 1 · TITLE: Yewon's study path, drawn ============================== -->
 <section class="slide" data-title="PIVOT">
   <div class="title-wrap">
     <div>
@@ -207,10 +224,11 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="t2">Physics-Informed Verification Of Tool-use</div>
       <div class="t3"><b>Mason Mines</b> · <b>Yewon Song</b><br>COMP 590H · Fri Dec 4, 2026</div>
     </div>
-    <div class="quiz">
-      <div class="tag">practice quiz · question 3</div>
-      For steam at <span class="num">230</span> psia and <span class="num">900</span> °F, what is the approximate amount of superheat?
-      <div class="key">answer key: <span class="qmark">?</span></div>
+    <div class="ygrid">
+      <div class="yp"><div class="yfig" data-scene="study"></div><span>studies reactor thermo</span></div>
+      <div class="yp"><div class="yfig" data-scene="ask"></div><span>asks a chatbot for a quiz</span></div>
+      <div class="yp"><div class="yfig" data-scene="memorize"></div><span>memorizes the key</span></div>
+      <div class="yp"><div class="yfig" data-scene="exam"></div><span>takes the NRC exam</span></div>
     </div>
   </div>
   <aside class="notes" data-who="Mason">Hi, we're Mason and Yewon. Our project asks whether a coding agent gets nuclear exam questions right more often when it can call a steam-property tool, and what that costs. (≈12 s)</aside>
@@ -243,49 +261,42 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">the motivating case</div>
   <h1>Yewon wants to run a reactor</h1>
   <div class="viz"><div class="flow" id="story-flow">
-    <div class="fcard step"><b>1</b><div class="t">Learns the fundamentals</div><div class="s">Thermodynamics of the plant's steam cycle</div></div>
-    <div class="fcard step"><b>2</b><div class="t">Asks a chatbot for practice quizzes</div><div class="s">Questions in the style of the real exam, with answer keys</div></div>
-    <div class="fcard step"><b>3</b><div class="t">Studies the keys</div><div class="s">She trusts the numbers and learns them</div></div>
-    <div class="fcard step bad"><b>4</b><div class="t">Fails the NRC exam</div><div class="s">Without tools, the keys are wrong roughly 1 time in 3</div></div>
+    <div class="fcard step"><div class="yfig" data-scene="study"></div><div class="t">Studies the fundamentals</div><div class="s">Exam thermo is mostly looking up steam properties in printed tables.</div></div>
+    <div class="fcard step"><div class="yfig" data-scene="ask"></div><div class="t">Asks a chatbot for practice quizzes</div><div class="s">Questions in the style of the real exam, with answer keys.</div></div>
+    <div class="fcard step"><div class="yfig" data-scene="memorize"></div><div class="t">Studies the keys</div><div class="s">She trusts the numbers and learns them.</div></div>
+    <div class="fcard step bad"><div class="yfig" data-scene="exam"></div><div class="t">Fails the NRC exam</div><div class="s">Without tools, the keys are wrong roughly 1 time in 3.</div></div>
   </div></div>
-  <aside class="notes" data-who="Mason">Meet trainee Yewon. To become a licensed reactor operator she has to pass the NRC's Generic Fundamentals Exam, and much of it is steam thermodynamics. She does what a lot of us would do and asks a chatbot to write practice quizzes. She studies hard and learns the keys. But to write a key, the model has to solve the problem, and without tools the models we tested got these wrong about a third of the time. So she learns wrong numbers and fails. That's the chatbot's fault, not hers. (≈35 s)</aside>
+  <aside class="notes" data-who="Mason">Meet trainee Yewon. To become a licensed reactor operator she has to pass the NRC's Generic Fundamentals Exam. Its thermodynamics section is mostly looking up steam properties in printed tables. She asks a chatbot to write practice quizzes and learns the keys. But to write a key, the model has to solve the problem, and without tools the models we tested got these wrong about a third of the time. So she learns wrong numbers and fails. That's the chatbot's fault, not hers. (≈35 s)</aside>
 </section>
 
 <!-- PROBLEM ================================================================= -->
 <section class="slide" data-title="Problem">
   <div class="eyebrow">the problem, on one real exam question</div>
   <h1>Ask the same question, get a different key each time</h1>
-  <div class="viz"><svg id="problem-viz" viewBox="0 0 1000 430" role="img" aria-label="Answers to one held-out question by setup: memory and Python scatter, the steam tool lands on the key every time"></svg></div>
-  <aside class="notes" data-who="Mason">Here is a real held-out question: steam at 390 psia and 577 degrees, how much heat can it lose before droplets form? The key is 89.5. From memory, the two models answered anywhere from 60 to 90. With Python they got none of six right. With our steam tool, five of six runs landed on the key, and the sixth never submitted an answer. Across all twenty questions, memory alone got 68 and 73 percent. (≈35 s)</aside>
+  <div class="viz"><svg id="problem-viz" viewBox="0 0 1000 430" role="img" aria-label="Answers to one held-out question from memory and with Python scatter around the key"></svg></div>
+  <aside class="notes" data-who="Mason">Here is a real held-out question: steam at 390 psia and 577 degrees, how much heat can it lose before droplets form? psia is absolute pressure. The key is 89.5. Asked from memory, the two models answered anywhere from 60 to 90, right half the time. A model with Python got none of six right. Those are the keys Yewon would be studying. Across all twenty questions, memory alone got 68 and 73 percent. (≈35 s)</aside>
 </section>
 
-<!-- BACKGROUND ============================================================== -->
-<section class="slide" data-title="Primer">
-  <div class="eyebrow">background for non-nuclear engineers</div>
-  <h1>Reactor operators work from steam tables</h1>
-  <div class="viz"><div class="tiles primer">
-    <div class="tile"><div class="t">Rankine cycle</div><div class="s">The reactor heats water and the steam drives a turbine, the same cycle a coal plant runs.</div></div>
-    <div class="tile"><div class="t">State lookup</div><div class="s">Enthalpy, entropy and boiling point depend on pressure and temperature, with no simple closed form.</div></div>
-    <div class="tile"><div class="t">IAPWS-IF97</div><div class="s">The industry-standard steam equations. Operators interpolate in printed tables built from them.</div></div>
-    <div class="tile"><div class="t">Superheat</div><div class="s">How far steam is above its boiling point. At 230 psia water boils at 394 °F, so 900 °F steam has about 506 °F of superheat.</div></div>
-  </div></div>
-  <aside class="notes" data-who="Mason">The nuclear part in one slide. A reactor heats water for a Rankine cycle. Running it means knowing the steam's state at a given pressure and temperature, and there's no simple formula, so the industry uses a standard set of equations, IF97, printed as tables. Our running example is superheat: how far steam is above its boiling point at that pressure. (≈30 s)</aside>
-</section>
 
-<!-- MISSION ================================================================= -->
+<!-- MISSION: nested rings, one per click ================================== -->
 <section class="slide" data-title="Mission">
-  <div class="eyebrow">mission</div>
-  <h1>Real physics for the agent, and for the grader</h1>
-  <div class="viz"><div class="mission">
-    <div class="mbox step"><div class="k">we built</div><div class="t">A physics-informed steam tool</div><div class="s">A typed function the agent calls for steam properties, computed with IAPWS-IF97 instead of recalled from training data.</div></div>
-    <div class="mbox step"><div class="k">and</div><div class="t">An eval suite that grades it</div><div class="s">Fresh versions of real exam questions with new numbers, answer keys computed by physics code, and grading with no LLM judge.</div></div>
-    <div class="qht step">
-      <div><b>Question</b>Does the tool raise accuracy, and at what token cost?</div>
-      <div><b>Hypothesis</b>The smaller model gains more, since its errors are lookups and arithmetic (PAL, Gao et al. 2023)</div>
-      <div><b>Target</b>95% correct with the tool</div>
+  <div class="eyebrow">what we built</div>
+  <h1>An agent with a physics tool, inside a physics-graded eval</h1>
+  <div class="viz"><div class="rings">
+    <svg id="rings-viz" viewBox="0 0 440 440" role="img" aria-label="Nested rings: LLM inside the agent harness, inside the physics tool layer, inside the eval suite"></svg>
+    <div class="rlist">
+      <div class="rl" data-ring="0"><b style="color:var(--ink)">LLM</b>The model answering the question (GPT-5.6 luna and terra)</div>
+      <div class="rl click" data-ring="1"><b style="color:var(--a1)">Agent harness</b>A loop that lets it run a shell and Python</div>
+      <div class="rl click" data-ring="2"><b style="color:var(--b)">Physics tool</b>Steam properties computed with IAPWS-IF97, not recalled</div>
+      <div class="rl click" data-ring="3"><b style="color:var(--a2)">Eval suite</b>Fresh exam questions and a physics-code grader</div>
+      <div class="qht2 click">
+        <div><b>Question</b>Does the tool raise accuracy, and at what token cost?</div>
+        <div><b>Hypothesis</b>The smaller model gains more: its errors are lookups and arithmetic (PAL, Gao et al. 2023)</div>
+        <div><b>Target</b>95% correct with the tool</div>
+      </div>
     </div>
   </div></div>
-  <aside class="notes" data-who="Mason">So we built two things. A steam tool the agent can call, so it computes properties instead of recalling them. And an eval suite that writes fresh versions of real exam questions and grades answers with physics code. Our question: does the tool raise accuracy, and what does it cost? We expected the smaller model to gain more, because its mistakes look like bad lookups and arithmetic, the kind PAL fixed by moving math into code. Target: 95 percent. (≈35 s)</aside>
+  <aside class="notes" data-who="Mason">Here's what we built, from the inside out. At the center is the language model. Click: the agent harness around it gives it a shell and Python. Click: our physics tool, which computes steam properties instead of recalling them. Click: the eval suite around everything writes fresh exam questions and grades answers with physics code. Click: our question is whether the tool raises accuracy and at what cost. We expected the smaller model to gain more, and set a 95 percent target. (≈40 s)</aside>
 </section>
 
 <!-- SECTION 02 · EXPERIMENTS ============================================== -->
@@ -362,6 +373,15 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <h1>Adding the tool raised accuracy by about 20 points</h1>
   <div class="viz"><div class="ba" id="ba"></div></div>
   <aside class="notes" data-who="Mason">This is the main result, on the 20 held-out questions. With Python only, luna got 70 percent and terra 73. Add the steam tool and they reach 90 and almost 92. That's a gain of about 20 points for luna and 18 for terra. (≈25 s)</aside>
+</section>
+
+<!-- PAYOFF: the same question, with the tool ============================== -->
+<section class="slide" data-title="Payoff" data-results>
+  <div class="stamp">PLACEHOLDER</div>
+  <div class="eyebrow">back to the question from the start</div>
+  <h1>With the tool, every answer landed on the key</h1>
+  <div class="viz"><svg id="payoff-viz" viewBox="0 0 1000 430" role="img" aria-label="The same question: memory and Python scatter, the steam tool lands on the key in all six runs"></svg></div>
+  <aside class="notes" data-who="Mason">Remember this question? Same chart, with the steam tool added at the bottom. All six runs land on the key. (≈12 s)</aside>
 </section>
 
 <!-- ALL FOUR SETUPS ========================================================= -->
@@ -3577,6 +3597,83 @@ BUILD["Cost"] = s => {
   el("text", {x:240, y:420, class:"label"}, svg, "tokens per correct answer, held-out set · lighter: luna · darker: terra");
 };
 
+
+// ---------- Yewon, drawn as a simple flat figure (not a likeness) ----------
+function yewonSVG(scene){
+  const skin = "#f1c7a5", hair = "#1f2433", top = "#6250d6";
+  const person = (x, y) => `<g transform="translate(${x},${y})">
+    <path d="M-26 70 Q-26 30 0 30 Q26 30 26 70 Z" fill="${top}"/>
+    <circle cx="0" cy="12" r="17" fill="${skin}"/>
+    <path d="M-18 14 Q-20 -8 0 -8 Q20 -8 18 14 Q14 2 0 2 Q-12 2 -18 14 Z" fill="${hair}"/>
+    <path d="M-18 12 L-19 24 Q-15 20 -14 12 Z M18 12 L19 24 Q15 20 14 12 Z" fill="${hair}"/>
+    <circle cx="-6" cy="14" r="1.8" fill="${hair}"/><circle cx="6" cy="14" r="1.8" fill="${hair}"/></g>`;
+  const desk = `<rect x="10" y="118" width="180" height="8" rx="3" fill="#cbd5e1"/>`;
+  const S = {
+    study: `${person(70,48)}${desk}
+      <g transform="translate(92,96) rotate(-8)"><rect x="0" y="0" width="34" height="26" rx="2" fill="#2a78d6"/><rect x="34" y="0" width="34" height="26" rx="2" fill="#3b82f6"/>
+      <text x="34" y="16" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#fff">REACTOR</text></g>
+      <text x="150" y="40" font-family="sans-serif" font-size="12" fill="#94a3b8">h, s, T, P</text>`,
+    ask: `${person(55,48)}${desk}
+      <rect x="100" y="80" width="64" height="40" rx="4" fill="#0f172a"/><rect x="104" y="84" width="56" height="30" rx="2" fill="#e0e7ff"/>
+      <rect x="94" y="118" width="76" height="5" rx="2" fill="#475569"/>
+      <path d="M112 22 h70 a8 8 0 0 1 8 8 v22 a8 8 0 0 1 -8 8 h-52 l-10 10 v-10 h-8 a8 8 0 0 1 -8 -8 v-22 a8 8 0 0 1 8 -8 Z" fill="#fff" stroke="#6250d6" stroke-width="2"/>
+      <text x="147" y="45" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0f172a">quiz me!</text>`,
+    memorize: `${person(70,48)}${desk}
+      <g transform="translate(104,70) rotate(6)"><rect width="66" height="42" rx="4" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="33" y="18" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">KEY</text>
+      <text x="33" y="34" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#eb6834">60</text></g>
+      <circle cx="112" cy="30" r="4" fill="#e2e8f0"/><circle cx="124" cy="20" r="6" fill="#e2e8f0"/>
+      <text x="150" y="22" font-family="sans-serif" font-size="11" fill="#94a3b8">60, 60, 60…</text>`,
+    exam: `${person(70,48)}${desk}
+      <g transform="translate(100,82)"><rect width="56" height="36" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="28" y="14" text-anchor="middle" font-family="monospace" font-size="8" fill="#64748b">NRC GFE</text>
+      <path d="M18 20 l20 12 M38 20 l-20 12" stroke="#e34948" stroke-width="3" stroke-linecap="round"/></g>
+      <text x="160" y="40" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="800" fill="#e34948">?!</text>`
+  };
+  return `<svg viewBox="0 0 200 150" aria-hidden="true">${S[scene] || ""}</svg>`;
+}
+document.querySelectorAll(".yfig").forEach(n => { n.innerHTML = yewonSVG(n.dataset.scene); });
+
+// ---------- one question's answers, as dot strips (problem, then payoff) ----------
+// Every scored answer to held-out p2475 from pivot/results/final_trials.csv (infra-excluded
+// runs dropped, as in the analysis). Key 89.47 Btu/lbm, correct within 1%.
+const P2475 = {A0:[90,85,60,90,90,70], A1:[71,70,64,92,93,93], B:[89.434,89.434,89.434,89.4,89.4,89.4]};
+function answerStrips(svg, arms, names){
+  clear(svg);
+  const key = 89.47, lo = 50, hi = 100, X = v => 270 + (v-lo)/(hi-lo)*680, top = 50, rowH = arms.length === 2 ? 125 : 92, bottom = top + arms.length*rowH;
+  el("text", {x:270, y:28, class:"label-ink"}, svg, "Steam at 390 psia and 577 °F: how much heat can it lose before moisture forms? (Btu/lbm)");
+  el("rect", {x:X(key*0.99), width:X(key*1.01)-X(key*0.99), y:top, height:bottom-top, fill:"#dcfce7"}, svg);
+  el("line", {x1:X(key), x2:X(key), y1:top, y2:bottom, stroke:"var(--good)", "stroke-width":2.5}, svg);
+  el("text", {x:X(key), y:bottom+26, "text-anchor":"middle", class:"label-ink", "font-weight":700, fill:"var(--good)"}, svg, "key 89.5");
+  [50,60,70,80,90,100].forEach(v => { el("line", {x1:X(v), x2:X(v), y1:bottom-5, y2:bottom+2, stroke:"var(--faint)"}, svg); el("text", {x:X(v), y:bottom+48, "text-anchor":"middle", class:"label"}, svg, v); });
+  arms.forEach((arm, r) => {
+    const vals = P2475[arm], y = top + rowH/2 + r*rowH, right = vals.filter(v => Math.abs(v-key) <= key*0.01).length;
+    el("text", {x:250, y:y+4, "text-anchor":"end", class:"big", "font-size":28, fill:ARM_COLOR[arm]}, svg, names[arm]);
+    el("text", {x:250, y:y+28, "text-anchor":"end", class:"label"}, svg, `${right} of ${vals.length} right`);
+    el("line", {x1:270, x2:950, y1:y, y2:y, stroke:"var(--line)"}, svg);
+    vals.forEach((v, i) => {
+      const g = el("g", {class:"step"}, svg);
+      el("circle", {cx:X(v), cy:y + (i - 2.5) * 9, r:10, fill:ARM_COLOR[arm], opacity:.85, stroke:"#fff", "stroke-width":2}, g);
+      later(() => g.classList.add("in"), 300 + r*800 + i*110);
+    });
+  });
+}
+BUILD["Problem"] = s => answerStrips(s.querySelector("#problem-viz"), ["A0","A1"], {A0:"Memory only", A1:"A model with Python"});
+BUILD["Payoff"] = s => answerStrips(s.querySelector("#payoff-viz"), ["A0","A1","B"], {A0:"Memory only", A1:"+ Python", B:"+ Steam tool"});
+
+// ---------- nested rings: LLM, harness, tool, eval suite; one ring per click ----------
+BUILD["Mission"] = s => {
+  const svg = s.querySelector("#rings-viz"); clear(svg);
+  const rings = [[200,"var(--a2)","#ecfdf5","EVAL SUITE"],[150,"var(--b)","#f5f3ff","PHYSICS TOOL"],[100,"var(--a1)","#fff7ed","AGENT HARNESS"],[52,"var(--ink)","#0f172a","LLM"]];
+  rings.forEach(([r, stroke, fill, label], i) => {
+    const level = 3 - i, g = el("g", {class: level ? "click" : "", "data-ring":level}, svg);
+    el("circle", {cx:220, cy:220, r, fill, stroke, "stroke-width":3}, g);
+    el("text", {x:220, y: level ? 220 - r + 26 : 228, "text-anchor":"middle", class:"big", "font-size": level ? 21 : 30, fill: level ? stroke : "#fff"}, g, label);
+  });
+  // A click reveals ring N and its label together.
+  s.querySelectorAll(".rl.click").forEach(n => n.dataset.pair = n.dataset.ring);
+};
+
 // ======================================================================
 // Notes that depend on data: filled from D.notes (written by build_assets.py).
 // ======================================================================
@@ -3595,8 +3692,10 @@ function show(i){
   slides.forEach((s, k) => s.classList.toggle("on", k === i));
   current = i;
   const s = slides[i];
+  const showAll = new URLSearchParams(location.search).get("clicks") === "all";
   try { (BUILD[s.dataset.title] || (() => {}))(s); }
   catch (err) { console.error("slide build failed:", s.dataset.title, err); }
+  s.querySelectorAll(".click").forEach(n => n.classList.toggle("in", showAll));
   document.getElementById("progress").style.width = `${100*(i+1)/slides.length}%`;
   document.getElementById("pageno").textContent = `${i+1} / ${slides.length}`;
   if (location.hash !== `#${i+1}`) history.replaceState(null, "", `#${i+1}`);
@@ -3616,7 +3715,20 @@ setInterval(() => {
   const sec = Math.floor((Date.now() - startedAt)/1000);
   document.getElementById("p-time").textContent = `${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;
 }, 500);
-function next(){ if (!startedAt) startedAt = Date.now(); show(current + 1); }
+function next(){
+  if (!startedAt) startedAt = Date.now();
+  // Slides with .click parts reveal one part per click before moving on.
+  const s = slides[current];
+  // Reveal in ring order (data-ring 1, 2, 3), then any part without a ring.
+  const order = n => n.dataset.ring ? +n.dataset.ring : 99;
+  const part = s && [...s.querySelectorAll(".click:not(.in)")].sort((a, b) => order(a) - order(b))[0];
+  if (part) {
+    part.classList.add("in");
+    const ring = part.dataset.ring; if (ring) s.querySelectorAll(`[data-ring="${ring}"]`).forEach(n => n.classList.add("in"));
+    return;
+  }
+  show(current + 1);
+}
 function prev(){ show(current - 1); }
 document.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
