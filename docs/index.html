@@ -46,6 +46,7 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--b);backgr
 figure{margin:28px 0}
 figcaption{font:12px/1.5 var(--mono);color:var(--mute);margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+table.prose-table td,table.prose-table th{text-align:left;white-space:normal;vertical-align:top}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:right}
 th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
@@ -88,12 +89,14 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
   <a href="#trace">7 · One execution trace</a><br>
   <a href="#discussion">8 · What the evidence supports</a><br>
   <a href="#limits">9 · Limitations</a><br>
-  <a href="#next">10 · Next steps</a><br>
-  <a href="#reproduce">11 · Reproduce</a> · <a href="#credits">credits and AI disclosure</a>
+  <a href="#benchmark">10 · PIE next to frontier-lab practice</a><br>
+  <a href="#next">11 · Next steps</a><br>
+  <a href="#reproduce">12 · Reproduce</a> · <a href="#credits">credits and AI disclosure</a>
 </nav>
 
 <h2 id="question"><span class="n">01</span>Question, hypothesis, target</h2>
 <p>Every US reactor operator passes the NRC's <strong>Generic Fundamentals Examination</strong> (GFE). Its thermodynamics section is mostly steam-table work: superheat, quality after throttling, turbine expansion, heat balances. The public question bank is online, so a language model may have seen the questions and their printed keys. We wanted a test it can't pass from memory, and a change that could plausibly help: let the agent compute steam properties instead of recalling them.</p>
+<p><strong>The PIE benchmark.</strong> We call the question generator and its grader <strong>PIE</strong>, for Physics-Informed Evals: real GFE parent questions, new numbers drawn per seed, answer keys computed with IAPWS-95, and answers graded by code. PIVOT is the study that uses PIE to test PIPE, our steam-property tool. Section 10 compares PIE with how frontier labs build benchmarks.</p>
 <blockquote><strong>Research question.</strong> Does giving the agent a typed IAPWS-IF97 steam-property tool improve its accuracy on code-generated variants of GFE thermodynamics questions, for a smaller and a larger model of the same family, and what does it cost in tokens and time?</blockquote>
 <p><strong>Hypothesis.</strong> The tool raises accuracy most for the smaller model. Our reasoning: its errors on these questions are mainly property lookups and arithmetic, the error class that moving computation into code removed in <em>PAL</em> (Gao et al., 2023) and in clinical calculators (Goodell et al., 2025). The survey we were assigned, Wei et al. (2026), <em>A Survey of Agentic Reasoning for Large Language Models</em>, §3.2.1 "In-Context Tool-integration", frames tools as a way past an LLM's "inability to perform precise calculations". For the larger model we expected a smaller gain and some extra tokens from tool calls.</p>
 <p><strong>Target.</strong> At least <strong>95%</strong> accuracy with the tool on both models, the bar a regulator would want before trusting generated answers (a thermodynamics benchmark, UTQA, uses the same 95% bar for unsupervised teaching use), with tokens per correct answer no worse than the baseline. A run is correct only if its single numeric answer is within 1% of the physics key (or a small absolute floor per template). It is graded by code, never by an LLM.</p>
@@ -126,7 +129,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
 <h2 id="method"><span class="n">05</span>How we tested it</h2>
 <p><strong>How a trial runs.</strong> Every evaluation runs in <a href="https://harborframework.com/docs">Harbor</a>, a framework for agent evaluations, and each trial is one Harbor task. Harbor starts a fresh Docker container, installs our agent into it and gives it the question. The agent ends its run by calling <code>submit_answer</code>, which writes <code>/app/answer.json</code>. A code verifier then compares that number with the IAPWS-95 key (within 1%) and writes a reward of 1 or 0; there is no LLM judge. Harbor keeps a job folder per trial with the agent's trajectory (every model call and tool call), the reward and the token counts. Our scripts around Harbor choose which tasks and arms run, enforce the freeze tag, and rerun only infrastructure failures; every CSV and summary in <code>pivot/results/</code> is built from those job folders.</p>
 <ul>
-  <li><strong>Tasks.</strong> 54 development and 54 held-out Harbor tasks from the frozen generator (<code>nureth22-gfe-variants</code>, branch <code>feat/steam-bank</code>): 27 templates over public GFE parent questions, new numbers per seed, keys recomputed by IAPWS-95. No question appears in both sets. Each task was Docker-checked: the oracle scores 1, doing nothing scores 0.</li>
+  <li><strong>Tasks (the PIE benchmark).</strong> 54 development and 54 held-out Harbor tasks from the frozen generator (<code>nureth22-gfe-variants</code>, branch <code>feat/steam-bank</code>): 27 templates over public GFE parent questions, new numbers per seed, keys recomputed by IAPWS-95. No question appears in both sets. Each task was Docker-checked: the oracle scores 1, doing nothing scores 0.</li>
   <li><strong>Models.</strong> <code>gpt-5.6-luna</code> (smaller) and <code>gpt-5.6-terra</code> (larger), the same family, through UNC's Azure endpoint.</li>
   <li><strong>Fixed budget, every arm.</strong> 15 model turns, 8,192 output tokens per call, a 600 s run limit in the agent and a 300 s Harbor agent timeout, one tool call per turn. Each API call also has a 30 s client timeout and no retries (<code>provider.py</code>), so a slow model reply ends the run as a failure.</li>
   <li><strong>Trials.</strong> 3 per question per arm per model. The held-out run uses 20 of the 54 held-out tasks, one per template, drawn with a fixed seed before any held-out result existed. On dev, A0 and A2 ran 20 tasks and A1 and B ran 54, so dev arms are compared only on tasks they share. <span data-fill="runs_sentence"></span></li>
@@ -171,14 +174,40 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
   <li><strong>Leak check is per run, not proof.</strong> It shows the shell's Python could not import a steam library; a model could still recall formulas (A1 did exactly that in our first trial).</li>
 </ul>
 
-<h2 id="next"><span class="n">10</span>Next steps</h2>
+<h2 id="benchmark"><span class="n">10</span>PIE next to frontier-lab benchmark practice</h2>
+<p>How does PIE compare with how frontier AI labs and evaluation groups build benchmarks? This comparison draws on what they publish (model cards and benchmark papers such as SWE-bench Verified, GPQA, FrontierMath and tau-bench), not on their internal processes.</p>
+<p><strong>Where PIE already matches good practice.</strong></p>
+<div class="tablewrap"><table class="prose-table">
+<tr><th>Practice</th><th>PIE</th></tr>
+<tr><td>Resist contamination (answers a model may have seen in training)</td><td>Every question gets new numbers and a recomputed key, so a memorized printed key is wrong. Static benchmarks can't do this.</td></tr>
+<tr><td>Separate development and held-out sets; freeze before the final run</td><td>54 dev and 54 held-out tasks with no overlap; the held-out run used tagged, frozen code.</td></tr>
+<tr><td>Grade by code, not by an LLM judge</td><td>A verifier compares the submitted number with the IAPWS-95 key within 1%.</td></tr>
+<tr><td>Sandbox agents and keep full traces</td><td>A fresh Docker container per trial (Harbor), with every trajectory saved, the same approach as SWE-bench.</td></tr>
+<tr><td>Report uncertainty and consistency</td><td>Wilson 95% intervals, pass^3, and three trials per question.</td></tr>
+<tr><td>Read the failures</td><td>All 11 wrong tool-arm runs were read and traced to causes (section 8).</td></tr>
+<tr><td>Keep the tool from grading itself</td><td>The tool uses IF97 and the key uses IAPWS-95 through a different library. A published thermodynamics benchmark, ThermoQA, uses the same library for both.</td></tr>
+</table></div>
+<p><strong>What PIE does not have yet.</strong></p>
+<div class="tablewrap"><table class="prose-table">
+<tr><th>Gap</th><th>Why it matters</th><th>Plan</th></tr>
+<tr><td>Scale: 20 held-out questions, where lab benchmarks use hundreds to thousands</td><td>Intervals are about ±10 points, so small differences can't be resolved.</td><td>The generator can produce many more items; NURETH will use them.</td></tr>
+<tr><td>Expert review of each item</td><td>Would have caught the ambiguous "2 percent" question.</td><td>Have a nuclear engineer review a sample of items before the paper.</td></tr>
+<tr><td>A human baseline</td><td>90% means more next to what trainees score.</td><td>Not planned yet; needs participants.</td></tr>
+<tr><td>Many model families</td><td>Shows whether the tool's effect generalizes beyond one family.</td><td>Provider support for Claude and open-weight models is built; runs are under way.</td></tr>
+<tr><td>Difficulty levels</td><td>Keeps the benchmark useful once top models saturate it.</td><td>Perturbations: scenario changes, follow-up and inverse questions, unit changes, ill-posed items.</td></tr>
+<tr><td>A private test set, a canary string and a datasheet</td><td>Published items can leak into future training data; a datasheet and version number make it reusable and citable.</td><td>Keep held-out seeds private, add a canary string, write a datasheet for v1.0.</td></tr>
+<tr><td>Standard harnesses (for example Inspect or lm-eval-harness) and prompt/seed robustness checks</td><td>Lets others run it without our setup, and shows results aren't tied to one prompt.</td><td>Later.</td></tr>
+</table></div>
+<p><strong>The main difference.</strong> Most lab benchmarks need people to write and check every answer. Because GFE thermodynamics has computable answers, PIE can generate unlimited fresh, correct questions, so its main limits are compute, expert review and model coverage, not authoring effort.</p>
+
+<h2 id="next"><span class="n">11</span>Next steps</h2>
 <ul>
   <li><strong>NURETH-22 (full paper due Jan 31, 2027).</strong> This is its pilot: many more questions, more model families, the Steam topic and reactor-theory templates, and an off-the-shelf CoolProp MCP server as a comparison arm.</li>
   <li><strong>Is simulation overkill?</strong> A planned arm C gives the agent a steady-state plant simulator (TESPy). We expect accuracy to plateau at B while tokens and failures climb.</li>
   <li><strong>CORA.</strong> The same tool behind NC State's reactor-physics tutor, and the IAPWS-95 grader as a key-checker for its LLM-written quizzes.</li>
 </ul>
 
-<h2 id="reproduce"><span class="n">11</span>Reproduce</h2>
+<h2 id="reproduce"><span class="n">12</span>Reproduce</h2>
 <pre><code># 1. this repo, with the dev tools (iapws, pint, pytest)
 uv sync
 make check && make test

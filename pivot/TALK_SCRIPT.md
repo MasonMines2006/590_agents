@@ -1,7 +1,7 @@
 # PIVOT talk script (COMP 590H, Fri Dec 4, 12–3 PM slot)
 
 Mason Mines and Yewon Song. The slot is 12 minutes **including 2 for questions**, so we talk for 10 at most.
-This script runs about **8.5 minutes** of speech, which leaves room for pauses and clicks.
+This script runs about **8.9 minutes** of speech, which leaves room for pauses and clicks.
 
 The deck is `docs/slides/index.html` on branch `pivot/audience-pass`. The same text is in the speaker notes:
 open the deck and press **N** for presenter view (notes, next slide, timer).
@@ -16,7 +16,7 @@ Slide 6 has **4 clicks** before it moves on. To see every reveal at once (printi
 | 01 Introduction | 1–6 | Mason | ~2:10 |
 | 02 Experiments | 7–11 | Yewon | ~2:35 |
 | 03 Results | 12–17 | Mason (17 is Yewon) | ~2:20 |
-| 04 Conclusion | 18–20 | Mason | ~1:30 |
+| 04 Conclusion | 18–21 | Mason | ~1:55 |
 
 Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yewon at slide 17, Yewon → Mason at slide 18.
 
@@ -39,11 +39,11 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 ### 5 · Ask the same question, get a different key each time (~35 s)
 > Here is a real held-out question: steam at 390 psia and 577 degrees, how much heat can it lose before droplets form? psia is absolute pressure. The key is 89.5. Asked from memory, the two models answered anywhere from 60 to 90, right half the time. A model with Python got none of six right. Those are the keys Yewon would be studying. Across all twenty questions, memory alone got 68 and 73 percent.
 
-### 6 · An agent with a physics tool, inside a physics-graded eval (~40 s, **4 clicks**)
+### 6 · An agent with a physics tool, inside a physics-graded benchmark (~40 s, **4 clicks**)
 > Here's what we built, from the inside out. At the center is the language model.
 > **[click]** The agent harness around it gives it a shell and Python.
 > **[click]** Our physics tool, which computes steam properties instead of recalling them.
-> **[click]** The eval suite around everything writes fresh exam questions and grades answers with physics code.
+> **[click]** Around everything is our benchmark, PIE, for Physics-Informed Evals. It writes fresh exam questions and grades answers with physics code.
 > **[click]** Our question is whether the tool raises accuracy and at what cost. We expected the smaller model to gain more, and set a 95 percent target.
 
 ## 02 Experiments (Yewon)
@@ -88,20 +88,21 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 ### 18 · 04 Conclusion (~3 s)
 > To wrap up.
 
-### 19 · With the tool, Yewon's quizzes are right 9 times in 10 (~80 s)
+### 19 · With the tool, Yewon's quizzes are right 9 times in 10 (~70 s)
 > Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it.
 >
 > Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported.
 >
 > What we learned: when the agent actually called the tool, it was right 92 times out of 95. Most of what's left isn't physics. It's one badly worded question, a few answers never submitted, and rounding. So the next gains come from fixing the test and the agent's habits, not from a better tool. And on cost, the tool costs more tokens than plain Python, but far fewer than printed tables.
 >
-> Limits: one model family, only steam thermodynamics, and twenty held-out questions, so the intervals are wide.
->
-> Next, I've started running the same four setups on seventeen more models, Qwen, Llama, DeepSeek, Claude and others, for my NURETH paper in January, with that vague question reworded. After that, the tool and grader go into CORA, a tutor for NC State's reactor course.
+> Next, for my NURETH paper in January, we're running the same four setups on many more models, Qwen, Llama, DeepSeek, Claude and others, with that vague question reworded. After that, the tool and grader go into CORA, a tutor for NC State's reactor course.
 >
 > **Yewon (optional):** "For the record, I would have passed."
 
-### 20 · Questions? (~6 s)
+### 20 · PIE next to how frontier labs build benchmarks (~35 s)
+> How does this compare to how frontier labs build benchmarks? On method we already match the good practice: questions a model can't have memorized, keys computed and graded by code, a frozen held-out set, and a sandbox per question with every trace saved. What labs add is scale, hundreds to thousands of questions where we have twenty. They have experts review each item, which would have caught our badly worded question. They compare against people, and they run many model families. Our advantage is that physics lets PIE generate unlimited fresh, correct questions, so scale is just compute.
+
+### 21 · Questions? (~6 s)
 > Thanks. Happy to take questions. The writeup has every number and how to rerun it.
 
 ---
@@ -122,4 +123,3 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 - [ ] Each of us reads our slides aloud once and marks anything that doesn't sound like us.
 - [ ] One timed run-through together (target ≤ 10:00).
 - [ ] Yewon OKs the trainee joke and the optional line on slide 19.
-- [ ] Mason checks the slide 19 line about "seventeen more models" matches what has actually run by Friday.
