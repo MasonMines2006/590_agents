@@ -16,12 +16,11 @@ Sources:
 """
 
 import csv
-import json
-import math
 import random
 import sys
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -31,6 +30,8 @@ WORKTREES = HERE.parents[1]  # .../590_agents/.claude/worktrees
 PRIMARY_CSV = WORKTREES / "pivot-final-a9cf11/pivot/results/final_trials.csv"
 OVERNIGHT_JOBS = WORKTREES / "pivot-overnight/pivot/jobs"
 V2_JOBS = WORKTREES / "pivot-v2/pivot/jobs"
+Row = dict[str, Any]
+Gain = tuple[float, float, float, int] | None
 MODELS = ["gpt-5.6-luna", "gpt-5.6-terra"]
 TRIALS = 3
 AMBIGUOUS_TEMPLATE = "generator_output"  # the "2 percent" wording (b7240 and its sibling)
@@ -139,8 +140,18 @@ def by_unit(
     return out
 
 
-def paired_gain(rows_a, arm_a, rows_b, arm_b, models, unit="task"):
-    """Mean of per-unit (B - A) differences, bootstrap 95% CI over units. One unit per model x task."""
+def paired_gain(
+    rows_a: list[Row],
+    arm_a: str,
+    rows_b: list[Row],
+    arm_b: str,
+    models: list[str],
+    unit: str = "task",
+) -> Gain:
+    """Mean of per-unit (B - A) differences, bootstrap 95% CI over units.
+
+    One unit per model x task (or x template).
+    """
     diffs = []
     for m in models:
         a, b = by_unit(rows_a, m, arm_a, unit), by_unit(rows_b, m, arm_b, unit)
@@ -157,14 +168,14 @@ def paired_gain(rows_a, arm_a, rows_b, arm_b, models, unit="task"):
     )
 
 
-def fmt_gain(g) -> str:
+def fmt_gain(g: Gain) -> str:
     if g is None:
         return "n/a"
     d, lo, hi, n = g
     return f"{d * 100:+.1f} pts (95% CI {lo * 100:+.1f} to {hi * 100:+.1f}; {n} units)"
 
 
-def cell_line(rows, model, arm) -> str:
+def cell_line(rows: list[Row], model: str, arm: str) -> str:
     rs = [r for r in rows if r["model"] == model and r["arm"] == arm]
     if not rs:
         return f"{model[8:]:5s} {arm:5s} (no runs)"
@@ -181,7 +192,7 @@ def cell_line(rows, model, arm) -> str:
     )
 
 
-def tolerance_line(rows, model, arm) -> str:
+def tolerance_line(rows: list[Row], model: str, arm: str) -> str:
     rs = [r for r in rows if r["model"] == model and r["arm"] == arm]
     parts = []
     for tol in TOLERANCES:
@@ -201,7 +212,7 @@ def tolerance_line(rows, model, arm) -> str:
 FORCE = "--force" in sys.argv  # score an experiment that ended short (say so in the report)
 
 
-def complete(rows, cells: list[tuple[str, str]], task_names: list[str]) -> bool:
+def complete(rows: list[Row], cells: list[tuple[str, str]], task_names: list[str]) -> bool:
     want = len(cells) * len(task_names) * TRIALS
     have = sum(1 for r in rows if (r["model"], r["arm"]) in cells and r["task"] in task_names)
     print(
@@ -236,12 +247,10 @@ def main() -> None:
         for m in MODELS:
             for a in base_arms:
                 print("    " + cell_line(both, m, a))
-            print(
-                f"    {m[8:]} A1->B by question: {fmt_gain(paired_gain(both, 'A1', both, 'B', [m]))}"
-            )
-            print(
-                f"    {m[8:]} A1->B by template: {fmt_gain(paired_gain(both, 'A1', both, 'B', [m], 'template'))}"
-            )
+            by_question = paired_gain(both, "A1", both, "B", [m])
+            by_template = paired_gain(both, "A1", both, "B", [m], "template")
+            print(f"    {m[8:]} A1->B by question: {fmt_gain(by_question)}")
+            print(f"    {m[8:]} A1->B by template: {fmt_gain(by_template)}")
         print("  tolerance sweep (extension):")
         for m in MODELS:
             for a in base_arms:
@@ -265,9 +274,8 @@ def main() -> None:
         for m in MODELS:
             print("  " + cell_line(bp, m, "Bp"))
             print(f"  {m[8:]} A1->Bp (data): {fmt_gain(paired_gain(primary, 'A1', bp, 'Bp', [m]))}")
-            print(
-                f"  {m[8:]} Bp->B (typed interface): {fmt_gain(paired_gain(bp, 'Bp', primary, 'B', [m]))}"
-            )
+            interface = paired_gain(bp, "Bp", primary, "B", [m])
+            print(f"  {m[8:]} Bp->B (typed interface): {fmt_gain(interface)}")
 
     print("\n=== 4. Replicate the primary 480 ===")
     rep = load_new(str(OVERNIGHT_JOBS / "final-*"), PRIMARY_TASKS)
