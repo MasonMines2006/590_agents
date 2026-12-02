@@ -12,8 +12,29 @@ import os
 
 REDACTED = "[REDACTED]"
 
-# Environment variables whose values must never be shown.
-SECRET_ENV_VARS = ("OPENAI_API_KEY", "AZURE_OPENAI_API_KEY")
+# Environment variables whose values must never be shown: the UNC keys plus the
+# keys of the other model providers (model_providers.py).
+SECRET_ENV_VARS = (
+    "OPENAI_API_KEY",
+    "AZURE_OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_AUTH_TOKEN",
+    "OPENROUTER_API_KEY",
+    "GROQ_API_KEY",
+    "TOGETHER_API_KEY",
+    "LOCAL_OPENAI_API_KEY",
+)
+
+
+def is_secret_name(name: str) -> bool:
+    """Whether an environment variable holds a secret: listed above, or named like a key.
+
+    The name check also catches keys this file does not list (e.g. a tool's
+    SOMETHING_API_KEY that happens to be set in the shell that started the agent).
+    """
+    upper = name.upper()
+    return name in SECRET_ENV_VARS or "API_KEY" in upper or upper.endswith("_AUTH_TOKEN")
+
 
 # Very short values (or empty ones) would replace normal text all over the
 # place, so they are skipped. Real API keys are much longer than this.
@@ -26,7 +47,7 @@ def secret_values() -> list[str]:
     Longest first matters: if one key contains another, replacing the short
     one first would leave part of the long one visible.
     """
-    values = {os.environ.get(name, "") for name in SECRET_ENV_VARS}
+    values = {value for name, value in os.environ.items() if is_secret_name(name)}
     real = [value for value in values if len(value) >= MIN_SECRET_LENGTH]
     return sorted(real, key=len, reverse=True)
 

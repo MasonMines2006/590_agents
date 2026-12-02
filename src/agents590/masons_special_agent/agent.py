@@ -1,7 +1,11 @@
-"""Mason's coding agent: a Responses API loop with shell and file tools.
+"""Mason's coding agent: a model/tool loop with shell and file tools.
 
 The same class also runs the four PIVOT arms (see pivot.py): pass an `Arm` and the
 agent swaps its coding tools for that arm's physics-question tools.
+
+The model can come from several providers (model_providers.py). The loop below only
+sees provider-neutral `ModelTurn`s; conversation.py and its two siblings translate
+each provider's request and reply format.
 """
 
 import asyncio
@@ -10,15 +14,22 @@ import json
 import os
 import signal
 from pathlib import Path
-from typing import Any, cast
+from typing import cast
 
-from openai.types.responses import (
-    FunctionToolParam,
-    Response,
-    ResponseFunctionToolCall,
-)
+from anthropic import AsyncAnthropic
+from openai import AsyncOpenAI
+from openai.types.responses import FunctionToolParam
 
 from agents590.contracts import RunContext
+from agents590.masons_special_agent.anthropic_conversation import AnthropicConversation
+from agents590.masons_special_agent.chat_conversation import ChatConversation
+from agents590.masons_special_agent.conversation import (
+    COMPLETED_STATUSES,
+    MAX_OUTPUT_TOKENS,
+    Conversation,
+    ResponsesConversation,
+    ToolCallLike,
+)
 from agents590.masons_special_agent.pivot import (
     BASE_PROMPT,
     PIVOT_ALLOWED_COMMANDS,
@@ -45,7 +56,12 @@ from agents590.masons_special_agent.shell_env import shell_environment
 from agents590.masons_special_agent.shell_output import read_bounded
 from agents590.masons_special_agent.skills import SKILLS_DIR, load_skill, skills_prompt
 from agents590.masons_special_agent.tracing import RunTracer, configure_logging, logger
-from agents590.provider import UNCOpenAISettings
+from agents590.model_providers import (
+    AnthropicSettings,
+    ChatCompletionsSettings,
+    ProviderSettings,
+    provider_for_model,
+)
 
 ALLOWED_COMMANDS = [
     "pwd",
@@ -87,8 +103,9 @@ MAX_SHELL_OUTPUT_BYTES = MAX_OUTPUT_CHARS // 2
 # which used 100 s; ours is longer because our shell timeout is 60 s, not 10 s.
 RUN_TIMEOUT_SECONDS = 600
 # Cap on how many tokens one model reply may produce. Higher than Yewon's 1024
-# because write_file sends whole files as one tool-call argument.
-MAX_OUTPUT_TOKENS = 8192
+# because write_file sends whole files as one tool-call argument. It lives in
+# conversation.py so every provider uses the same cap; re-exported here.
+__all__ = ["MAX_OUTPUT_TOKENS", "MasonsSpecialAgent"]
 # The main agent (depth 0) may start subagents with the delegate tool, but a
 # subagent (depth 1) may not start its own. This stops runaway recursion.
 MAX_DELEGATION_DEPTH = 1
@@ -293,9 +310,13 @@ class MasonsSpecialAgent:
             return [*self.tools, DELEGATE_TOOL]
         return self.tools
 
-    def provider_settings(self, context: RunContext) -> UNCOpenAISettings:
-        """Prefer the per-run model to the environment's configured deployment."""
-        return UNCOpenAISettings.from_env(model=context.model)
+    def provider_settings(self, context: RunContext) -> ProviderSettings:
+        """Prefer the per-run model to the environment's configured deployment.
+
+        `anthropic/...`, `openrouter/...`, `groq/...`, `ollama/...` pick another
+        provider; a bare name (or `openai/name`) is a UNC deployment, as before.
+        """
+        return provider_for_model(context.model)
 
     async def tool_shell(
         self,
@@ -399,7 +420,7 @@ class MasonsSpecialAgent:
 
     async def handle_tool_call(
         self,
-        action: ResponseFunctionToolCall,
+        action: ToolCallLike,
         context: RunContext,
         tracer: RunTracer | None = None,
     ) -> str:
@@ -510,13 +531,13 @@ class MasonsSpecialAgent:
 
     async def run(self, instruction: str, context: RunContext) -> str:
         configure_logging()
-        UNC_provider = self.provider_settings(context)
-        tracer = RunTracer(model=UNC_provider.model)
-        return await self.run_traced(UNC_provider, tracer, instruction, context)
+        provider = self.provider_settings(context)
+        tracer = RunTracer(model=provider.model)
+        return await self.run_traced(provider, tracer, instruction, context)
 
     async def run_traced(
         self,
-        UNC_provider: UNCOpenAISettings,
+        provider: ProviderSettings,
         tracer: RunTracer,
         instruction: str,
         context: RunContext,
@@ -524,6 +545,9 @@ class MasonsSpecialAgent:
         """Run the task with a tracer chosen by the caller (run() or tool_delegate())."""
         instructions = self.system_prompt(context)
         tracer.record_instruction(instruction)
+        if isinstance(provider, AnthropicSettings | ChatCompletionsSettings):
+            # Which API served the run. Not added for UNC, so old diagnostics stay identical.
+            tracer.extra["provider"] = provider.provider
         if self.arm is not None:
             tracer.extra["arm"] = self.arm.name
             tracer.extra["nudges"] = 0
@@ -537,13 +561,13 @@ class MasonsSpecialAgent:
         # `finally` runs even if the API call or a tool crashes, so the token
         # totals still reach Harbor for failed runs.
         try:
-            return await self.run_loop(UNC_provider, instructions, instruction, context, tracer)
+            return await self.run_loop(provider, instructions, instruction, context, tracer)
         finally:
             tracer.finish()
 
     async def run_loop(
         self,
-        UNC_provider: UNCOpenAISettings,
+        provider: ProviderSettings,
         instructions: str,
         instruction: str,
         context: RunContext,
@@ -553,23 +577,50 @@ class MasonsSpecialAgent:
         try:
             async with asyncio.timeout(RUN_TIMEOUT_SECONDS):
                 return await self.model_tool_loop(
-                    UNC_provider, instructions, instruction, context, tracer
+                    provider, instructions, instruction, context, tracer
                 )
         except TimeoutError:
             logger.info("stopping: run went over %s seconds", RUN_TIMEOUT_SECONDS)
             tracer.stop_reason = "time_limit"
             return f"Stopped: the run went over its {RUN_TIMEOUT_SECONDS}-second time limit."
 
+    def open_conversation(
+        self, provider: ProviderSettings, client: object, instructions: str, instruction: str
+    ) -> Conversation:
+        """The conversation type that speaks this provider's API.
+
+        *client* is what provider.create_async_client() returned, so its type
+        matches the provider; the casts only tell the type checker so.
+        """
+        tools = self.tool_definitions()
+        if isinstance(provider, AnthropicSettings):
+            return AnthropicConversation(
+                cast(AsyncAnthropic, client), provider.model, instructions, tools, instruction
+            )
+        if isinstance(provider, ChatCompletionsSettings):
+            return ChatConversation(
+                cast(AsyncOpenAI, client),
+                provider.model,
+                instructions,
+                tools,
+                instruction,
+                send_parallel_tool_calls=provider.send_parallel_tool_calls,
+            )
+        # UNC Azure (and the tests' fake model): the Responses API, exactly as before.
+        return ResponsesConversation(
+            cast(AsyncOpenAI, client), provider.model, instructions, tools, instruction
+        )
+
     async def model_tool_loop(
         self,
-        UNC_provider: UNCOpenAISettings,
+        provider: ProviderSettings,
         instructions: str,
         instruction: str,
         context: RunContext,
         tracer: RunTracer,
     ) -> str:
-        async with UNC_provider.create_async_client() as UNC_client:
-            items: list[Any] = [{"role": "user", "content": instruction}]
+        async with provider.create_async_client() as client:
+            conversation = self.open_conversation(provider, client, instructions, instruction)
             # `or` falls back to the default when the flag was not given (None).
             default_turns = MAX_LOOPS if self.arm is None else PIVOT_MAX_TURNS
             max_turns = context.max_turns or default_turns
@@ -578,63 +629,39 @@ class MasonsSpecialAgent:
             nudges_left = 1 if self.arm is not None else 0
 
             for _turn in range(max_turns):
-                UNC_client_response: Response = await UNC_client.responses.create(
-                    model=UNC_provider.model,
-                    input=items,
-                    store=False,
-                    tools=self.tool_definitions(),
-                    background=False,
-                    instructions=instructions,
-                    max_output_tokens=MAX_OUTPUT_TOKENS,
-                    # One tool call per reply keeps each step easy to follow in the trace.
-                    parallel_tool_calls=False,
-                    # With store=False the server keeps nothing, so ask for the model's
-                    # (encrypted) reasoning back and replay it next turn. Without it the
-                    # model forgets its own reasoning between tool calls. (Yewon's agent
-                    # does the same.)
-                    include=["reasoning.encrypted_content"],
-                )
-                tracer.record_response(UNC_client_response)
+                turn = await conversation.next_turn()
+                tracer.record_turn(turn)
 
-                # A reply cut off by max_output_tokens (or failed) may hold a
-                # half-written tool call, so don't run it. (Status checks from Yewon's
-                # agent.) Test fakes leave status as None, which is treated as fine.
-                status = UNC_client_response.status
-                if status not in (None, "completed"):
-                    logger.info("stopping: model reply status=%s", status)
+                # A reply cut off by the output-token cap (or failed, or refused) may
+                # hold a half-written tool call, so don't run it. (Status checks from
+                # Yewon's agent.) Test fakes leave status as None, which is fine.
+                if turn.status not in COMPLETED_STATUSES:
+                    logger.info("stopping: model reply status=%s", turn.status)
                     tracer.stop_reason = "incomplete_reply"
-                    return f"Stopped: the model reply did not complete (status={status})."
-
-                actions: list[ResponseFunctionToolCall] = []
-                for action in UNC_client_response.output:
-                    if isinstance(action, ResponseFunctionToolCall):
-                        actions.append(action)
+                    return f"Stopped: the model reply did not complete (status={turn.status})."
 
                 # no pending actions, so were done!
-                if not actions:
-                    if not UNC_client_response.output_text.strip() and nudges_left > 0:
+                if not turn.tool_calls:
+                    if not turn.text.strip() and nudges_left > 0:
                         # Seen in the first live A1 trial: the model computed the right
                         # number, then replied with nothing. One logged reminder gives
                         # it a chance to submit instead of losing the answer.
                         nudges_left -= 1
                         tracer.extra["nudges"] = 1
                         logger.info("empty model reply; sending one reminder")
-                        items += UNC_client_response.output
-                        items.append({"role": "user", "content": EMPTY_REPLY_NUDGE})
+                        conversation.add_user_message(EMPTY_REPLY_NUDGE)
                         continue
-                    if not UNC_client_response.output_text.strip():
-                        kinds = [getattr(item, "type", "?") for item in UNC_client_response.output]
+                    if not turn.text.strip():
+                        kinds = list(turn.output_kinds)
                         logger.info("stopping: empty model reply (output items: %s)", kinds)
                         tracer.stop_reason = "empty_reply"
                         return "Stopped: the model returned neither a tool call nor an answer."
                     # For an arm this means it answered in text without submit_answer.
                     tracer.stop_reason = "answered" if self.arm is None else "no_submission"
-                    return UNC_client_response.output_text
+                    return turn.text
 
-                items += UNC_client_response.output
-
-                # Every function_call needs a function_call_output with the same call_id.
-                for action in actions:
+                # Every tool call gets a result with the same call id.
+                for action in turn.tool_calls:
                     limit = context.max_tool_calls
                     if limit is not None and tool_calls_made >= limit:
                         logger.info("stopping: reached --max-tool-calls %d", limit)
@@ -645,13 +672,7 @@ class MasonsSpecialAgent:
                     # file or the logs can see them (e.g. after `cat .env`).
                     output = redact(await self.handle_tool_call(action, context, tracer))
                     tracer.record_tool_result(action.call_id, output, action.name)
-                    items += [
-                        {
-                            "type": "function_call_output",
-                            "call_id": action.call_id,
-                            "output": output,
-                        }
-                    ]
+                    conversation.add_tool_result(action, output)
                     # A valid submit_answer ends the run: the answer file is written,
                     # so another model call would only cost tokens.
                     if action.name == "submit_answer" and output.startswith(SUBMITTED_PREFIX):

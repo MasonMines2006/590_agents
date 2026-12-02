@@ -123,13 +123,14 @@ def real_plan(cell: str, want: int) -> list[str]:
 
 def real_job(cell: str, tasks: list[str], concurrency: int) -> list[str]:
     model, arm = cell.split()
-    before = set(JOBS.glob(f"final-{arm}-{model}-*"))
+    tag = model.replace("/", "_").replace(":", "_")  # the job-folder name run_arms.sh uses
+    before = set(JOBS.glob(f"final-{arm}-{tag}-*"))
     env = {**os.environ, "TASKS": " ".join(tasks), "TRIALS": "1", "CONCURRENCY": str(concurrency)}
     # Harbor prints running mean scores, so its output goes to a file nobody needs to open.
     with (JOBS / "harbor-final-output.log").open("a") as log:
         command = [str(REPO / "pivot/run_arms.sh"), "final", model, arm]
         done = subprocess.run(command, env=env, stdout=log, stderr=log, check=False)
-    new = set(JOBS.glob(f"final-{arm}-{model}-*")) - before
+    new = set(JOBS.glob(f"final-{arm}-{tag}-*")) - before
     if not new:
         raise Stop(f"run_arms.sh started no job (exit {done.returncode})")
     subprocess.run(

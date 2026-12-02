@@ -17,9 +17,8 @@ import time
 from collections import Counter
 from typing import cast
 
-from openai.types.responses import Response, ResponseFunctionToolCall
-
 from agents590.atif import ATIFFinalMetrics, ATIFMetrics, ATIFRecorder, ATIFToolCall, JSONValue
+from agents590.masons_special_agent.conversation import ModelTurn
 from agents590.masons_special_agent.redaction import redact
 
 logger = logging.getLogger("agents590.masons_special_agent")
@@ -47,16 +46,16 @@ def configure_logging() -> None:
     logger.setLevel(logging.INFO)
 
 
-def usage_metrics(response: Response) -> ATIFMetrics | None:
-    """Pull the token counts the API reports for one response."""
-    usage = response.usage
+def usage_metrics(turn: ModelTurn) -> ATIFMetrics | None:
+    """The token counts the provider reported for one reply (OpenAI-style, see conversation.py)."""
+    usage = turn.usage
     if usage is None:
         return None
     # Cached tokens are part of input_tokens, not extra, so they are not added on top.
     return {
         "prompt_tokens": usage.input_tokens,
         "completion_tokens": usage.output_tokens,
-        "cached_tokens": usage.input_tokens_details.cached_tokens,
+        "cached_tokens": usage.cached_tokens,
     }
 
 
@@ -89,34 +88,33 @@ class RunTracer:
     def record_instruction(self, instruction: str) -> None:
         self.recorder.add("user", instruction)
 
-    def record_response(self, response: Response) -> None:
-        """Add one model response as an ATIF step and log its token use."""
+    def record_turn(self, turn: ModelTurn) -> None:
+        """Add one model reply (from any provider) as an ATIF step and log its token use."""
         self.model_calls += 1
         tool_calls: list[ATIFToolCall] = []
-        for item in response.output:
-            if isinstance(item, ResponseFunctionToolCall):
-                try:
-                    arguments: JSONValue = json.loads(item.arguments)
-                except json.JSONDecodeError:
-                    arguments = {"raw_arguments": item.arguments}
-                tool_calls.append(
-                    {
-                        "tool_call_id": item.call_id,
-                        "function_name": item.name,
-                        "arguments": arguments,
-                    }
-                )
+        for call in turn.tool_calls:
+            try:
+                arguments: JSONValue = json.loads(call.arguments)
+            except json.JSONDecodeError:
+                arguments = {"raw_arguments": call.arguments}
+            tool_calls.append(
+                {
+                    "tool_call_id": call.call_id,
+                    "function_name": call.name,
+                    "arguments": arguments,
+                }
+            )
 
         fields: dict[str, JSONValue] = {"model_name": self.model}
         if tool_calls:
             fields["tool_calls"] = cast(JSONValue, tool_calls)
-        metrics = usage_metrics(response)
+        metrics = usage_metrics(turn)
         if metrics is not None:
             fields["metrics"] = cast(JSONValue, metrics)
             self.totals["total_prompt_tokens"] += metrics["prompt_tokens"]
             self.totals["total_completion_tokens"] += metrics["completion_tokens"]
             self.totals["total_cached_tokens"] += metrics["cached_tokens"]
-        self.recorder.add("agent", response.output_text, **fields)
+        self.recorder.add("agent", turn.text, **fields)
 
         logger.info(
             "model call %d: input=%s cached=%s output=%s tools=%s",

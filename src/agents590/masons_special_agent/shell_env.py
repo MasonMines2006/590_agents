@@ -1,8 +1,8 @@
 """The environment variables that shell commands run with.
 
 Two jobs:
-1. Remove the API keys (SECRET_ENV_VARS), so `python3 -c "import os; ..."` can't
-   print them into the transcript.
+1. Remove the API keys (every provider's, see redaction.is_secret_name), so
+   `python3 -c "import os; ..."` can't print them into the transcript.
 2. For the PIVOT arms, cut the shell off from the agent's OWN Python environment.
    The agent runs inside a virtualenv; for arm B that venv contains `iapws`. If
    the venv's bin/ folder were on the shell's PATH, `python3` in the shell would
@@ -13,7 +13,7 @@ import os
 import sys
 from pathlib import Path
 
-from agents590.masons_special_agent.redaction import SECRET_ENV_VARS
+from agents590.masons_special_agent.redaction import is_secret_name
 
 # Git opens an editor for commit messages and `rebase --continue`, and a pager
 # for `log`/`diff`. Nobody can type into those here, so the command would hang
@@ -49,7 +49,7 @@ def shell_environment(*, isolate_python: bool = False) -> dict[str, str]:
     PATH and every variable that adds Python packages, and turn off the user
     site-packages folder, so the shell sees only the system Python.
     """
-    inherited = {key: value for key, value in os.environ.items() if key not in SECRET_ENV_VARS}
+    inherited = {key: value for key, value in os.environ.items() if not is_secret_name(key)}
     if not isolate_python:
         return {**inherited, **NON_INTERACTIVE_ENV}
 

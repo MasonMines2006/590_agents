@@ -148,10 +148,14 @@ FIRST_SESSION_END_UTC = "2026-12-01T04:42:00"
 FINAL_SCORED_TRIALS = 480
 
 
-def blocks_scoring(set_name: str, trials: list[Trial]) -> bool:
-    """Final results stay unread until every planned trial is graded."""
+def blocks_scoring(set_name: str, trials: list[Trial], expected: int = FINAL_SCORED_TRIALS) -> bool:
+    """Final results stay unread until every planned trial is graded.
+
+    *expected* is 480 for the frozen two-model run; a multi-model study passes
+    240 x its number of models (pivot/MULTI_MODEL.md).
+    """
     scored = sum(1 for t in trials if t.error_code != "infra")
-    return set_name == "final" and scored < FINAL_SCORED_TRIALS
+    return set_name == "final" and scored < expected
 
 
 def sensitivity(trials: list[Trial], models: list[str]) -> dict[str, object]:
@@ -641,6 +645,12 @@ def main() -> None:
     )
     parser.add_argument("--out", type=Path, default=REPO / "pivot" / "results")
     parser.add_argument("--trials", type=int, help="scored trials kept per task")
+    parser.add_argument(
+        "--expected-trials",
+        type=int,
+        default=FINAL_SCORED_TRIALS,
+        help="graded final trials needed before scores are shown (240 per model)",
+    )
     args = parser.parse_args()
     args.trials = args.trials or 3
 
@@ -654,8 +664,8 @@ def main() -> None:
     # Per-task views (lost/gained, templates) use scored trials only, never infra failures.
     scored = [t for t in trials if t.error_code != "infra"]
     models = sorted({t.model for t in trials})
-    if blocks_scoring(args.set, trials):
-        print(f"{len(scored)} of {FINAL_SCORED_TRIALS} graded: results stay unread until all are.")
+    if blocks_scoring(args.set, trials, args.expected_trials):
+        print(f"{len(scored)} of {args.expected_trials} graded: results stay unread until all are.")
         return
     cells: dict[str, object] = {}
     for model in models:

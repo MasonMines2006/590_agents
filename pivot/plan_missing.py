@@ -36,9 +36,12 @@ def main() -> None:
     else:
         names = sorted(name for name in tasks if name.startswith(f"pivot-{args.set}-"))
 
-    pattern = str(ap.REPO / "pivot/jobs" / f"{args.set}-{args.arm}-{args.model}-*")
+    # Job folders use the model spec with / and : as _ (see run_arms.sh); UNC names
+    # have neither, so their pattern is unchanged.
+    tag = args.model.replace("/", "_").replace(":", "_")
+    pattern = str(ap.REPO / "pivot/jobs" / f"{args.set}-{args.arm}-{tag}-*")
     done: Counter[str] = Counter()
-    replaced = str(ap.REPO / "pivot/jobs/replaced" / f"{args.set}-{args.arm}-{args.model}-*")
+    replaced = str(ap.REPO / "pivot/jobs/replaced" / f"{args.set}-{args.arm}-{tag}-*")
     found = ap.load_trials(pattern, tasks) + ap.load_trials(replaced, tasks)
     for trial in ap.first_scored(found, args.trials)[0]:
         if trial.error_code != "infra":

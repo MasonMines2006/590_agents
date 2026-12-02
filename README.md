@@ -47,6 +47,11 @@ python3 pivot/analyze_pivot.py final
 python3 pivot/build_assets.py --trace pivot/jobs/<job>/<trial>
 ```
 
+Other model families (Claude through the Anthropic API; Qwen, Llama, Gemma, gpt-oss,
+Mistral, DeepSeek through OpenRouter, Groq, Together or a local Ollama) use a provider
+prefix in the model name, e.g. `anthropic/claude-haiku-5-5` or `openrouter/qwen/qwen3-32b`.
+Keys, free tiers, costs and commands: [`pivot/MULTI_MODEL.md`](pivot/MULTI_MODEL.md).
+
 Fixed budget for every arm: 15 model turns, 8,192 output tokens per call, 600 s run
 limit, 300 s Harbor agent timeout. `run_matrix.sh` stops a model's runs at the first
 rate-limit or quota error.

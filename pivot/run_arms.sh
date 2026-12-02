@@ -3,6 +3,12 @@
 #
 #   pivot/run_arms.sh <dev|final> <model> <arm> [<arm> ...]
 #   e.g. TRIALS=3 pivot/run_arms.sh dev gpt-5.6-luna pivot_a1 pivot_b
+#        TRIALS=1 pivot/run_arms.sh dev anthropic/claude-haiku-5-5 pivot_b
+#
+# <model> is a UNC deployment name (gpt-5.6-luna) or a provider spec such as
+# anthropic/..., openrouter/<org>/<model>, groq/..., together/..., ollama/<model:tag>
+# (see src/agents590/model_providers.py and pivot/MULTI_MODEL.md). Job folders use the
+# spec with / and : replaced by _ (anthropic_claude-haiku-5-5).
 #
 # Settings (environment variables, all optional):
 #   TRIALS=3          attempts per task (Harbor -k)
@@ -10,6 +16,8 @@
 #   TASKS="glob ..."  task-name globs to include (default: every task in the set)
 #   TASKS_DIR=...     the frozen exports (default: ../../nureth22-gfe-variants/exports/harbor)
 #   EVALS_DIR=...     the course eval repo with Harbor (default: ../../agent_evals)
+#   FREEZE_TAG=...    tag the held-out code must match (default: pivot-final-v1)
+#   AMENDED_TAG=...   tag the runner files must match (default: pivot-final-v1-amended)
 #
 # The fixed budget is the same for every arm: 15 model turns and 8,192 output tokens
 # per call (set in the agent), 600 s run limit (agent), 300 s Harbor agent timeout
@@ -21,6 +29,15 @@ if [ "$#" -lt 3 ]; then
   exit 2
 fi
 SET="$1"; MODEL="$2"; shift 2
+# Job folder names cannot hold "/" (and ":" is awkward), e.g. ollama/llama3.1:8b.
+MODEL_TAG="$(printf '%s' "$MODEL" | tr '/:' '__')"
+# Harbor gets the UNC names with the openai/ prefix, as before; provider specs as given.
+case "$MODEL" in
+  */*) HARBOR_MODEL="$MODEL" ;;
+  *) HARBOR_MODEL="openai/$MODEL" ;;
+esac
+FREEZE_TAG="${FREEZE_TAG:-pivot-final-v1}"
+AMENDED_TAG="${AMENDED_TAG:-pivot-final-v1-amended}"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 TASKS_DIR="${TASKS_DIR:-$REPO/../../../../nureth22-gfe-variants/exports/harbor}"
 EVALS_DIR="${EVALS_DIR:-$REPO/../../../../agent_evals}"
@@ -41,11 +58,13 @@ case "$SET" in
     # The runner changed on Dec 1 (pivot-final-v1-amended); these files did not and may not.
     FROZEN=(src pyproject.toml uv.lock pivot/harbor pivot/plan_missing.py pivot/final_subset.txt)
     AMENDED=(pivot/analyze_pivot.py pivot/run_arms.sh pivot/run_final.py)
-    if ! git -C "$REPO" rev-parse -q --verify refs/tags/pivot-final-v1 >/dev/null ||
-       ! git -C "$REPO" diff --quiet pivot-final-v1 -- "${FROZEN[@]}" ||
-       ! git -C "$REPO" diff --quiet pivot-final-v1-amended -- "${AMENDED[@]}" ||
+    # A later multi-model study freezes its own code with its own tag (FREEZE_TAG).
+    if ! git -C "$REPO" rev-parse -q --verify "refs/tags/$FREEZE_TAG" >/dev/null ||
+       ! git -C "$REPO" rev-parse -q --verify "refs/tags/$AMENDED_TAG" >/dev/null ||
+       ! git -C "$REPO" diff --quiet "$FREEZE_TAG" -- "${FROZEN[@]}" ||
+       ! git -C "$REPO" diff --quiet "$AMENDED_TAG" -- "${AMENDED[@]}" ||
        [ -n "$(git -C "$REPO" status --porcelain -- src pivot/harbor)" ]; then
-      echo "refusing the final set: frozen files must match the tag pivot-final-v1" >&2
+      echo "refusing the final set: frozen files must match the tag $FREEZE_TAG" >&2
       exit 1
     fi
     ;;
@@ -66,7 +85,7 @@ export DOCKER_BUILDKIT=0 COMPOSE_DOCKER_CLI_BUILD=0 COMPOSE_BAKE=false
 
 mkdir -p "$REPO/pivot/jobs"
 for ARM in "$@"; do
-  JOB="$SET-$ARM-$MODEL-$(date +%Y%m%d-%H%M%S)"
+  JOB="$SET-$ARM-$MODEL_TAG-$(date +%Y%m%d-%H%M%S)"
   echo "== $JOB: $TRIALS trial(s), concurrency $CONCURRENCY"
   (
     cd "$EVALS_DIR"
@@ -74,7 +93,7 @@ for ARM in "$@"; do
       --path "$TASKS_DIR" "${TASK_FLAGS[@]}" \
       --agent pivot_agent:PivotAgent --env docker \
       --ak agent="$ARM" --ak package_path="$REPO" --ak env_file="$ENV_FILE" \
-      --model "openai/$MODEL" \
+      --model "$HARBOR_MODEL" \
       -k "$TRIALS" -n "$CONCURRENCY" \
       --agent-timeout-multiplier "$HARBOR_TIMEOUT_MULTIPLIER" \
       --jobs-dir "$REPO/pivot/jobs" --job-name "$JOB"

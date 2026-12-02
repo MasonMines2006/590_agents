@@ -5,6 +5,7 @@ description = "Standalone CLI agents for COMP 590, independent of evaluation fra
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=1.17,<2",
     "openai>=2,<3",
     "python-dotenv>=1,<2",
 ]
