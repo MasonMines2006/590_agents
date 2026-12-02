@@ -1,0 +1,3716 @@
+# Models for the PIVOT multi-model study. Generated 2026-12-02 by
+# pivot/make_models_toml.py from OpenRouter's public list; do not hand-edit prices.
+# Costs: dollars at list price, no cache discount, using the per-run token basis in
+# pivot/MULTI_MODEL.md. dev_cost = 80 runs (20 tasks x 4 arms x 1 trial);
+# matrix_cost = 240 runs (x 3 trials). Reasoning-heavy models can cost up to ~2x more.
+# tiers: smoke (dev pass, one cheap model per family), paper (full held-out matrix),
+# all (everything that supports tool calling). pivot/run_roster.py reads this file.
+
+# --- UNC Azure deployments: free to you (UNC pays), subject to UNC quota -------------
+# Probed Dec 2, 2026 with a request rejected before the model runs.
+
+[[unc]]
+spec = "gpt-4o-mini"
+family = "openai"
+line = "gpt-4o"
+generation = "4o-mini"
+context = 128000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.0
+matrix_cost = 0.0
+tiers = ["smoke", "paper", "all"]
+note = ""
+
+[[unc]]
+spec = "gpt-4o"
+family = "openai"
+line = "gpt-4o"
+generation = "4o"
+context = 128000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.0
+matrix_cost = 0.0
+tiers = ["paper", "all"]
+note = ""
+
+[[unc]]
+spec = "gpt-4.1"
+family = "openai"
+line = "gpt-4.1"
+generation = "4.1"
+context = 1047576
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.0
+matrix_cost = 0.0
+tiers = ["paper", "all"]
+note = ""
+
+[[unc]]
+spec = "gpt-4.1-mini"
+family = "openai"
+line = "gpt-4.1"
+generation = "4.1-mini"
+context = 1047576
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.0
+matrix_cost = 0.0
+tiers = ["all"]
+note = ""
+
+[[unc]]
+spec = "gpt-5-nano"
+family = "openai"
+line = "gpt-5"
+generation = "5-nano"
+context = 400000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.0
+matrix_cost = 0.0
+tiers = ["paper", "all"]
+note = "reasoning model"
+
+[[unc]]
+spec = "gpt-6.1-sol"
+family = "openai"
+line = "gpt-6"
+generation = "6.1-sol"
+context = 1050000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.0
+matrix_cost = 0.0
+tiers = ["all"]
+note = "found by probing"
+
+[[unc]]
+spec = "gpt-5.6-luna"
+family = "openai"
+line = "gpt-5.6"
+generation = "5.6-luna"
+context = 1050000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.0
+matrix_cost = 0.0
+tiers = []
+note = "frozen results exist"
+
+[[unc]]
+spec = "gpt-5.6-terra"
+family = "openai"
+line = "gpt-5.6"
+generation = "5.6-terra"
+context = 1050000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.0
+matrix_cost = 0.0
+tiers = []
+note = "frozen results exist"
+
+# --- OpenRouter models with tool calling (one OPENROUTER_API_KEY) ----------
+
+[[model]]
+spec = "openrouter/aion-labs/aion-2.0"
+family = "aion-labs"
+line = "aion-2.0"
+generation = ""
+context = 131072
+price_in = 0.8
+price_out = 1.6
+dev_cost = 0.40
+matrix_cost = 1.19
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/aion-labs/aion-3.0"
+family = "aion-labs"
+line = "aion-3.0"
+generation = ""
+context = 131072
+price_in = 3.0
+price_out = 6.0
+dev_cost = 1.48
+matrix_cost = 4.45
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/aion-labs/aion-3.0-mini"
+family = "aion-labs"
+line = "aion-3.0-mini"
+generation = ""
+context = 131072
+price_in = 0.7
+price_out = 1.4
+dev_cost = 0.35
+matrix_cost = 1.04
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/aion-labs/aion-3.5"
+family = "aion-labs"
+line = "aion-3.5"
+generation = ""
+context = 262144
+price_in = 3.0
+price_out = 6.0
+dev_cost = 1.48
+matrix_cost = 4.45
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/aion-labs/aion-3.5-mini"
+family = "aion-labs"
+line = "aion-3.5-mini"
+generation = ""
+context = 262144
+price_in = 0.7
+price_out = 1.4
+dev_cost = 0.35
+matrix_cost = 1.04
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/amazon/ergo-1.0"
+family = "amazon"
+line = "ergo-1.0"
+generation = ""
+context = 1048576
+price_in = 1.0
+price_out = 3.0
+dev_cost = 0.55
+matrix_cost = 1.65
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/amazon/nova-2-lite-v1"
+family = "amazon"
+line = "nova-2-lite-v1"
+generation = ""
+context = 1000000
+price_in = 0.3
+price_out = 2.5
+dev_cost = 0.25
+matrix_cost = 0.75
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/amazon/nova-lite-v1"
+family = "amazon"
+line = "nova-lite-v1"
+generation = ""
+context = 300000
+price_in = 0.06
+price_out = 0.24
+dev_cost = 0.04
+matrix_cost = 0.11
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/amazon/nova-micro-v1"
+family = "amazon"
+line = "nova-micro-v1"
+generation = ""
+context = 128000
+price_in = 0.035
+price_out = 0.14
+dev_cost = 0.02
+matrix_cost = 0.06
+tiers = ["smoke", "all"]
+
+[[model]]
+spec = "openrouter/amazon/nova-premier-v1"
+family = "amazon"
+line = "nova-premier-v1"
+generation = ""
+context = 1000000
+price_in = 2.5
+price_out = 12.5
+dev_cost = 1.64
+matrix_cost = 4.91
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/amazon/nova-pro-v1"
+family = "amazon"
+line = "nova-pro-v1"
+generation = ""
+context = 300000
+price_in = 0.8
+price_out = 3.2
+dev_cost = 0.48
+matrix_cost = 1.44
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-fable-5"
+family = "anthropic"
+line = "fable"
+generation = "5"
+context = 1000000
+price_in = 10.0
+price_out = 50.0
+dev_cost = 6.55
+matrix_cost = 19.66
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-fable-5.1"
+family = "anthropic"
+line = "fable"
+generation = "5.1"
+context = 1000000
+price_in = 10.0
+price_out = 50.0
+dev_cost = 6.55
+matrix_cost = 19.66
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-fable-5.2"
+family = "anthropic"
+line = "fable"
+generation = "5.2"
+context = 1000000
+price_in = 8.0
+price_out = 40.0
+dev_cost = 5.24
+matrix_cost = 15.73
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-haiku-4.5"
+family = "anthropic"
+line = "haiku"
+generation = "4.5"
+context = 200000
+price_in = 1.0
+price_out = 5.0
+dev_cost = 0.66
+matrix_cost = 1.97
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-haiku-5.5"
+family = "anthropic"
+line = "haiku"
+generation = "5.5"
+context = 1000000
+price_in = 0.1
+price_out = 0.5
+dev_cost = 0.07
+matrix_cost = 0.20
+tiers = ["smoke", "paper", "all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-opus-4.1"
+family = "anthropic"
+line = "opus"
+generation = "4.1"
+context = 200000
+price_in = 15.0
+price_out = 75.0
+dev_cost = 9.83
+matrix_cost = 29.49
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-opus-4.5"
+family = "anthropic"
+line = "opus"
+generation = "4.5"
+context = 200000
+price_in = 5.0
+price_out = 25.0
+dev_cost = 3.28
+matrix_cost = 9.83
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-opus-4.6"
+family = "anthropic"
+line = "opus"
+generation = "4.6"
+context = 1000000
+price_in = 5.0
+price_out = 25.0
+dev_cost = 3.28
+matrix_cost = 9.83
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-opus-4.7"
+family = "anthropic"
+line = "opus"
+generation = "4.7"
+context = 1000000
+price_in = 5.0
+price_out = 25.0
+dev_cost = 3.28
+matrix_cost = 9.83
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-opus-4.8"
+family = "anthropic"
+line = "opus"
+generation = "4.8"
+context = 1000000
+price_in = 5.0
+price_out = 25.0
+dev_cost = 3.28
+matrix_cost = 9.83
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-opus-5"
+family = "anthropic"
+line = "opus"
+generation = "5"
+context = 1000000
+price_in = 5.0
+price_out = 25.0
+dev_cost = 3.28
+matrix_cost = 9.83
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-opus-5.5"
+family = "anthropic"
+line = "opus"
+generation = "5.5"
+context = 1000000
+price_in = 4.0
+price_out = 20.0
+dev_cost = 2.62
+matrix_cost = 7.86
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-sonnet-4.5"
+family = "anthropic"
+line = "sonnet"
+generation = "4.5"
+context = 1000000
+price_in = 3.0
+price_out = 15.0
+dev_cost = 1.97
+matrix_cost = 5.90
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-sonnet-4.6"
+family = "anthropic"
+line = "sonnet"
+generation = "4.6"
+context = 1000000
+price_in = 3.0
+price_out = 15.0
+dev_cost = 1.97
+matrix_cost = 5.90
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-sonnet-5"
+family = "anthropic"
+line = "sonnet"
+generation = "5"
+context = 1000000
+price_in = 2.0
+price_out = 10.0
+dev_cost = 1.31
+matrix_cost = 3.93
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/anthropic/claude-sonnet-5.5"
+family = "anthropic"
+line = "sonnet"
+generation = "5.5"
+context = 1000000
+price_in = 2.0
+price_out = 10.0
+dev_cost = 1.31
+matrix_cost = 3.93
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/baidu/ernie-5.5-flash-preview:free"
+family = "baidu"
+line = "ernie-5.5-flash-preview"
+generation = ""
+context = 1024000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/baidu/ernie-light-dt-1.0-intl"
+family = "baidu"
+line = "ernie-light-dt-1.0-intl"
+generation = ""
+context = 1024000
+price_in = 1.13
+price_out = 3.94
+dev_cost = 0.65
+matrix_cost = 1.95
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/bytedance-seed/seed-2-1-turbo"
+family = "bytedance-seed"
+line = "seed-2-1-turbo"
+generation = ""
+context = 262144
+price_in = 0.5
+price_out = 2.5
+dev_cost = 0.33
+matrix_cost = 0.98
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/bytedance-seed/seed-2.0-lite"
+family = "bytedance-seed"
+line = "seed-2.0-lite"
+generation = ""
+context = 262144
+price_in = 0.25
+price_out = 2.0
+dev_cost = 0.20
+matrix_cost = 0.61
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/bytedance-seed/seed-2.0-mini"
+family = "bytedance-seed"
+line = "seed-2.0-mini"
+generation = ""
+context = 262144
+price_in = 0.1
+price_out = 0.4
+dev_cost = 0.06
+matrix_cost = 0.18
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/cohere/command-a"
+family = "cohere"
+line = "command-a"
+generation = ""
+context = 256000
+price_in = 2.5
+price_out = 10.0
+dev_cost = 1.50
+matrix_cost = 4.51
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/cohere/command-a-plus"
+family = "cohere"
+line = "command-a-plus"
+generation = ""
+context = 192000
+price_in = 0.3
+price_out = 1.5
+dev_cost = 0.20
+matrix_cost = 0.59
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/cohere/command-r-08-2024"
+family = "cohere"
+line = "command-r-08-2024"
+generation = ""
+context = 128000
+price_in = 0.15
+price_out = 0.6
+dev_cost = 0.09
+matrix_cost = 0.27
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/cohere/command-r-plus-08-2024"
+family = "cohere"
+line = "command-r-plus-08-2024"
+generation = ""
+context = 128000
+price_in = 2.5
+price_out = 10.0
+dev_cost = 1.50
+matrix_cost = 4.51
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/cohere/command-r7b-12-2024"
+family = "cohere"
+line = "command-r7b-12-2024"
+generation = ""
+context = 128000
+price_in = 0.0375
+price_out = 0.15
+dev_cost = 0.02
+matrix_cost = 0.07
+tiers = ["smoke", "paper", "all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-chat"
+family = "deepseek"
+line = "deepseek"
+generation = ""
+context = 163840
+price_in = 0.2574
+price_out = 1.0287
+dev_cost = 0.15
+matrix_cost = 0.46
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-r1-0528"
+family = "deepseek"
+line = "deepseek"
+generation = "r1"
+context = 163840
+price_in = 0.5
+price_out = 2.15
+dev_cost = 0.31
+matrix_cost = 0.93
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-chat-v3-0324"
+family = "deepseek"
+line = "deepseek"
+generation = "v3"
+context = 163840
+price_in = 0.25
+price_out = 1.0
+dev_cost = 0.15
+matrix_cost = 0.45
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-chat-v3.1"
+family = "deepseek"
+line = "deepseek"
+generation = "v3.1"
+context = 163840
+price_in = 0.25
+price_out = 0.95
+dev_cost = 0.15
+matrix_cost = 0.44
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-v3.1-terminus"
+family = "deepseek"
+line = "deepseek"
+generation = "v3.1"
+context = 163840
+price_in = 0.27
+price_out = 1.0
+dev_cost = 0.16
+matrix_cost = 0.47
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-v3.2"
+family = "deepseek"
+line = "deepseek"
+generation = "v3.2"
+context = 163840
+price_in = 0.26
+price_out = 0.38
+dev_cost = 0.12
+matrix_cost = 0.36
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-v3.2-exp"
+family = "deepseek"
+line = "deepseek"
+generation = "v3.2"
+context = 163840
+price_in = 0.27
+price_out = 0.41
+dev_cost = 0.13
+matrix_cost = 0.38
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-v4-flash"
+family = "deepseek"
+line = "deepseek"
+generation = "v4"
+context = 1048576
+price_in = 0.12
+price_out = 0.17
+dev_cost = 0.06
+matrix_cost = 0.17
+tiers = ["smoke", "paper", "all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-v4-flash-0731"
+family = "deepseek"
+line = "deepseek"
+generation = "v4"
+context = 1048576
+price_in = 0.13
+price_out = 0.23
+dev_cost = 0.06
+matrix_cost = 0.19
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-v4-flash-vision-exp"
+family = "deepseek"
+line = "deepseek"
+generation = "v4"
+context = 1048576
+price_in = 0.2156
+price_out = 0.6468
+dev_cost = 0.12
+matrix_cost = 0.35
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-v4-pro"
+family = "deepseek"
+line = "deepseek"
+generation = "v4"
+context = 1048576
+price_in = 0.7133
+price_out = 1.5181
+dev_cost = 0.36
+matrix_cost = 1.07
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-v4-pro-0813"
+family = "deepseek"
+line = "deepseek"
+generation = "v4"
+context = 1048576
+price_in = 0.275
+price_out = 4.3
+dev_cost = 0.34
+matrix_cost = 1.01
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-v4.1-flash"
+family = "deepseek"
+line = "deepseek"
+generation = "v4.1"
+context = 1048576
+price_in = 0.051
+price_out = 0.48
+dev_cost = 0.05
+matrix_cost = 0.14
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/deepseek/deepseek-v4.1-flash-1017"
+family = "deepseek"
+line = "deepseek"
+generation = "v4.1"
+context = 1048576
+price_in = 0.02
+price_out = 0.2
+dev_cost = 0.02
+matrix_cost = 0.06
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/elorian/glimpse"
+family = "elorian"
+line = "glimpse"
+generation = ""
+context = 262144
+price_in = 0.6
+price_out = 3.0
+dev_cost = 0.39
+matrix_cost = 1.18
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/fireworks/ember-1"
+family = "fireworks"
+line = "ember-1"
+generation = ""
+context = 1048576
+price_in = 3.0
+price_out = 15.0
+dev_cost = 1.97
+matrix_cost = 5.90
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-4.5"
+family = "glm"
+line = "glm-4.5"
+generation = ""
+context = 131072
+price_in = 0.6
+price_out = 2.2
+dev_cost = 0.35
+matrix_cost = 1.05
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-4.5-air"
+family = "glm"
+line = "glm-4.5-air"
+generation = ""
+context = 131072
+price_in = 0.2
+price_out = 1.1
+dev_cost = 0.14
+matrix_cost = 0.41
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-4.5v"
+family = "glm"
+line = "glm-4.5v"
+generation = ""
+context = 65536
+price_in = 0.6
+price_out = 1.8
+dev_cost = 0.33
+matrix_cost = 0.99
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-4.6"
+family = "glm"
+line = "glm-4.6"
+generation = ""
+context = 202752
+price_in = 0.5
+price_out = 2.0
+dev_cost = 0.30
+matrix_cost = 0.90
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-4.6v"
+family = "glm"
+line = "glm-4.6v"
+generation = ""
+context = 131072
+price_in = 0.3
+price_out = 0.9
+dev_cost = 0.16
+matrix_cost = 0.49
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-4.7"
+family = "glm"
+line = "glm-4.7"
+generation = ""
+context = 202752
+price_in = 0.4
+price_out = 1.75
+dev_cost = 0.25
+matrix_cost = 0.75
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-4.7-flash"
+family = "glm"
+line = "glm-4.7-flash"
+generation = ""
+context = 131072
+price_in = 0.0605
+price_out = 0.4
+dev_cost = 0.04
+matrix_cost = 0.13
+tiers = ["smoke", "paper", "all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5"
+family = "glm"
+line = "glm-5"
+generation = ""
+context = 204800
+price_in = 1.0
+price_out = 3.2
+dev_cost = 0.56
+matrix_cost = 1.68
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5-turbo"
+family = "glm"
+line = "glm-5-turbo"
+generation = ""
+context = 202752
+price_in = 1.2
+price_out = 4.0
+dev_cost = 0.68
+matrix_cost = 2.04
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5.1"
+family = "glm"
+line = "glm-5.1"
+generation = ""
+context = 204800
+price_in = 1.4
+price_out = 4.4
+dev_cost = 0.78
+matrix_cost = 2.34
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5.2"
+family = "glm"
+line = "glm-5.2"
+generation = ""
+context = 1048576
+price_in = 0.007
+price_out = 5.8
+dev_cost = 0.31
+matrix_cost = 0.94
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5.3"
+family = "glm"
+line = "glm-5.3"
+generation = ""
+context = 1048576
+price_in = 0.0697
+price_out = 1.4
+dev_cost = 0.10
+matrix_cost = 0.31
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5.3-flash"
+family = "glm"
+line = "glm-5.3-flash"
+generation = ""
+context = 1048576
+price_in = 0.15
+price_out = 0.5
+dev_cost = 0.08
+matrix_cost = 0.25
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5.3-flashx"
+family = "glm"
+line = "glm-5.3-flashx"
+generation = ""
+context = 1048576
+price_in = 0.37
+price_out = 1.25
+dev_cost = 0.21
+matrix_cost = 0.63
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5.3-flashx-legal"
+family = "glm"
+line = "glm-5.3-flashx-legal"
+generation = ""
+context = 1048576
+price_in = 0.37
+price_out = 1.25
+dev_cost = 0.21
+matrix_cost = 0.63
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5.3-prime"
+family = "glm"
+line = "glm-5.3-prime"
+generation = ""
+context = 1000000
+price_in = 1.68
+price_out = 5.28
+dev_cost = 0.93
+matrix_cost = 2.80
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5.4"
+family = "glm"
+line = "glm-5.4"
+generation = ""
+context = 1048576
+price_in = 1.4
+price_out = 4.4
+dev_cost = 0.78
+matrix_cost = 2.34
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/z-ai/glm-5v-turbo"
+family = "glm"
+line = "glm-5v-turbo"
+generation = ""
+context = 202752
+price_in = 1.2
+price_out = 4.0
+dev_cost = 0.68
+matrix_cost = 2.04
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-2.5-flash-lite"
+family = "google"
+line = "gemini"
+generation = "2.5"
+context = 1048576
+price_in = 0.1
+price_out = 0.4
+dev_cost = 0.06
+matrix_cost = 0.18
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-2.5-pro-preview"
+family = "google"
+line = "gemini"
+generation = "2.5"
+context = 1048576
+price_in = 1.25
+price_out = 10.0
+dev_cost = 1.02
+matrix_cost = 3.06
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-3-flash-preview"
+family = "google"
+line = "gemini"
+generation = "3"
+context = 1048576
+price_in = 0.5
+price_out = 3.0
+dev_cost = 0.35
+matrix_cost = 1.06
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-3.1-flash-lite"
+family = "google"
+line = "gemini"
+generation = "3.1"
+context = 1048576
+price_in = 0.25
+price_out = 1.5
+dev_cost = 0.18
+matrix_cost = 0.53
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-3.1-flash-lite-preview"
+family = "google"
+line = "gemini"
+generation = "3.1"
+context = 1048576
+price_in = 0.25
+price_out = 1.5
+dev_cost = 0.18
+matrix_cost = 0.53
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-3.1-pro-preview"
+family = "google"
+line = "gemini"
+generation = "3.1"
+context = 1048576
+price_in = 2.0
+price_out = 12.0
+dev_cost = 1.42
+matrix_cost = 4.25
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-3.1-pro-preview-customtools"
+family = "google"
+line = "gemini"
+generation = "3.1"
+context = 1048576
+price_in = 2.0
+price_out = 12.0
+dev_cost = 1.42
+matrix_cost = 4.25
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-3.5-flash"
+family = "google"
+line = "gemini"
+generation = "3.5"
+context = 1048576
+price_in = 1.5
+price_out = 9.0
+dev_cost = 1.06
+matrix_cost = 3.19
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-3.5-flash-lite"
+family = "google"
+line = "gemini"
+generation = "3.5"
+context = 1048576
+price_in = 0.3
+price_out = 2.5
+dev_cost = 0.25
+matrix_cost = 0.75
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/google/gemini-3.6-flash"
+family = "google"
+line = "gemini"
+generation = "3.6"
+context = 1048576
+price_in = 0.75
+price_out = 3.75
+dev_cost = 0.49
+matrix_cost = 1.47
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-3.7-flash"
+family = "google"
+line = "gemini"
+generation = "3.7"
+context = 1048576
+price_in = 0.75
+price_out = 3.75
+dev_cost = 0.49
+matrix_cost = 1.47
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-3.8-flash"
+family = "google"
+line = "gemini"
+generation = "3.8"
+context = 1048576
+price_in = 0.825
+price_out = 4.125
+dev_cost = 0.54
+matrix_cost = 1.62
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-4-argon"
+family = "google"
+line = "gemini"
+generation = "4"
+context = 1048576
+price_in = 4.0
+price_out = 20.0
+dev_cost = 2.62
+matrix_cost = 7.86
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-4-carbon"
+family = "google"
+line = "gemini"
+generation = "4"
+context = 1048576
+price_in = 4.0
+price_out = 20.0
+dev_cost = 2.62
+matrix_cost = 7.86
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-4-hydrogen"
+family = "google"
+line = "gemini"
+generation = "4"
+context = 1048576
+price_in = 1.5
+price_out = 7.5
+dev_cost = 0.98
+matrix_cost = 2.95
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemini-4-neon"
+family = "google"
+line = "gemini"
+generation = "4"
+context = 1048576
+price_in = 3.0
+price_out = 15.0
+dev_cost = 1.97
+matrix_cost = 5.90
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemma-3-12b-it"
+family = "google"
+line = "gemma"
+generation = "3"
+context = 131072
+price_in = 0.05
+price_out = 0.15
+dev_cost = 0.03
+matrix_cost = 0.08
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/google/gemma-3-27b-it"
+family = "google"
+line = "gemma"
+generation = "3"
+context = 131072
+price_in = 0.08
+price_out = 0.45
+dev_cost = 0.06
+matrix_cost = 0.17
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemma-4-26b-a4b-it"
+family = "google"
+line = "gemma"
+generation = "4"
+context = 262144
+price_in = 0.0765
+price_out = 0.255
+dev_cost = 0.04
+matrix_cost = 0.13
+tiers = ["smoke", "all"]
+
+[[model]]
+spec = "openrouter/google/gemma-4-26b-a4b-it:free"
+family = "google"
+line = "gemma"
+generation = "4"
+context = 262144
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/google/gemma-4-31b-it"
+family = "google"
+line = "gemma"
+generation = "4"
+context = 262144
+price_in = 0.2
+price_out = 0.4
+dev_cost = 0.10
+matrix_cost = 0.30
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/google/gemma-4-31b-it:free"
+family = "google"
+line = "gemma"
+generation = "4"
+context = 262144
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/x-ai/grok-4.20"
+family = "grok"
+line = "grok"
+generation = "4.20"
+context = 2000000
+price_in = 1.25
+price_out = 2.5
+dev_cost = 0.62
+matrix_cost = 1.86
+tiers = ["smoke", "paper", "all"]
+
+[[model]]
+spec = "openrouter/x-ai/grok-4.3"
+family = "grok"
+line = "grok"
+generation = "4.3"
+context = 1000000
+price_in = 1.25
+price_out = 2.5
+dev_cost = 0.62
+matrix_cost = 1.86
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/x-ai/grok-4.5"
+family = "grok"
+line = "grok"
+generation = "4.5"
+context = 500000
+price_in = 2.0
+price_out = 6.0
+dev_cost = 1.10
+matrix_cost = 3.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/x-ai/grok-4.6"
+family = "grok"
+line = "grok"
+generation = "4.6"
+context = 500000
+price_in = 2.0
+price_out = 6.0
+dev_cost = 1.10
+matrix_cost = 3.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/x-ai/grok-4.7"
+family = "grok"
+line = "grok"
+generation = "4.7"
+context = 500000
+price_in = 2.0
+price_out = 6.0
+dev_cost = 1.10
+matrix_cost = 3.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/ibm-granite/granite-4.2-8b"
+family = "ibm-granite"
+line = "granite-4.2-8b"
+generation = ""
+context = 131072
+price_in = 0.06
+price_out = 0.15
+dev_cost = 0.03
+matrix_cost = 0.09
+tiers = ["smoke", "all"]
+
+[[model]]
+spec = "openrouter/inclusionai/ling-3.0-flash"
+family = "inclusionai"
+line = "ling-3.0-flash"
+generation = ""
+context = 262144
+price_in = 0.021
+price_out = 0.063
+dev_cost = 0.01
+matrix_cost = 0.03
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/inclusionai/ling-3.0-flash-vl"
+family = "inclusionai"
+line = "ling-3.0-flash-vl"
+generation = ""
+context = 131072
+price_in = 0.06
+price_out = 0.18
+dev_cost = 0.03
+matrix_cost = 0.10
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/inclusionai/ling-3.1-flash"
+family = "inclusionai"
+line = "ling-3.1-flash"
+generation = ""
+context = 1048576
+price_in = 0.075
+price_out = 0.225
+dev_cost = 0.04
+matrix_cost = 0.12
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/inclusionai/ling-3.2-air"
+family = "inclusionai"
+line = "ling-3.2-air"
+generation = ""
+context = 262144
+price_in = 0.5
+price_out = 1.0
+dev_cost = 0.25
+matrix_cost = 0.74
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/inclusionai/lingsante-3.1-air-vl"
+family = "inclusionai"
+line = "lingsante-3.1-air-vl"
+generation = ""
+context = 131072
+price_in = 0.06
+price_out = 0.18
+dev_cost = 0.03
+matrix_cost = 0.10
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/moonshotai/kimi-k2-0905"
+family = "kimi"
+line = "kimi-k2-0905"
+generation = ""
+context = 262144
+price_in = 0.6
+price_out = 2.5
+dev_cost = 0.37
+matrix_cost = 1.10
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/moonshotai/kimi-k2.5"
+family = "kimi"
+line = "kimi-k2.5"
+generation = ""
+context = 262144
+price_in = 0.6
+price_out = 3.0
+dev_cost = 0.39
+matrix_cost = 1.18
+tiers = ["smoke", "paper", "all"]
+
+[[model]]
+spec = "openrouter/moonshotai/kimi-k2.6"
+family = "kimi"
+line = "kimi-k2.6"
+generation = ""
+context = 262144
+price_in = 0.65
+price_out = 3.41
+dev_cost = 0.43
+matrix_cost = 1.30
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/moonshotai/kimi-k2.7-code"
+family = "kimi"
+line = "kimi-k2.7-code"
+generation = ""
+context = 262144
+price_in = 0.63
+price_out = 3.5
+dev_cost = 0.43
+matrix_cost = 1.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/moonshotai/kimi-k3"
+family = "kimi"
+line = "kimi-k3"
+generation = ""
+context = 1048576
+price_in = 0.192
+price_out = 16.0
+dev_cost = 0.93
+matrix_cost = 2.79
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/moonshotai/kimi-k3.1-pro"
+family = "kimi"
+line = "kimi-k3.1-pro"
+generation = ""
+context = 1048576
+price_in = 0.253
+price_out = 8.8
+dev_cost = 0.57
+matrix_cost = 1.71
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/kt/midm-k-3.0-pro"
+family = "kt"
+line = "midm-k-3.0-pro"
+generation = ""
+context = 261795
+price_in = 0.2
+price_out = 0.8
+dev_cost = 0.12
+matrix_cost = 0.36
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/liquid/lfm-2.5-24b-a2b"
+family = "liquid"
+line = "lfm-2.5-24b-a2b"
+generation = ""
+context = 128000
+price_in = 0.05
+price_out = 0.7
+dev_cost = 0.06
+matrix_cost = 0.17
+tiers = ["smoke", "all"]
+
+[[model]]
+spec = "openrouter/liquid/lfm-3-1.7b"
+family = "liquid"
+line = "lfm-3-1.7b"
+generation = ""
+context = 262144
+price_in = 0.08
+price_out = 0.2
+dev_cost = 0.04
+matrix_cost = 0.13
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/liquid/lfm-3-1.7b:free"
+family = "liquid"
+line = "lfm-3-1.7b"
+generation = ""
+context = 262144
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta-llama/llama-3.1-70b-instruct"
+family = "meta"
+line = "llama"
+generation = "3.1"
+context = 131072
+price_in = 0.72
+price_out = 0.72
+dev_cost = 0.32
+matrix_cost = 0.95
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta-llama/llama-3.1-8b-instruct"
+family = "meta"
+line = "llama"
+generation = "3.1"
+context = 131072
+price_in = 0.05
+price_out = 0.08
+dev_cost = 0.02
+matrix_cost = 0.07
+tiers = ["smoke", "paper", "all"]
+
+[[model]]
+spec = "openrouter/meta-llama/llama-3.3-70b-instruct"
+family = "meta"
+line = "llama"
+generation = "3.3"
+context = 131072
+price_in = 0.59
+price_out = 0.79
+dev_cost = 0.27
+matrix_cost = 0.81
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/meta-llama/llama-4-maverick"
+family = "meta"
+line = "llama"
+generation = "4"
+context = 524288
+price_in = 0.35
+price_out = 1.0
+dev_cost = 0.19
+matrix_cost = 0.57
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/meta-llama/llama-4-scout"
+family = "meta"
+line = "llama"
+generation = "4"
+context = 1310720
+price_in = 0.1
+price_out = 0.3
+dev_cost = 0.05
+matrix_cost = 0.16
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta/muse-ember"
+family = "meta"
+line = "muse"
+generation = ""
+context = 1048576
+price_in = 0.1
+price_out = 0.5
+dev_cost = 0.07
+matrix_cost = 0.20
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta/muse-glimmer-30b"
+family = "meta"
+line = "muse"
+generation = ""
+context = 131072
+price_in = 0.25
+price_out = 1.1
+dev_cost = 0.16
+matrix_cost = 0.47
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta/muse-spark-1.1"
+family = "meta"
+line = "muse"
+generation = ""
+context = 1048576
+price_in = 1.25
+price_out = 4.25
+dev_cost = 0.71
+matrix_cost = 2.14
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta/muse-spark-1.2"
+family = "meta"
+line = "muse"
+generation = ""
+context = 1048576
+price_in = 1.25
+price_out = 4.25
+dev_cost = 0.71
+matrix_cost = 2.14
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta/muse-spark-1.2-contributor"
+family = "meta"
+line = "muse"
+generation = ""
+context = 1048576
+price_in = 0.1
+price_out = 0.2
+dev_cost = 0.05
+matrix_cost = 0.15
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta/muse-spark-1.3"
+family = "meta"
+line = "muse"
+generation = ""
+context = 1048576
+price_in = 1.25
+price_out = 4.25
+dev_cost = 0.71
+matrix_cost = 2.14
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta/muse-spark-1.3-contributor"
+family = "meta"
+line = "muse"
+generation = ""
+context = 1048576
+price_in = 0.1
+price_out = 0.2
+dev_cost = 0.05
+matrix_cost = 0.15
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta/muse-spark-open"
+family = "meta"
+line = "muse"
+generation = ""
+context = 1048576
+price_in = 1.25
+price_out = 4.25
+dev_cost = 0.71
+matrix_cost = 2.14
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/meta/muse-wonder"
+family = "meta"
+line = "muse"
+generation = ""
+context = 1048576
+price_in = 4.0
+price_out = 20.0
+dev_cost = 2.62
+matrix_cost = 7.86
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/minimax/minimax-m2.5"
+family = "minimax"
+line = "minimax-m2.5"
+generation = ""
+context = 65536
+price_in = 0.3
+price_out = 1.2
+dev_cost = 0.18
+matrix_cost = 0.54
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/minimax/minimax-m2.7"
+family = "minimax"
+line = "minimax-m2.7"
+generation = ""
+context = 196608
+price_in = 0.6
+price_out = 1.8
+dev_cost = 0.33
+matrix_cost = 0.99
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/minimax/minimax-m3"
+family = "minimax"
+line = "minimax-m3"
+generation = ""
+context = 1048576
+price_in = 0.3
+price_out = 1.2
+dev_cost = 0.18
+matrix_cost = 0.54
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/minimax/minimax-m3.1-flash"
+family = "minimax"
+line = "minimax-m3.1-flash"
+generation = ""
+context = 1048576
+price_in = 0.075
+price_out = 0.3
+dev_cost = 0.05
+matrix_cost = 0.14
+tiers = ["smoke", "all"]
+
+[[model]]
+spec = "openrouter/mistralai/codestral-2508"
+family = "mistral"
+line = "codestral-2508"
+generation = ""
+context = 256000
+price_in = 0.3
+price_out = 0.9
+dev_cost = 0.16
+matrix_cost = 0.49
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/devstral-2512"
+family = "mistral"
+line = "devstral-2512"
+generation = ""
+context = 262144
+price_in = 0.4
+price_out = 2.0
+dev_cost = 0.26
+matrix_cost = 0.79
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/ministral-14b-2512"
+family = "mistral"
+line = "ministral-14b-2512"
+generation = ""
+context = 262144
+price_in = 0.2
+price_out = 0.2
+dev_cost = 0.09
+matrix_cost = 0.26
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/ministral-3b-2512"
+family = "mistral"
+line = "ministral-3b-2512"
+generation = ""
+context = 131072
+price_in = 0.1
+price_out = 0.1
+dev_cost = 0.04
+matrix_cost = 0.13
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/ministral-8b-2512"
+family = "mistral"
+line = "ministral-8b-2512"
+generation = ""
+context = 262144
+price_in = 0.15
+price_out = 0.15
+dev_cost = 0.07
+matrix_cost = 0.20
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/mistralai/mistral-large"
+family = "mistral"
+line = "mistral-large"
+generation = ""
+context = 128000
+price_in = 2.0
+price_out = 6.0
+dev_cost = 1.10
+matrix_cost = 3.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/mistral-large-2407"
+family = "mistral"
+line = "mistral-large-2407"
+generation = ""
+context = 131072
+price_in = 2.0
+price_out = 6.0
+dev_cost = 1.10
+matrix_cost = 3.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/mistral-large-2512"
+family = "mistral"
+line = "mistral-large-2512"
+generation = ""
+context = 262144
+price_in = 0.5
+price_out = 1.5
+dev_cost = 0.27
+matrix_cost = 0.82
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/mistralai/mistral-large-4-0"
+family = "mistral"
+line = "mistral-large-4-0"
+generation = ""
+context = 1048576
+price_in = 0.7
+price_out = 2.1
+dev_cost = 0.38
+matrix_cost = 1.15
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/mistral-medium-3-5"
+family = "mistral"
+line = "mistral-medium-3-5"
+generation = ""
+context = 262144
+price_in = 1.5
+price_out = 7.5
+dev_cost = 0.98
+matrix_cost = 2.95
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/mistral-nemo"
+family = "mistral"
+line = "mistral-nemo"
+generation = ""
+context = 131072
+price_in = 0.029
+price_out = 0.03
+dev_cost = 0.01
+matrix_cost = 0.04
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/mistral-saba"
+family = "mistral"
+line = "mistral-saba"
+generation = ""
+context = 32768
+price_in = 0.2
+price_out = 0.6
+dev_cost = 0.11
+matrix_cost = 0.33
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/mistral-small-2603"
+family = "mistral"
+line = "mistral-small-2603"
+generation = ""
+context = 262144
+price_in = 0.15
+price_out = 0.6
+dev_cost = 0.09
+matrix_cost = 0.27
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/mistral-small-3.1-24b-instruct"
+family = "mistral"
+line = "mistral-small-3.1-24b-instruct"
+generation = ""
+context = 128000
+price_in = 0.351
+price_out = 0.555
+dev_cost = 0.17
+matrix_cost = 0.50
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/mistral-small-3.2-24b-instruct"
+family = "mistral"
+line = "mistral-small-3.2-24b-instruct"
+generation = ""
+context = 256000
+price_in = 0.075
+price_out = 0.2
+dev_cost = 0.04
+matrix_cost = 0.12
+tiers = ["smoke", "paper", "all"]
+
+[[model]]
+spec = "openrouter/mistralai/mixtral-8x22b-instruct"
+family = "mistral"
+line = "mixtral-8x22b-instruct"
+generation = ""
+context = 65536
+price_in = 2.0
+price_out = 6.0
+dev_cost = 1.10
+matrix_cost = 3.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/mistralai/voxtral-small-24b-2507"
+family = "mistral"
+line = "voxtral-small-24b-2507"
+generation = ""
+context = 32768
+price_in = 0.1
+price_out = 0.3
+dev_cost = 0.05
+matrix_cost = 0.16
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/motif-technologies/motif-3"
+family = "motif-technologies"
+line = "motif-3"
+generation = ""
+context = 262144
+price_in = 0.3
+price_out = 1.2
+dev_cost = 0.18
+matrix_cost = 0.54
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/nvidia/nemotron-3-nano-30b-a3b"
+family = "nvidia"
+line = "nemotron-3-nano-30b-a3b"
+generation = ""
+context = 262144
+price_in = 0.06
+price_out = 0.24
+dev_cost = 0.04
+matrix_cost = 0.11
+tiers = ["smoke", "all"]
+
+[[model]]
+spec = "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+family = "nvidia"
+line = "nemotron-3-nano-omni-30b-a3b-reasoning"
+generation = ""
+context = 256000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/nvidia/nemotron-3-super-120b-a12b"
+family = "nvidia"
+line = "nemotron-3-super-120b-a12b"
+generation = ""
+context = 262144
+price_in = 0.075
+price_out = 0.4
+dev_cost = 0.05
+matrix_cost = 0.15
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/nvidia/nemotron-3-ultra-550b-a55b"
+family = "nvidia"
+line = "nemotron-3-ultra-550b-a55b"
+generation = ""
+context = 262144
+price_in = 0.5
+price_out = 2.15
+dev_cost = 0.31
+matrix_cost = 0.93
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+family = "nvidia"
+line = "nemotron-3-ultra-550b-a55b"
+generation = ""
+context = 1000000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/nvidia/nemotron-3.5-lightning"
+family = "nvidia"
+line = "nemotron-3.5-lightning"
+generation = ""
+context = 1048576
+price_in = 0.05
+price_out = 0.16
+dev_cost = 0.03
+matrix_cost = 0.08
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/nvidia/nemotron-3.5-lightning:free"
+family = "nvidia"
+line = "nemotron-3.5-lightning"
+generation = ""
+context = 1000000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/nvidia/nemotron-3.5-super-vl"
+family = "nvidia"
+line = "nemotron-3.5-super-vl"
+generation = ""
+context = 1048576
+price_in = 0.15
+price_out = 0.47
+dev_cost = 0.08
+matrix_cost = 0.25
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/nvidia/nemotron-3.5-super-vl:free"
+family = "nvidia"
+line = "nemotron-3.5-super-vl"
+generation = ""
+context = 1000000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-3.5-turbo-16k"
+family = "openai"
+line = "gpt-3.5"
+generation = "3.5-turbo-16k"
+context = 16385
+price_in = 3.0
+price_out = 4.0
+dev_cost = 1.38
+matrix_cost = 4.13
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-4.1"
+family = "openai"
+line = "gpt-4.1"
+generation = "4.1"
+context = 1047576
+price_in = 2.0
+price_out = 8.0
+dev_cost = 1.20
+matrix_cost = 3.61
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-4.1-mini"
+family = "openai"
+line = "gpt-4.1"
+generation = "4.1-mini"
+context = 1047576
+price_in = 0.4
+price_out = 1.6
+dev_cost = 0.24
+matrix_cost = 0.72
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-4.1-nano"
+family = "openai"
+line = "gpt-4.1"
+generation = "4.1-nano"
+context = 1047576
+price_in = 0.1
+price_out = 0.4
+dev_cost = 0.06
+matrix_cost = 0.18
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-4o"
+family = "openai"
+line = "gpt-4o"
+generation = "4o"
+context = 128000
+price_in = 2.5
+price_out = 10.0
+dev_cost = 1.50
+matrix_cost = 4.51
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-4o-2024-05-13"
+family = "openai"
+line = "gpt-4o"
+generation = "4o-2024-05-13"
+context = 128000
+price_in = 5.0
+price_out = 15.0
+dev_cost = 2.74
+matrix_cost = 8.23
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-4o-2024-08-06"
+family = "openai"
+line = "gpt-4o"
+generation = "4o-2024-08-06"
+context = 128000
+price_in = 2.5
+price_out = 10.0
+dev_cost = 1.50
+matrix_cost = 4.51
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-4o-2024-11-20"
+family = "openai"
+line = "gpt-4o"
+generation = "4o-2024-11-20"
+context = 128000
+price_in = 2.5
+price_out = 10.0
+dev_cost = 1.50
+matrix_cost = 4.51
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-4o-mini"
+family = "openai"
+line = "gpt-4o"
+generation = "4o-mini"
+context = 128000
+price_in = 0.15
+price_out = 0.6
+dev_cost = 0.09
+matrix_cost = 0.27
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-4o-mini-2024-07-18"
+family = "openai"
+line = "gpt-4o"
+generation = "4o-mini-2024-07-18"
+context = 128000
+price_in = 0.15
+price_out = 0.6
+dev_cost = 0.09
+matrix_cost = 0.27
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5"
+family = "openai"
+line = "gpt-5"
+generation = "5"
+context = 400000
+price_in = 1.25
+price_out = 10.0
+dev_cost = 1.02
+matrix_cost = 3.06
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5-mini"
+family = "openai"
+line = "gpt-5"
+generation = "5-mini"
+context = 400000
+price_in = 0.25
+price_out = 2.0
+dev_cost = 0.20
+matrix_cost = 0.61
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5-nano"
+family = "openai"
+line = "gpt-5"
+generation = "5-nano"
+context = 400000
+price_in = 0.05
+price_out = 0.4
+dev_cost = 0.04
+matrix_cost = 0.12
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5-pro"
+family = "openai"
+line = "gpt-5"
+generation = "5-pro"
+context = 400000
+price_in = 15.0
+price_out = 120.0
+dev_cost = 12.24
+matrix_cost = 36.71
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.1"
+family = "openai"
+line = "gpt-5"
+generation = "5.1"
+context = 400000
+price_in = 1.25
+price_out = 10.0
+dev_cost = 1.02
+matrix_cost = 3.06
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.1-codex"
+family = "openai"
+line = "gpt-5"
+generation = "5.1-codex"
+context = 400000
+price_in = 1.25
+price_out = 10.0
+dev_cost = 1.02
+matrix_cost = 3.06
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.1-codex-max"
+family = "openai"
+line = "gpt-5"
+generation = "5.1-codex-max"
+context = 400000
+price_in = 1.25
+price_out = 10.0
+dev_cost = 1.02
+matrix_cost = 3.06
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.1-codex-mini"
+family = "openai"
+line = "gpt-5"
+generation = "5.1-codex-mini"
+context = 400000
+price_in = 0.25
+price_out = 2.0
+dev_cost = 0.20
+matrix_cost = 0.61
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.2"
+family = "openai"
+line = "gpt-5"
+generation = "5.2"
+context = 400000
+price_in = 1.75
+price_out = 14.0
+dev_cost = 1.43
+matrix_cost = 4.28
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.2-chat"
+family = "openai"
+line = "gpt-5"
+generation = "5.2-chat"
+context = 128000
+price_in = 1.75
+price_out = 14.0
+dev_cost = 1.43
+matrix_cost = 4.28
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.2-codex"
+family = "openai"
+line = "gpt-5"
+generation = "5.2-codex"
+context = 400000
+price_in = 1.75
+price_out = 14.0
+dev_cost = 1.43
+matrix_cost = 4.28
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.2-pro"
+family = "openai"
+line = "gpt-5"
+generation = "5.2-pro"
+context = 400000
+price_in = 21.0
+price_out = 168.0
+dev_cost = 17.13
+matrix_cost = 51.39
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.3-codex"
+family = "openai"
+line = "gpt-5"
+generation = "5.3-codex"
+context = 400000
+price_in = 1.75
+price_out = 14.0
+dev_cost = 1.43
+matrix_cost = 4.28
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.4"
+family = "openai"
+line = "gpt-5"
+generation = "5.4"
+context = 1050000
+price_in = 2.5
+price_out = 15.0
+dev_cost = 1.77
+matrix_cost = 5.32
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.4-mini"
+family = "openai"
+line = "gpt-5"
+generation = "5.4-mini"
+context = 400000
+price_in = 0.75
+price_out = 4.5
+dev_cost = 0.53
+matrix_cost = 1.59
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.4-nano"
+family = "openai"
+line = "gpt-5"
+generation = "5.4-nano"
+context = 400000
+price_in = 0.2
+price_out = 1.25
+dev_cost = 0.14
+matrix_cost = 0.43
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.4-pro"
+family = "openai"
+line = "gpt-5"
+generation = "5.4-pro"
+context = 1050000
+price_in = 30.0
+price_out = 180.0
+dev_cost = 21.26
+matrix_cost = 63.79
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.5"
+family = "openai"
+line = "gpt-5"
+generation = "5.5"
+context = 1050000
+price_in = 5.0
+price_out = 30.0
+dev_cost = 3.54
+matrix_cost = 10.63
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.5-pro"
+family = "openai"
+line = "gpt-5"
+generation = "5.5-pro"
+context = 1050000
+price_in = 30.0
+price_out = 180.0
+dev_cost = 21.26
+matrix_cost = 63.79
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.6-luna"
+family = "openai"
+line = "gpt-5"
+generation = "5.6-luna"
+context = 1050000
+price_in = 0.2
+price_out = 1.2
+dev_cost = 0.14
+matrix_cost = 0.43
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.6-luna-pro"
+family = "openai"
+line = "gpt-5"
+generation = "5.6-luna-pro"
+context = 1050000
+price_in = 0.2
+price_out = 1.2
+dev_cost = 0.14
+matrix_cost = 0.43
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.6-sol"
+family = "openai"
+line = "gpt-5"
+generation = "5.6-sol"
+context = 1050000
+price_in = 5.0
+price_out = 30.0
+dev_cost = 3.54
+matrix_cost = 10.63
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.6-sol-pro"
+family = "openai"
+line = "gpt-5"
+generation = "5.6-sol-pro"
+context = 1050000
+price_in = 5.0
+price_out = 30.0
+dev_cost = 3.54
+matrix_cost = 10.63
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.6-terra"
+family = "openai"
+line = "gpt-5"
+generation = "5.6-terra"
+context = 1050000
+price_in = 2.0
+price_out = 12.0
+dev_cost = 1.42
+matrix_cost = 4.25
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-5.6-terra-pro"
+family = "openai"
+line = "gpt-5"
+generation = "5.6-terra-pro"
+context = 1050000
+price_in = 2.0
+price_out = 12.0
+dev_cost = 1.42
+matrix_cost = 4.25
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6-astra"
+family = "openai"
+line = "gpt-6"
+generation = "6-astra"
+context = 1050000
+price_in = 10.0
+price_out = 50.0
+dev_cost = 6.55
+matrix_cost = 19.66
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6-astra-pro"
+family = "openai"
+line = "gpt-6"
+generation = "6-astra-pro"
+context = 1050000
+price_in = 10.0
+price_out = 50.0
+dev_cost = 6.55
+matrix_cost = 19.66
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6-luna"
+family = "openai"
+line = "gpt-6"
+generation = "6-luna"
+context = 1050000
+price_in = 0.1
+price_out = 0.5
+dev_cost = 0.07
+matrix_cost = 0.20
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6-luna-pro"
+family = "openai"
+line = "gpt-6"
+generation = "6-luna-pro"
+context = 1050000
+price_in = 0.1
+price_out = 0.5
+dev_cost = 0.07
+matrix_cost = 0.20
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6-sol"
+family = "openai"
+line = "gpt-6"
+generation = "6-sol"
+context = 1050000
+price_in = 2.0
+price_out = 10.0
+dev_cost = 1.31
+matrix_cost = 3.93
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6-sol-pro"
+family = "openai"
+line = "gpt-6"
+generation = "6-sol-pro"
+context = 1050000
+price_in = 2.0
+price_out = 10.0
+dev_cost = 1.31
+matrix_cost = 3.93
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6.1-sol"
+family = "openai"
+line = "gpt-6"
+generation = "6.1-sol"
+context = 1050000
+price_in = 2.0
+price_out = 10.0
+dev_cost = 1.31
+matrix_cost = 3.93
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6.1-sol-pro"
+family = "openai"
+line = "gpt-6"
+generation = "6.1-sol-pro"
+context = 1050000
+price_in = 2.0
+price_out = 10.0
+dev_cost = 1.31
+matrix_cost = 3.93
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6.1-terra"
+family = "openai"
+line = "gpt-6"
+generation = "6.1-terra"
+context = 1050000
+price_in = 1.0
+price_out = 5.0
+dev_cost = 0.66
+matrix_cost = 1.97
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6.1-terra-pro"
+family = "openai"
+line = "gpt-6"
+generation = "6.1-terra-pro"
+context = 1050000
+price_in = 1.0
+price_out = 5.0
+dev_cost = 0.66
+matrix_cost = 1.97
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6.2-astra"
+family = "openai"
+line = "gpt-6"
+generation = "6.2-astra"
+context = 1050000
+price_in = 8.0
+price_out = 40.0
+dev_cost = 5.24
+matrix_cost = 15.73
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6.2-astra-pro"
+family = "openai"
+line = "gpt-6"
+generation = "6.2-astra-pro"
+context = 1050000
+price_in = 8.0
+price_out = 40.0
+dev_cost = 5.24
+matrix_cost = 15.73
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6.2-sol"
+family = "openai"
+line = "gpt-6"
+generation = "6.2-sol"
+context = 1050000
+price_in = 2.0
+price_out = 10.0
+dev_cost = 1.31
+matrix_cost = 3.93
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-6.2-sol-pro"
+family = "openai"
+line = "gpt-6"
+generation = "6.2-sol-pro"
+context = 1050000
+price_in = 2.0
+price_out = 10.0
+dev_cost = 1.31
+matrix_cost = 3.93
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-chat-latest"
+family = "openai"
+line = "gpt-chat-latest"
+generation = "gpt-chat-latest"
+context = 400000
+price_in = 5.0
+price_out = 30.0
+dev_cost = 3.54
+matrix_cost = 10.63
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-oss-120b"
+family = "openai"
+line = "gpt-oss"
+generation = "oss"
+context = 131072
+price_in = 0.03
+price_out = 0.187
+dev_cost = 0.02
+matrix_cost = 0.06
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/openai/gpt-oss-20b"
+family = "openai"
+line = "gpt-oss"
+generation = "oss"
+context = 131072
+price_in = 0.17
+price_out = 0.36
+dev_cost = 0.09
+matrix_cost = 0.26
+tiers = ["smoke", "paper", "all"]
+
+[[model]]
+spec = "openrouter/openai/o3"
+family = "openai"
+line = "o-series"
+generation = "o3"
+context = 200000
+price_in = 2.0
+price_out = 8.0
+dev_cost = 1.20
+matrix_cost = 3.61
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/openai/o3-pro"
+family = "openai"
+line = "o-series"
+generation = "o3-pro"
+context = 200000
+price_in = 20.0
+price_out = 80.0
+dev_cost = 12.04
+matrix_cost = 36.11
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/openrouter/free"
+family = "openrouter"
+line = "free"
+generation = ""
+context = 200000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/particle-ai/particle-1"
+family = "particle-ai"
+line = "particle-1"
+generation = ""
+context = 1048576
+price_in = 0.07
+price_out = 0.5
+dev_cost = 0.05
+matrix_cost = 0.16
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/perceptron/perceptron-mk1.5"
+family = "perceptron"
+line = "perceptron-mk1.5"
+generation = ""
+context = 36864
+price_in = 0.15
+price_out = 1.5
+dev_cost = 0.14
+matrix_cost = 0.42
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/prism-ml/ternary-bonsai-2-27b"
+family = "prism-ml"
+line = "ternary-bonsai-2-27b"
+generation = ""
+context = 262144
+price_in = 0.075
+price_out = 0.5
+dev_cost = 0.06
+matrix_cost = 0.17
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/prism-ml/ternary-bonsai-2-9b"
+family = "prism-ml"
+line = "ternary-bonsai-2-9b"
+generation = ""
+context = 262144
+price_in = 0.08
+price_out = 0.13
+dev_cost = 0.04
+matrix_cost = 0.11
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen-2.5-72b-instruct"
+family = "qwen"
+line = "qwen"
+generation = "2.5"
+context = 32768
+price_in = 0.36
+price_out = 0.4
+dev_cost = 0.16
+matrix_cost = 0.48
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-14b"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 40960
+price_in = 0.12
+price_out = 0.24
+dev_cost = 0.06
+matrix_cost = 0.18
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-235b-a22b-2507"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 262144
+price_in = 0.14
+price_out = 0.8
+dev_cost = 0.10
+matrix_cost = 0.29
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-30b-a3b"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 40960
+price_in = 0.12
+price_out = 0.5
+dev_cost = 0.07
+matrix_cost = 0.22
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-30b-a3b-instruct-2507"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 262144
+price_in = 0.1
+price_out = 0.3
+dev_cost = 0.05
+matrix_cost = 0.16
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-32b"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 131072
+price_in = 0.08
+price_out = 0.28
+dev_cost = 0.05
+matrix_cost = 0.14
+tiers = ["paper", "all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-coder"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 262144
+price_in = 0.3
+price_out = 1.0
+dev_cost = 0.17
+matrix_cost = 0.51
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-coder-30b-a3b-instruct"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 262144
+price_in = 0.07
+price_out = 0.28
+dev_cost = 0.04
+matrix_cost = 0.13
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-coder-flash"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 1000000
+price_in = 0.195
+price_out = 0.975
+dev_cost = 0.13
+matrix_cost = 0.38
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-coder-next"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 262144
+price_in = 0.12
+price_out = 0.8
+dev_cost = 0.09
+matrix_cost = 0.27
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-next-80b-a3b-instruct"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 262144
+price_in = 0.1
+price_out = 1.1
+dev_cost = 0.10
+matrix_cost = 0.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-vl-235b-a22b-instruct"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 262144
+price_in = 0.21
+price_out = 1.9
+dev_cost = 0.18
+matrix_cost = 0.55
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-vl-30b-a3b-instruct"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 262144
+price_in = 0.15
+price_out = 0.6
+dev_cost = 0.09
+matrix_cost = 0.27
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3-vl-8b-instruct"
+family = "qwen"
+line = "qwen"
+generation = "3"
+context = 262144
+price_in = 0.25
+price_out = 0.75
+dev_cost = 0.14
+matrix_cost = 0.41
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.5-122b-a10b"
+family = "qwen"
+line = "qwen"
+generation = "3.5"
+context = 262144
+price_in = 0.26
+price_out = 2.08
+dev_cost = 0.21
+matrix_cost = 0.64
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.5-27b"
+family = "qwen"
+line = "qwen"
+generation = "3.5"
+context = 262144
+price_in = 0.26
+price_out = 2.6
+dev_cost = 0.24
+matrix_cost = 0.72
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.5-35b-a3b"
+family = "qwen"
+line = "qwen"
+generation = "3.5"
+context = 262144
+price_in = 0.14
+price_out = 1.0
+dev_cost = 0.11
+matrix_cost = 0.32
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.5-397b-a17b"
+family = "qwen"
+line = "qwen"
+generation = "3.5"
+context = 262144
+price_in = 0.5
+price_out = 3.6
+dev_cost = 0.39
+matrix_cost = 1.16
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.5-9b"
+family = "qwen"
+line = "qwen"
+generation = "3.5"
+context = 262144
+price_in = 0.085
+price_out = 0.125
+dev_cost = 0.04
+matrix_cost = 0.12
+tiers = ["smoke", "paper", "all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.5-flash-02-23"
+family = "qwen"
+line = "qwen"
+generation = "3.5"
+context = 1000000
+price_in = 0.065
+price_out = 0.26
+dev_cost = 0.04
+matrix_cost = 0.12
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.5-plus-02-15"
+family = "qwen"
+line = "qwen"
+generation = "3.5"
+context = 1000000
+price_in = 0.26
+price_out = 1.56
+dev_cost = 0.18
+matrix_cost = 0.55
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.5-plus-20260420"
+family = "qwen"
+line = "qwen"
+generation = "3.5"
+context = 1000000
+price_in = 0.3
+price_out = 1.8
+dev_cost = 0.21
+matrix_cost = 0.64
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.6-27b"
+family = "qwen"
+line = "qwen"
+generation = "3.6"
+context = 262144
+price_in = 0.32
+price_out = 3.2
+dev_cost = 0.30
+matrix_cost = 0.89
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.6-35b-a3b"
+family = "qwen"
+line = "qwen"
+generation = "3.6"
+context = 262144
+price_in = 0.111
+price_out = 0.833
+dev_cost = 0.09
+matrix_cost = 0.26
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.6-flash"
+family = "qwen"
+line = "qwen"
+generation = "3.6"
+context = 1000000
+price_in = 0.1875
+price_out = 1.125
+dev_cost = 0.13
+matrix_cost = 0.40
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.6-plus"
+family = "qwen"
+line = "qwen"
+generation = "3.6"
+context = 1000000
+price_in = 0.325
+price_out = 1.95
+dev_cost = 0.23
+matrix_cost = 0.69
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.7-flash"
+family = "qwen"
+line = "qwen"
+generation = "3.7"
+context = 1000000
+price_in = 0.03
+price_out = 0.13
+dev_cost = 0.02
+matrix_cost = 0.06
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.7-max"
+family = "qwen"
+line = "qwen"
+generation = "3.7"
+context = 1000000
+price_in = 1.475
+price_out = 4.425
+dev_cost = 0.81
+matrix_cost = 2.43
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.7-plus"
+family = "qwen"
+line = "qwen"
+generation = "3.7"
+context = 1000000
+price_in = 0.32
+price_out = 1.28
+dev_cost = 0.19
+matrix_cost = 0.58
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.8-2.4t-a95b"
+family = "qwen"
+line = "qwen"
+generation = "3.8"
+context = 1000000
+price_in = 2.0
+price_out = 6.0
+dev_cost = 1.10
+matrix_cost = 3.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.8-27b"
+family = "qwen"
+line = "qwen"
+generation = "3.8"
+context = 1024000
+price_in = 0.06
+price_out = 1.96
+dev_cost = 0.13
+matrix_cost = 0.38
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.8-flash"
+family = "qwen"
+line = "qwen"
+generation = "3.8"
+context = 1000000
+price_in = 0.15
+price_out = 0.47
+dev_cost = 0.08
+matrix_cost = 0.25
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.8-max-0902"
+family = "qwen"
+line = "qwen"
+generation = "3.8"
+context = 1000000
+price_in = 2.0
+price_out = 6.0
+dev_cost = 1.10
+matrix_cost = 3.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.8-max-prime"
+family = "qwen"
+line = "qwen"
+generation = "3.8"
+context = 1000000
+price_in = 4.0
+price_out = 12.0
+dev_cost = 2.19
+matrix_cost = 6.58
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen3.8-omni-flash"
+family = "qwen"
+line = "qwen"
+generation = "3.8"
+context = 1000000
+price_in = 0.15
+price_out = 0.47
+dev_cost = 0.08
+matrix_cost = 0.25
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen4-max"
+family = "qwen"
+line = "qwen"
+generation = "4"
+context = 1000000
+price_in = 1.425
+price_out = 4.275
+dev_cost = 0.78
+matrix_cost = 2.34
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/qwen/qwen-plus"
+family = "qwen"
+line = "qwen"
+generation = "plus"
+context = 1000000
+price_in = 0.26
+price_out = 0.78
+dev_cost = 0.14
+matrix_cost = 0.43
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/radixark/daisyrose-27b"
+family = "radixark"
+line = "daisyrose-27b"
+generation = ""
+context = 262144
+price_in = 0.15
+price_out = 1.875
+dev_cost = 0.16
+matrix_cost = 0.48
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/recursive/flint-v1.0:free"
+family = "recursive"
+line = "flint-v1.0"
+generation = ""
+context = 262144
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/reflection/beam-1.0-501b-a23b"
+family = "reflection"
+line = "beam-1.0-501b-a23b"
+generation = ""
+context = 1048576
+price_in = 0.25
+price_out = 1.0
+dev_cost = 0.15
+matrix_cost = 0.45
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/rekaai/reka-edge"
+family = "rekaai"
+line = "reka-edge"
+generation = ""
+context = 16384
+price_in = 0.1
+price_out = 0.1
+dev_cost = 0.04
+matrix_cost = 0.13
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/relace/relace-search"
+family = "relace"
+line = "relace-search"
+generation = ""
+context = 256000
+price_in = 1.0
+price_out = 3.0
+dev_cost = 0.55
+matrix_cost = 1.65
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/ricursiveai/ripple-65b-preview"
+family = "ricursiveai"
+line = "ripple-65b-preview"
+generation = ""
+context = 1048576
+price_in = 0.1
+price_out = 0.3
+dev_cost = 0.05
+matrix_cost = 0.16
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/sakana/fugu-max"
+family = "sakana"
+line = "fugu-max"
+generation = ""
+context = 1000000
+price_in = 2.0
+price_out = 6.0
+dev_cost = 1.10
+matrix_cost = 3.29
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/sakana/fugu-ultra"
+family = "sakana"
+line = "fugu-ultra"
+generation = ""
+context = 1000000
+price_in = 5.0
+price_out = 30.0
+dev_cost = 3.54
+matrix_cost = 10.63
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/sakana/fugu-ultra-v2"
+family = "sakana"
+line = "fugu-ultra-v2"
+generation = ""
+context = 1000000
+price_in = 5.0
+price_out = 30.0
+dev_cost = 3.54
+matrix_cost = 10.63
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/sakana/sakana-namazu"
+family = "sakana"
+line = "sakana-namazu"
+generation = ""
+context = 262144
+price_in = 0.95
+price_out = 4.0
+dev_cost = 0.58
+matrix_cost = 1.75
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/scaledown/toolcall:free"
+family = "scaledown"
+line = "toolcall"
+generation = ""
+context = 1000000
+price_in = 0.0
+price_out = 0.0
+dev_cost = 0.00
+matrix_cost = 0.00
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/stepfun/step-3.7-flash"
+family = "stepfun"
+line = "step-3.7-flash"
+generation = ""
+context = 256000
+price_in = 0.2
+price_out = 1.15
+dev_cost = 0.14
+matrix_cost = 0.42
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/stepfun/step-5"
+family = "stepfun"
+line = "step-5"
+generation = ""
+context = 1000000
+price_in = 1.0
+price_out = 2.7
+dev_cost = 0.53
+matrix_cost = 1.60
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/stepfun/step-5-preview"
+family = "stepfun"
+line = "step-5-preview"
+generation = ""
+context = 262144
+price_in = 1.0
+price_out = 2.7
+dev_cost = 0.53
+matrix_cost = 1.60
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/tencent/hy3"
+family = "tencent"
+line = "hy3"
+generation = ""
+context = 262144
+price_in = 0.0825
+price_out = 0.33
+dev_cost = 0.05
+matrix_cost = 0.15
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/tencent/hy4"
+family = "tencent"
+line = "hy4"
+generation = ""
+context = 1048576
+price_in = 0.417
+price_out = 1.2505
+dev_cost = 0.23
+matrix_cost = 0.69
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/tencent/hy4-flash"
+family = "tencent"
+line = "hy4-flash"
+generation = ""
+context = 1048576
+price_in = 0.07
+price_out = 0.281
+dev_cost = 0.04
+matrix_cost = 0.13
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/tencent/hy4-preview"
+family = "tencent"
+line = "hy4-preview"
+generation = ""
+context = 1048576
+price_in = 0.7506
+price_out = 2.2509
+dev_cost = 0.41
+matrix_cost = 1.23
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/thinkingmachines/inkling"
+family = "thinkingmachines"
+line = "inkling"
+generation = ""
+context = 1048576
+price_in = 1.0
+price_out = 4.05
+dev_cost = 0.60
+matrix_cost = 1.81
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/thinkingmachines/inkling-2-mini"
+family = "thinkingmachines"
+line = "inkling-2-mini"
+generation = ""
+context = 1048576
+price_in = 0.06
+price_out = 0.24
+dev_cost = 0.04
+matrix_cost = 0.11
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/thinkingmachines/inkling-2-small"
+family = "thinkingmachines"
+line = "inkling-2-small"
+generation = ""
+context = 1048576
+price_in = 0.15
+price_out = 0.5
+dev_cost = 0.08
+matrix_cost = 0.25
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/thinkingmachines/inkling-small"
+family = "thinkingmachines"
+line = "inkling-small"
+generation = ""
+context = 524288
+price_in = 0.45
+price_out = 1.2
+dev_cost = 0.24
+matrix_cost = 0.72
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/upstage/solar-mini-4-5"
+family = "upstage"
+line = "solar-mini-4-5"
+generation = ""
+context = 524288
+price_in = 0.01
+price_out = 0.04
+dev_cost = 0.01
+matrix_cost = 0.02
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/upstage/solar-mini4"
+family = "upstage"
+line = "solar-mini4"
+generation = ""
+context = 524288
+price_in = 0.05
+price_out = 0.2
+dev_cost = 0.03
+matrix_cost = 0.09
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/upstage/solar-pro-4-contributor"
+family = "upstage"
+line = "solar-pro-4-contributor"
+generation = ""
+context = 524288
+price_in = 0.09
+price_out = 0.36
+dev_cost = 0.05
+matrix_cost = 0.16
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/upstage/solar-pro4"
+family = "upstage"
+line = "solar-pro4"
+generation = ""
+context = 524288
+price_in = 0.15
+price_out = 0.6
+dev_cost = 0.09
+matrix_cost = 0.27
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/xiaomi/mimo-v2.6-flash"
+family = "xiaomi"
+line = "mimo-v2.6-flash"
+generation = ""
+context = 1048576
+price_in = 0.14
+price_out = 0.28
+dev_cost = 0.07
+matrix_cost = 0.21
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/xiaomi/mimo-v2.6-flash-mopd"
+family = "xiaomi"
+line = "mimo-v2.6-flash-mopd"
+generation = ""
+context = 1048576
+price_in = 0.25
+price_out = 0.5
+dev_cost = 0.12
+matrix_cost = 0.37
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/xiaomi/mimo-v2.6-pro"
+family = "xiaomi"
+line = "mimo-v2.6-pro"
+generation = ""
+context = 1048576
+price_in = 0.435
+price_out = 0.87
+dev_cost = 0.22
+matrix_cost = 0.65
+tiers = ["all"]
+
+[[model]]
+spec = "openrouter/xiaomi/mimo-v2.6-pro-ultraspeed"
+family = "xiaomi"
+line = "mimo-v2.6-pro-ultraspeed"
+generation = ""
+context = 1048576
+price_in = 4.35
+price_out = 8.7
+dev_cost = 2.15
+matrix_cost = 6.46
+tiers = ["all"]
+
+# --- Excluded ------------------------------------------------------------------
+
+# Also left out without an entry: 23 '~' alias ids (duplicates of a
+# named model), 90 ':batch' variants (asynchronous batch pricing, not
+# interactive), 8 routers (price varies),
+# 15 image/video/audio-output models,
+# 1 audio or safeguard models.
+
+[[excluded]]
+spec = "openrouter/aion-labs/aion-rp-llama-3.1-8b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/anthracite-org/magnum-v4-72b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/bytedance/ui-tars-1.5-7b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/cognitivecomputations/dolphin-mistral-24b-venice-edition"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/google/gemma-2-27b-it"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/google/gemma-3-4b-it"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/gryphe/mythomax-l2-13b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/inference-net/schematron-v2-small"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/inference-net/schematron-v2-turbo"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/mancer/weaver"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/meta-llama/llama-3.2-3b-instruct"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/meta-llama/llama-guard-4-12b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/microsoft/phi-4"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/mistralai/mistral-small-24b-instruct-2501"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/mistralai/pixtral-large-2502"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/morph/morph-v3-fast"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/morph/morph-v3-large"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/nousresearch/hermes-4-405b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/perceptron/perceptron-mk1"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/perplexity/sonar"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/perplexity/sonar-deep-research"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/perplexity/sonar-pro"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/perplexity/sonar-pro-search"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/perplexity/sonar-reasoning-pro"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/qwen/qwen-2.5-coder-32b-instruct"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/qwen/qwen2.5-vl-72b-instruct"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/rekaai/reka-flash-3"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/relace/relace-apply-3"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/sao10k/l3-lunaris-8b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/scaledown/extract"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/scaledown/summarize"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/tencent/hy-mt2-1.8b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/tencent/hy-mt2-30b-a3b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/tencent/hy-mt2-7b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/thedrummer/cydonia-24b-v4.1"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/thedrummer/skyfall-36b-v2"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/thedrummer/unslopnemo-12b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/tngtech/deepseek-r1t2-chimera"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/undi95/remm-slerp-l2-13b"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/writer/palmyra-x5"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/x-ai/grok-4.20-multi-agent"
+reason = "no tool calling (OpenRouter lists no tools parameter)"
+
+[[excluded]]
+spec = "openrouter/openai/gpt-3.5-turbo-0613"
+reason = "context under 16,000 tokens: output cap plus prompt do not fit"
+
+[[excluded]]
+spec = "openrouter/openai/gpt-4"
+reason = "context under 16,000 tokens: output cap plus prompt do not fit"

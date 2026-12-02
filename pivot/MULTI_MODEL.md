@@ -130,7 +130,72 @@ Groq's model page).
 The dev pass below (20 dev tasks × 4 arms × 1 trial = 80 runs) costs about a third of one
 matrix.
 
-## Recommended models
+## Model list, tiers and the roster runner
+
+`pivot/models.toml` lists every model with tool calling that OpenRouter offered on Dec 2,
+2026 (285 models, 10 of them `:free`), each with family, line, generation, context,
+price per million tokens, and the cost of one dev pass (80 runs) and one held-out matrix
+(240 runs). A `[[unc]]` section lists the UNC deployments (free to you), and `[[excluded]]`
+lists 43 models without tool calling or with a context window under 16k (for example
+`openai/gpt-4`, `openai/gpt-3.5-turbo-0613`, `microsoft/phi-4`, `google/gemma-3-4b-it`,
+`meta-llama/llama-3.2-3b-instruct`, the Perplexity Sonar models). `:batch` variants,
+`~` aliases, routers and image/audio models are left out. Claude 3 and Llama 3.2 are no
+longer on OpenRouter's tool-capable list. Rebuild with
+`uv run --locked python pivot/make_models_toml.py` (downloads the public list) when prices
+change.
+
+```bash
+uv run --locked python pivot/run_roster.py smoke --dry-run   # prints the plan and cost only
+uv run --locked python pivot/run_roster.py smoke             # asks "yes" before paid models
+uv run --locked python pivot/run_roster.py paper --stage final --freeze-tag pivot-multi-v1
+```
+
+It runs `run_matrix.sh` (dev) or `run_final.py` (final) for each model, skips models whose
+dev pass is complete (same check as `plan_missing.py`), checks the keys exist (never prints
+them), and needs no confirmation for UNC or `:free` models. A model that hits a rate limit
+is reported and the next one starts. `--yes` skips the question (only for unattended runs).
+
+| Tier | Models | Stage | Estimated cost |
+|---|---|---|---|
+| `smoke` | 17: one cheap model per family (gpt-4o-mini on UNC, gpt-oss-20b, Claude Haiku 5.5, Qwen3.5-9B, Llama 3.1 8B, Gemma 4 26B, Mistral Small 3.2, DeepSeek V4 Flash, Grok 4.20, Nova Micro, Command R7B, GLM 4.7 Flash, Granite 4.2, Nemotron 3 Nano, Kimi K2.5, MiniMax M3.1 Flash, LFM 2.5) | dev pass, 80 runs each | **$1.62** (about $4.87 if you ran a full matrix on them) |
+| `paper` | 32: 4 UNC (gpt-4o-mini, gpt-4o, gpt-4.1, gpt-5-nano) + 28 paid, spanning GPT-3.5 to o3 and gpt-oss, Claude Haiku 4.5/5.5, Sonnet 4.5/5.5, Opus 5.5, Qwen 2.5/3/3.5, Llama 3.1/3.3/4, Gemma 3/4, Gemini 3.5, Mistral 8B/24B/Large, DeepSeek V3/V4, Grok, Cohere, Kimi, GLM | dev pass | **$12.18** |
+| `paper` | same 32 | full held-out matrix, 240 runs each | **$36.53** (Claude Opus 5.5 $7.86, GPT-3.5 16k $4.13, Sonnet 4.5 $5.90, o3 $3.61 are the big ones) |
+| `all` | 291: every tool-capable model, 41 families | dev pass | **$300** |
+| `all` | same | full matrix | **$900** (the `-pro` models alone, e.g. gpt-5.4-pro, are about $64 each) |
+
+All costs are list prices without cache discount; reasoning-heavy models can cost up to
+about twice as much. Do the `smoke` tier first: it shows which models cannot call tools
+properly (`no_submission`) before you pay for the matrix. Paper models that show up as
+broken in smoke can be swapped in `models.toml` (edit the `tiers` list).
+
+### What UNC offers (probed Dec 2, 2026)
+
+A request with `max_output_tokens=1` is rejected before any model runs, so it reveals
+whether a deployment exists without spending tokens.
+
+- Exist: gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini, gpt-5-nano, gpt-6.1-sol, gpt-5.6-luna,
+  gpt-5.6-terra (the last two have frozen results).
+- Absent: gpt-35-turbo, gpt-3.5-turbo, gpt-4, gpt-4-turbo, gpt-4.5-preview, gpt-5-codex,
+  gpt-5.1-codex, gpt-5.1-mini, gpt-5.2-mini, gpt-5.3, gpt-5.6-mini, gpt-6-terra,
+  gpt-6-luna-pro, gpt-6.1-luna, gpt-6.2-luna, codex-mini, gpt-4o-2024-11-20.
+- Unconfirmed (see the end of this section): gpt-4.1-nano, o1, o3, o4-mini, gpt-5, gpt-5-mini, gpt-5.1/5.2/5.4/5.5 and others.
+
+Non-reasoning deployments accept the request the agent sends (`include=
+["reasoning.encrypted_content"]`; checked for gpt-4o-mini and gpt-4.1), so the UNC path
+needed no change. One live smoke run (`pivot_b`, one dev question, gpt-4o-mini) finished
+normally: 9 model calls, answer submitted, about 13k input and 0.4k output tokens.
+
+## Keys you need
+
+One **OpenRouter** key (`OPENROUTER_API_KEY` in the main checkout's `.env`) covers OpenAI,
+Anthropic, Qwen, Grok, Llama, Gemma, Mistral, DeepSeek, Cohere and the rest of the paid
+list; the roster uses OpenRouter for everything outside UNC. Add credits (the estimates
+above, plus margin) and buy at least 10 credits once to lift the `:free` limit to 1,000
+requests/day. The UNC key you already have covers the UNC models. An Anthropic key is
+optional (`anthropic/...` specs); note that Claude through OpenRouter is not byte-identical
+to the direct API (different default thinking behaviour), so say which you used.
+
+## Earlier first list (superseded by the tiers above)
 
 Spread across families and sizes; all support tool calling. About $6 for all ten held-out
 matrices at the table's prices (Sonnet is most of it).
