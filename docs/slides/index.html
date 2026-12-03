@@ -292,7 +292,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="name">Name: <u>Yewon Song</u></div>
       <div class="qn">QUESTION 3 · PWR BANK P1275</div>
       <div class="stem">For steam at <b>230 psia</b> and <b>900 °F</b>, what is the approximate amount of superheat?</div>
-      <ol><li class=""><span class="bub">A</span>368 °F</li><li class=""><span class="bub">B</span>393 °F</li><li class=""><span class="bub">C</span>506 °F</li><li class=""><span class="bub">D</span>535 °F</li></ol><div class="pencil">my practice quiz said 393…?</div>
+      <ol><li class=""><span class="bub">A</span>368 °F</li><li class=""><span class="bub">B</span>393 °F</li><li class=""><span class="bub">C</span>506 °F</li><li class=""><span class="bub">D</span>535 °F</li></ol><div class="pencil">is it B or C…?</div>
     </div></div>
   </div>
   <aside class="notes" data-who="Mason">Hi, we're Mason and Yewon. Our project asks whether a coding agent gets nuclear exam questions right more often when it can call a steam-property tool, and what that costs. (≈12 s)</aside>
@@ -331,9 +331,9 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
  250.0  400.98  1201.6</pre></div>
     <div class="fcard step"><div class="yfig" data-scene="ask"></div><div class="t">Asks a chatbot for practice quizzes</div><div class="s">Questions in the style of the real exam, with answer keys.</div></div>
     <div class="fcard step"><div class="yfig" data-scene="memorize"></div><div class="t">Studies the keys</div><div class="s">She trusts the numbers and learns them.</div></div>
-    <div class="fcard step bad"><div class="yfig" data-scene="exam"></div><div class="t">Fails the NRC exam</div><div class="s">Without tools, the keys are wrong roughly 1 time in 3.</div></div>
+    <div class="fcard step bad"><div class="yfig" data-scene="exam"></div><div class="t">Learns numbers that are a bit off</div><div class="s">From memory, about 1 key in 3 missed the exact answer, usually by a few percent. For an operator, close isn't good enough.</div></div>
   </div></div>
-  <aside class="notes" data-who="Mason">Meet trainee Yewon. To become a licensed reactor operator she has to pass the NRC's Generic Fundamentals Exam. Its thermodynamics section is mostly looking up steam properties in printed tables. She asks a chatbot to write practice quizzes and learns the keys. But to write a key, the model has to solve the problem, and without tools the models we tested got these wrong about a third of the time. So she learns wrong numbers and fails. That's the chatbot's fault, not hers. (≈35 s)</aside>
+  <aside class="notes" data-who="Mason">Meet trainee Yewon. To become a licensed reactor operator she has to pass the NRC's Generic Fundamentals Exam, and its thermodynamics section is mostly looking up steam properties in printed tables. She asks a chatbot to write practice quizzes and learns the keys. To write a key, the model has to solve the problem. Before we tested, we didn't know how often it would get them wrong, so we measured it. From memory, about one key in three missed the exact answer. Most misses were only a few percent off, but an operator needs the exact number, and on multi-step questions the misses get much bigger. (≈38 s)</aside>
 </section>
 
 <!-- PROBLEM ================================================================= -->
@@ -341,7 +341,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">the problem, on one real exam question</div>
   <h1>Ask the same question, get a different key each time</h1>
   <div class="viz"><svg id="problem-viz" viewBox="0 0 1000 430" role="img" aria-label="Answers to one held-out question from memory and with Python scatter around the key"></svg></div>
-  <aside class="notes" data-who="Mason">Here is a real held-out question: steam at 390 psia and 577 degrees, how much heat can it lose before droplets form? psia is absolute pressure. The key is 89.5. Asked from memory, the two models answered anywhere from 60 to 90, right half the time. A model with Python got none of six right. Those are the keys Yewon would be studying. Across all twenty questions, memory alone got 68 and 73 percent. (≈35 s)</aside>
+  <aside class="notes" data-who="Mason">Here is one real held-out question: steam at 390 psia and 577 degrees, how much heat can it lose before droplets form? psia is absolute pressure. The key is 89.5, and the green band is our 1 percent tolerance. From memory, the two models answered anywhere from 60 to 90 and got it right three times out of six. With Python they got none of six; the closest was 92, about 3 percent off. Across all twenty questions, memory alone was within 1 percent 68 and 73 percent of the time, and within 5 percent about 85 to 90 percent of the time. (≈38 s)</aside>
 </section>
 
 
@@ -513,7 +513,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
     <div class="wcol"><div class="k">what we can't claim</div><ul><li>Main study: one model family; the 17-model check is a quick test.</li><li>Steam thermodynamics only, 27 templates.</li><li>20 held-out questions, so wide intervals.</li><li>The tool and the tables share the IF97 code.</li></ul></div>
     <div class="wcol"><div class="k">next</div><ul><li>Held-out check of the fixes (running now), then full runs on the best models for the NURETH-22 paper in January.</li><li>CORA, NC State's reactor-course tutor: the tool for answers, the grader to check quiz keys.</li></ul></div>
   </div></div>
-  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and the tool helped fifteen of seventeen other models. Next, we fix the test and the agent's habits, check that on fresh held-out questions, and run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈55 s)</aside>
+  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of seven in ten, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and the tool helped fifteen of seventeen other models. Next, we fix the test and the agent's habits, check that on fresh held-out questions, and run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈55 s)</aside>
 </section>
 
 <!-- CONCLUSION · BENCHMARK vs FRONTIER-LAB PRACTICE ============================ -->
@@ -3753,15 +3753,13 @@ BUILD["Models"] = s => {
   el("text", {x:x0, y:bottom+36, class:"label"}, svg, "orange: + Python · purple: + Steam tool · gain in points · ⚠ often never submitted");
 };
 
-// ---------- Yewon, drawn as a simple flat figure (not a likeness), with a prop for each scene ----------
+// ---------- Yewon (her photo, story slide only) with a prop for each scene ----------
 function yewonSVG(scene){
   const skin = "#f1c7a5", hair = "#1f2433", top = "#6250d6";
   const person = (x, y) => `<g transform="translate(${x},${y})">
-    <path d="M-26 70 Q-26 30 0 30 Q26 30 26 70 Z" fill="${top}"/>
-    <circle cx="0" cy="12" r="17" fill="${skin}"/>
-    <path d="M-18 14 Q-20 -8 0 -8 Q20 -8 18 14 Q14 2 0 2 Q-12 2 -18 14 Z" fill="${hair}"/>
-    <path d="M-18 12 L-19 24 Q-15 20 -14 12 Z M18 12 L19 24 Q15 20 14 12 Z" fill="${hair}"/>
-    <circle cx="-6" cy="14" r="1.8" fill="${hair}"/><circle cx="6" cy="14" r="1.8" fill="${hair}"/></g>`;
+    <clipPath id="yc-${scene}"><circle cx="0" cy="34" r="36"/></clipPath>
+    <circle cx="0" cy="34" r="38" fill="#fff" stroke="${top}" stroke-width="3"/>
+    <image href="yewon.png" x="-36" y="-2" width="72" height="72" clip-path="url(#yc-${scene})" preserveAspectRatio="xMidYMid slice"/></g>`;
 
   const desk = `<rect x="10" y="118" width="180" height="8" rx="3" fill="#cbd5e1"/>`;
   const S = {
@@ -3814,7 +3812,7 @@ function answerStrips(svg, arms, names){
     });
   });
 }
-BUILD["Problem"] = s => answerStrips(s.querySelector("#problem-viz"), ["A0","A1"], {A0:"Memory only", A1:"A model with Python"});
+BUILD["Problem"] = s => answerStrips(s.querySelector("#problem-viz"), ["A0","A1"], {A0:"Memory only", A1:"With Python"});
 BUILD["Payoff"] = s => answerStrips(s.querySelector("#payoff-viz"), ["A0","A1","B"], {A0:"Memory only", A1:"+ Python", B:"+ Steam tool"});
 
 // ---------- nested rings: LLM, harness, tool, eval suite; one ring per click ----------

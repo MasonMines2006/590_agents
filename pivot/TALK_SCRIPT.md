@@ -1,7 +1,7 @@
 # PIVOT talk script (COMP 590H, Fri Dec 4, 12–3 PM slot)
 
 Mason Mines and Yewon Song. The slot is 12 minutes **including 2 for questions**, so we talk for 10 at most.
-This script runs about **8.9 minutes** of speech, which leaves room for pauses and clicks.
+This script runs about **9.0 minutes** of speech, which leaves room for pauses and clicks.
 
 The deck is `docs/slides/index.html` on branch `pivot/audience-pass`. The same text is in the speaker notes:
 open the deck and press **N** for presenter view (notes, next slide, timer).
@@ -13,7 +13,7 @@ Slide 6 has **4 clicks** before it moves on. To see every reveal at once (printi
 
 | Part | Slides | Speaker | Time |
 |---|---|---|---|
-| 01 Introduction | 1–6 | Mason | ~2:09 |
+| 01 Introduction | 1–6 | Mason | ~2:15 |
 | 02 Experiments | 7–11 | Yewon | ~2:28 |
 | 03 Results | 12–17 | Mason (16 Yewon) | ~2:40 |
 | 04 Conclusion | 18–21 | Mason | ~1:39 |
@@ -33,11 +33,11 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 ### 3 · 01 Introduction (~3 s)
 > Let's start with a trainee.
 
-### 4 · Yewon wants to run a reactor (~35 s)
-> Meet trainee Yewon. To become a licensed reactor operator she has to pass the NRC's Generic Fundamentals Exam. Its thermodynamics section is mostly looking up steam properties in printed tables. She asks a chatbot to write practice quizzes and learns the keys. But to write a key, the model has to solve the problem, and without tools the models we tested got these wrong about a third of the time. So she learns wrong numbers and fails. That's the chatbot's fault, not hers.
+### 4 · Yewon wants to run a reactor (~38 s)
+> Meet trainee Yewon. To become a licensed reactor operator she has to pass the NRC's Generic Fundamentals Exam, and its thermodynamics section is mostly looking up steam properties in printed tables. She asks a chatbot to write practice quizzes and learns the keys. To write a key, the model has to solve the problem. Before we tested, we didn't know how often it would get them wrong, so we measured it. From memory, about one key in three missed the exact answer. Most misses were only a few percent off, but an operator needs the exact number, and on multi-step questions the misses get much bigger.
 
-### 5 · Ask the same question, get a different key each time (~35 s)
-> Here is a real held-out question: steam at 390 psia and 577 degrees, how much heat can it lose before droplets form? psia is absolute pressure. The key is 89.5. Asked from memory, the two models answered anywhere from 60 to 90, right half the time. A model with Python got none of six right. Those are the keys Yewon would be studying. Across all twenty questions, memory alone got 68 and 73 percent.
+### 5 · Ask the same question, get a different key each time (~38 s)
+> Here is one real held-out question: steam at 390 psia and 577 degrees, how much heat can it lose before droplets form? psia is absolute pressure. The key is 89.5, and the green band is our 1 percent tolerance. From memory, the two models answered anywhere from 60 to 90 and got it right three times out of six. With Python they got none of six; the closest was 92, about 3 percent off. Across all twenty questions, memory alone was within 1 percent 68 and 73 percent of the time, and within 5 percent about 85 to 90 percent of the time.
 
 ### 6 · An agent with a physics tool, inside a physics-graded benchmark (~40 s, **4 clicks**)
 > Here's what we built, from the inside out. At the center is the language model.
@@ -92,7 +92,7 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 > To wrap up.
 
 ### 19 · With the tool, Yewon's quizzes are right 9 times in 10 (~55 s)
-> Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and the tool helped fifteen of seventeen other models. Next, we fix the test and the agent's habits, check that on fresh held-out questions, and run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed."
+> Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of seven in ten, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and the tool helped fifteen of seventeen other models. Next, we fix the test and the agent's habits, check that on fresh held-out questions, and run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed."
 
 ### 20 · PIE next to how frontier labs build benchmarks (~35 s)
 > How does this compare to how frontier labs build benchmarks? On method we already match the good practice: questions a model can't have memorized, keys computed and graded by code, a frozen held-out set, and a sandbox per question with every trace saved. What labs add is scale, hundreds to thousands of questions where we have twenty. They have experts review each item, which would have caught our badly worded question. They compare against people, and they run many model families. Our advantage is that physics lets PIE generate unlimited fresh, correct questions, so scale is just compute.
@@ -111,6 +111,7 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 | Is the tool really better than the printed tables? | Not clearly on accuracy: the difference is within the noise. It is clearly cheaper, less than half the tokens per correct answer. |
 | Why only one model family? | The pre-registered study used one family for budget. A follow-up quick test on 17 other models (Claude, Qwen, DeepSeek, Llama, Grok and others; 20 practice questions, 1 try) found the tool helped 15 of them. |
 | Could the tool and the grader agree by accident? | They use different formulations (IF97 in the tool, IAPWS-95 via CoolProp in the grader). Their largest disagreement on these questions is under 0.1%, far inside the 1% tolerance. |
+| Are models really wrong 1 time in 3? | Only under our strict rule (within 1% of the exact key). Within 5% the memory-only answers were right 85–90% of the time; the typical miss was about 4% off. Multi-step questions (throttling, turbines) miss far more. |
 | What about the 2 percent question? | Its wording is ambiguous (percentage points vs relative). We scored it as written in the main study, then reworded it: the tool setup went from 0 of 6 to 6 of 6 on it. |
 
 | Is 100% real? | It's on the practice questions the fixes were designed from (162 of 162 runs per model). A pre-registered check on 54 fresh held-out questions is running; say its result if it has finished. |
