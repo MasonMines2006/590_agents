@@ -136,6 +136,16 @@ svg .step.in{transform:none}
 
 
 /* ---------- redesign: quiz card, story flow, mission, fine print, results ---------- */
+.shviz{justify-self:end;width:38cqw;height:auto;overflow:visible}
+.shviz .shh{font-family:var(--body);font-size:19px;fill:var(--ink2)}
+.shviz .n{font-family:var(--mono);font-weight:700;fill:var(--b)}
+.shviz .shl{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 5}
+.shviz .shr{font-family:var(--display);font-weight:800;font-size:28px;fill:var(--ink);text-anchor:end}
+.shviz .shs{font-family:var(--mono);font-size:12px;fill:var(--mute);letter-spacing:.04em}
+.shviz .shs.r{text-anchor:end}
+.shviz .shb{fill:none;stroke:var(--b);stroke-width:3}
+.shviz .shq{font-family:var(--display);font-weight:800;font-size:64px;fill:var(--b)}
+.shviz .shq.ok{font-size:44px;fill:var(--good)}
 .quiz{justify-self:end;width:34cqw;padding:2cqw 2.2cqw;background:#fff;border:1px solid var(--line);border-radius:1.2cqw;
   box-shadow:0 1cqw 2.4cqw rgba(15,23,42,.10);font-size:1.6cqw;line-height:1.45;color:var(--ink2);transform:rotate(-1.5deg)}
 .quiz .tag{font-family:var(--mono);font-size:.85cqw;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-bottom:.8cqw}
@@ -238,12 +248,18 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="t2">Physics-Informed Verification Of Tool-use</div>
       <div class="t3"><b>Mason Mines</b> · <b>Yewon Song</b><br>COMP 590H · Fri Dec 4, 2026</div>
     </div>
-    <!-- An example exam-style question (restored from before round 2; the Yewon figures stay on the Story slide). -->
-    <div class="quiz">
-      <div class="tag">practice quiz · question 3</div>
-      For steam at <span class="num">230</span> psia and <span class="num">900</span> °F, what is the approximate amount of superheat?
-      <div class="key">answer key: <span class="qmark">?</span></div>
-    </div>
+    <!-- A visual example of one exam question: superheat at 230 psia and 900 °F. -->
+    <svg class="shviz" viewBox="0 0 440 400" role="img" aria-label="Superheat example: water boils at 394 °F at 230 psia; steam at 900 °F; superheat is the gap">
+      <text x="0" y="22" class="shh">For steam at <tspan class="n">230 psia</tspan> and <tspan class="n">900 °F</tspan>,</text>
+      <text x="0" y="44" class="shh">how far is it above boiling?</text>
+      <defs><linearGradient id="shg0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2a78d6"/><stop offset=".45" stop-color="#e0e7ff"/><stop offset="1" stop-color="#eb6834"/></linearGradient></defs>
+      <rect x="150" y="70" width="34" height="300" rx="17" fill="url(#shg0)"/>
+      <line x1="140" x2="250" y1="110" y2="110" class="shl"/><text x="130" y="106" class="shr">900 °F</text><text x="130" y="124" class="shs r">the steam</text>
+      <line x1="140" x2="250" y1="300" y2="300" class="shl"/><text x="130" y="296" class="shr">394 °F</text><text x="130" y="314" class="shs r">water boils here at 230 psia</text>
+      <path d="M262 112 h12 v186 h-12" class="shb"/>
+      <text x="292" y="140" class="shs">superheat</text><text x="292" y="226" class="shq">?</text>
+      <text x="150" y="392" class="shs">a steam-table lookup, then subtraction</text>
+    </svg>
   </div>
   <aside class="notes" data-who="Mason">Hi, we're Mason and Yewon. Our project asks whether a coding agent gets nuclear exam questions right more often when it can call a steam-property tool, and what that costs. (≈12 s)</aside>
 </section>
@@ -495,11 +511,17 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="t2">Code, tasks, every run's results · writeup on GitHub Pages</div>
       <div class="t3">Thanks to Kris Jordan and COMP 590H. AI-assisted: see the writeup's disclosure.</div>
     </div>
-    <div class="quiz">
-      <div class="tag">practice quiz · question 3 · checked</div>
-      For steam at <span class="num">230</span> psia and <span class="num">900</span> °F, what is the approximate amount of superheat?
-      <div class="key">answer key: <b class="ok">506 °F</b> · graded by physics code</div>
-    </div>
+    <svg class="shviz" viewBox="0 0 440 400" role="img" aria-label="Superheat example: water boils at 394 °F at 230 psia; steam at 900 °F; superheat is the gap">
+      <text x="0" y="22" class="shh">For steam at <tspan class="n">230 psia</tspan> and <tspan class="n">900 °F</tspan>,</text>
+      <text x="0" y="44" class="shh">how far is it above boiling?</text>
+      <defs><linearGradient id="shg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2a78d6"/><stop offset=".45" stop-color="#e0e7ff"/><stop offset="1" stop-color="#eb6834"/></linearGradient></defs>
+      <rect x="150" y="70" width="34" height="300" rx="17" fill="url(#shg1)"/>
+      <line x1="140" x2="250" y1="110" y2="110" class="shl"/><text x="130" y="106" class="shr">900 °F</text><text x="130" y="124" class="shs r">the steam</text>
+      <line x1="140" x2="250" y1="300" y2="300" class="shl"/><text x="130" y="296" class="shr">394 °F</text><text x="130" y="314" class="shs r">water boils here at 230 psia</text>
+      <path d="M262 112 h12 v186 h-12" class="shb"/>
+      <text x="292" y="140" class="shs">superheat</text><text x="292" y="212" class="shq ok">506 °F</text><text x="292" y="236" class="shs">graded by physics code</text>
+      <text x="150" y="392" class="shs">a steam-table lookup, then subtraction</text>
+    </svg>
   </div>
   <aside class="notes" data-who="Mason">Thanks. Happy to take questions. The writeup has every number and how to rerun it. (≈6 s)</aside>
 </section>
@@ -3649,15 +3671,13 @@ BUILD["Cost"] = s => {
 };
 
 
-// ---------- Yewon, drawn as a simple flat figure (not a likeness) ----------
+// ---------- Yewon (her photo, used with her OK) with a small prop for each scene ----------
 function yewonSVG(scene){
   const skin = "#f1c7a5", hair = "#1f2433", top = "#6250d6";
   const person = (x, y) => `<g transform="translate(${x},${y})">
-    <path d="M-26 70 Q-26 30 0 30 Q26 30 26 70 Z" fill="${top}"/>
-    <circle cx="0" cy="12" r="17" fill="${skin}"/>
-    <path d="M-18 14 Q-20 -8 0 -8 Q20 -8 18 14 Q14 2 0 2 Q-12 2 -18 14 Z" fill="${hair}"/>
-    <path d="M-18 12 L-19 24 Q-15 20 -14 12 Z M18 12 L19 24 Q15 20 14 12 Z" fill="${hair}"/>
-    <circle cx="-6" cy="14" r="1.8" fill="${hair}"/><circle cx="6" cy="14" r="1.8" fill="${hair}"/></g>`;
+    <clipPath id="yc-${scene}"><circle cx="0" cy="34" r="36"/></clipPath>
+    <circle cx="0" cy="34" r="38" fill="#fff" stroke="${top}" stroke-width="3"/>
+    <image href="yewon.png" x="-36" y="-2" width="72" height="72" clip-path="url(#yc-${scene})" preserveAspectRatio="xMidYMid slice"/></g>`;
   const desk = `<rect x="10" y="118" width="180" height="8" rx="3" fill="#cbd5e1"/>`;
   const S = {
     study: `${person(70,48)}${desk}
