@@ -108,6 +108,10 @@ svg .step.in{transform:none}
   font-family:var(--mono);font-size:1.02cqw;line-height:1.55;color:#cbd5e1}
 .term .line{white-space:pre-wrap;word-break:break-word;margin:0 0 .5cqw}
 .term .who{display:inline-block;width:8.5cqw;color:#64748b}
+.term mark{background:none;font-weight:700;border-radius:.3cqw;padding:0 .2cqw}
+.term mark.in{color:#93c5fd;background:#1e3a8a55} .term mark.look{color:#f0abfc;background:#86198f55} .term mark.ans{color:#86efac;background:#14532d66}
+.term .note{display:block;margin:.1cqw 0 0 8.5cqw;font-family:var(--body);font-size:1.05cqw;color:#fbbf24}
+.term .math{color:#fde68a}
 .term .call{color:#c4b5fd}.term .out{color:#94a3b8}.term .ok{color:#86efac}.term .q{color:#f8fafc}
 .term .cursor{display:inline-block;width:.6cqw;height:1.1cqw;background:#c4b5fd;vertical-align:-.15cqw;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -191,6 +195,11 @@ svg .step.in{transform:none}
 .wcol .k{font-family:var(--mono);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b);margin-bottom:.8cqw}
 .wcol ul{margin:0;padding-left:1.6cqw;font-size:1.75cqw;line-height:1.5;color:var(--ink2)}
 .wcol li{margin-bottom:.7cqw}
+.tbl{position:absolute;inset:1.4cqw 0 0;display:grid;grid-template-columns:1.25fr 1fr;gap:2.4cqw;align-items:start}
+.tbl pre{margin:0;background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:1.4cqw 1.6cqw;font-family:var(--mono);font-size:1.05cqw;line-height:1.65;color:var(--ink2);overflow:hidden}
+.tbl pre .hd{color:var(--mute)} .tbl pre .hit{background:#e0e7ff;color:var(--ink);font-weight:700} .tbl pre .gap{color:var(--b);font-weight:700}
+.tbl .steps{font-size:1.5cqw;line-height:1.45;color:var(--ink2)} .tbl .steps ol{margin:0;padding-left:2cqw} .tbl .steps li{margin-bottom:.9cqw}
+.tbl .steps code{font-family:var(--mono);font-size:1.15cqw;color:var(--ink)} .tbl .take{margin-top:1.2cqw;padding:1cqw 1.2cqw;border-left:.35cqw solid var(--a2);background:#ecfdf5;font-size:1.35cqw}
 .pert{position:absolute;inset:1.4cqw 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:1.6cqw 2cqw}
 .pcard .k{font-family:var(--mono);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
@@ -360,6 +369,31 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <aside class="notes" data-who="Yewon">Every setup is the same agent with different tools. Memory only can just submit an answer. Plus Python adds a shell; that's our baseline. Plus steam tables adds the printed tables a human candidate gets. Plus steam tool is the baseline with our tool and a one-page instruction file. Comparing the last one to Python isolates the tool. (≈30 s)</aside>
 </section>
 
+<!-- EXPERIMENTS · WHAT THE PRINTED TABLES LOOK LIKE ============================= -->
+<section class="slide" data-title="Tables">
+  <div class="eyebrow">what "+ steam tables" gets <span class="who">· Yewon</span></div>
+  <h1>The printed steam tables, and why they take work</h1>
+  <div class="viz"><div class="tbl">
+<pre><span class="hd">SATURATED WATER AND STEAM, BY PRESSURE
+Units: P psia, T degF, h Btu/lbm. Source: IAPWS-IF97.
+
+    P       Tsat       hf       hfg       hg</span>
+  180.0   373.08   346.21   851.1   1197.3
+<span class="hit">  200.0   381.81   355.53   843.3   1198.8</span>
+<span class="gap">  230.0   ??????   ← not a row: interpolate</span>
+<span class="hit">  250.0   400.98   376.16   825.4   1201.6</span>
+  300.0   417.37   394.00   809.4   1203.4
+  350.0   431.75   409.84   794.6   1204.5</pre>
+    <div class="steps"><ol>
+      <li>Find the rows around 230 psia (3 files, about 1,300 lines).</li>
+      <li>Interpolate: <code>381.81 + 0.6 × (400.98 − 381.81) ≈ 393.3 °F</code></li>
+      <li>Subtract: <code>900 − 393.3 ≈ 507 °F</code> of superheat (key: 506).</li>
+    </ol>
+    <div class="take">The data is all there, like retrieval. The model still has to find the right rows and do the math. The steam tool does steps 1 and 2 exactly, in one call.</div></div>
+  </div></div>
+  <aside class="notes" data-who="Yewon">This is what the steam-tables setup gets: the same kind of printed tables a candidate uses, three files and about thirteen hundred lines. 230 psia isn't a row, so you find the rows around it, interpolate, and subtract. It works, which is why tables help, but the model has to search and do the arithmetic itself. Our tool does the lookup and interpolation exactly in one call. (≈25 s)</aside>
+</section>
+
 <!-- TRACE =================================================================== -->
 <section class="slide" data-title="Trace" data-results>
   <div class="stamp">PLACEHOLDER</div>
@@ -488,7 +522,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
     <div class="wcol"><div class="k">what we can't claim</div><ul><li>One model family, two sizes.</li><li>Steam thermodynamics only, 27 templates.</li><li>20 held-out questions, so wide intervals.</li><li>The tool and the tables share the IF97 code.</li></ul></div>
     <div class="wcol"><div class="k">next</div><ul><li>NURETH-22 paper (Jan): the same test on many more models (Qwen, Llama, DeepSeek, Claude…), more questions, the vague one reworded.</li><li>CORA, NC State's reactor-course tutor: the tool for answers, the grader to check quiz keys.</li></ul></div>
   </div></div>
-  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: when the agent actually called the tool, it was right 92 times out of 95. Most of what's left isn't physics. It's one badly worded question, a few answers never submitted, and rounding. So the next gains come from fixing the test and the agent's habits, not from a better tool. And on cost, the tool costs more tokens than plain Python, but far fewer than printed tables. Next, for my NURETH paper in January, we're running the same four setups on many more models, Qwen, Llama, DeepSeek, Claude and others, with that vague question reworded. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈70 s)</aside>
+  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: when the agent actually called the tool, it was right 92 times out of 95. Most of what's left isn't physics. It's one badly worded question, a few answers never submitted, and rounding. So the next gains come from fixing the test and the agent's habits, not from a better tool. Next, for my NURETH paper in January, we're running the same four setups on many more models, Qwen, Llama, DeepSeek, Claude and others, with that vague question reworded. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈63 s)</aside>
 </section>
 
 <!-- CONCLUSION · BENCHMARK vs FRONTIER-LAB PRACTICE ============================ -->
@@ -497,7 +531,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <h1>PIE next to how frontier labs build benchmarks</h1>
   <div class="viz"><div class="wrap3">
     <div class="wcol"><div class="k">what PIE already does</div><ul><li>Fresh numbers, so models can't have memorized the keys.</li><li>Keys computed by physics code, answers graded by code.</li><li>Held-out set run once, on frozen, tagged code.</li><li>A sandbox per question, with every trace saved.</li></ul></div>
-    <div class="wcol"><div class="k">what labs add that we don't have yet</div><ul><li>Hundreds to thousands of items. We have 20 held out.</li><li>Experts review each item. That would have caught our vague question.</li><li>A human baseline and many model families.</li><li>Difficulty levels and a datasheet.</li></ul></div>
+    <div class="wcol"><div class="k">what labs add that we don't have yet</div><ul><li>Hundreds to thousands of items. We have 20 held out.</li><li>Experts review each item. That would have caught our vague question.</li><li>A human baseline and many model families.</li><li>Difficulty levels (we started: follow-up and inverse questions) and a datasheet.</li></ul></div>
     <div class="wcol"><div class="k">key takeaway</div><ul><li>Most lab benchmarks need people to write and check every answer.</li><li>Physics lets PIE generate unlimited fresh, correct questions.</li><li>So scale is a compute problem for us. Expert review and more models come next.</li></ul></div>
   </div></div>
   <aside class="notes" data-who="Mason">How does this compare to how frontier labs build benchmarks? On method we already match the good practice: questions a model can't have memorized, keys computed and graded by code, a frozen held-out set, and a sandbox per question with every trace saved. What labs add is scale, hundreds to thousands of questions where we have twenty. They have experts review each item, which would have caught our badly worded question. They compare against people, and they run many model families. Our advantage is that physics lets PIE generate unlimited fresh, correct questions, so scale is just compute. (≈35 s)</aside>
@@ -3304,25 +3338,48 @@ BUILD["Trace"] = s => {
   s.querySelector("#trace-title").textContent = T.title;
   term.innerHTML = "";
   const side = s.querySelector("#trace-side");
-  side.innerHTML = [["arm", T.arm, ARM_COLOR[T.arm]], ["model", short(T.model), "var(--ink)"], ["tokens", fmtK(T.tokens), "var(--ink)"], ["agent time", T.seconds + " s", "var(--ink)"], ["result", T.reward ? "correct" : "wrong", T.reward ? "var(--good)" : "var(--bad)"]]
+  side.innerHTML = [["setup", ARM_NAME[T.arm] || T.arm, ARM_COLOR[T.arm]], ["model", short(T.model), "var(--ink)"], ["tokens", fmtK(T.tokens), "var(--ink)"], ["agent time", T.seconds + " s", "var(--ink)"], ["result", T.reward ? "correct" : "wrong", T.reward ? "var(--good)" : "var(--bad)"]]
     .map(([k,v,c]) => `<div><div class="k">${k}</div><div class="v" style="color:${c}">${v}</div></div>`).join("");
-  const label = {q:"question", call:"→ tool", out:"← result", ok:"✓ graded", bad:"✗ graded", think:"· model"};
-  let delay = 300;
+  const label = {q:"question", call:"→ tool", out:"← result", ok:"✓ graded", bad:"✗ graded", think:"· model", math:"= math"};
+  // Pull the numbers that tell the story out of the real trace: inputs, the looked-up boiling point, the answer.
+  const q = (T.steps.find(x => x.k === "q") || {}).t || "";
+  const P = (q.match(/([\d.]+)\s*psia/) || [])[1], Tin = (q.match(/([\d.]+)\s*°F/) || [])[1];
+  const outStep = T.steps.find(x => x.k === "out" && /temperature_F/.test(x.t));
+  const Tsat = outStep ? (outStep.t.match(/temperature_F:\s*([\d.]+)/) || [])[1] : null;
+  const sub = T.steps.find(x => x.k === "call" && /submit_answer/.test(x.t));
+  const ans = sub ? (sub.t.match(/value=([\d.]+)/) || [])[1] : null;
+  const marks = [[P, "in"], [Tin, "in"], [Tsat, "look"], [ans, "ans"]].filter(([v]) => v);
+  const esc = t => t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
+  const paint = t => marks.reduce((h, [v, cls]) => h.split(v).join(`<mark class="${cls}">${v}</mark>`), esc(t));
+  const steps = [];
   T.steps.forEach(step => {
+    let note = "";
+    if (step.k === "q" && P && Tin) note = `inputs: ${P} psia and ${Tin} °F`;
+    else if (step.k === "call" && /load_skill/.test(step.t)) note = "reads the one-page instructions for the tool";
+    else if (step.k === "call" && /steam_properties/.test(step.t)) note = `asks the tool: at what temperature does water boil at ${P} psia?`;
+    else if (step.k === "out" && /temperature_F/.test(step.t)) note = `the tool's answer: it boils at ${(+Tsat).toFixed(2)} °F`;
+    else if (step.k === "call" && /submit_answer/.test(step.t)) note = "submits the difference as the superheat";
+    else if (step.k === "ok") note = "matches the key computed by the physics grader";
+    if (step.k === "call" && /submit_answer/.test(step.t) && Tin && Tsat && ans)
+      steps.push({k: "math", t: `${Tin} − ${(+Tsat).toFixed(2)} = ${ans}`, note: "superheat = steam temperature − boiling point"});
+    // Keep the long property dump readable: show it up to the pressure field.
+    const t = step.k === "out" && /temperature_F/.test(step.t) ? step.t.replace(/(pressure_psia:\s*[\d.]+).*$/, "$1 · …") : step.t;
+    steps.push({...step, t, note});
+  });
+  let delay = 300;
+  steps.forEach(step => {
     const line = document.createElement("div"); line.className = "line";
     line.innerHTML = `<span class="who">${label[step.k] || step.k}</span><span class="${step.k === "bad" ? "call" : step.k}"></span>`;
     const span = line.lastChild;
+    const finish = () => { span.innerHTML = paint(step.t); if (step.note) { const n = document.createElement("span"); n.className = "note"; n.textContent = step.note; line.appendChild(n); } };
     later(() => {
       term.appendChild(line);
-      if (still) { span.textContent = step.t; return; }
-      // Type it out: tool calls character by character, results arrive in one go.
-      if (step.k === "call" || step.k === "q") {
-        let i = 0; const cur = document.createElement("span"); cur.className = "cursor"; line.appendChild(cur);
-        const tick = () => { span.textContent = step.t.slice(0, ++i); if (i < step.t.length) later(tick, 18); else cur.remove(); };
-        tick();
-      } else { span.textContent = step.t; }
+      if (still || !(step.k === "call" || step.k === "q")) { finish(); return; }
+      let i = 0; const cur = document.createElement("span"); cur.className = "cursor"; line.appendChild(cur);
+      const tick = () => { span.textContent = step.t.slice(0, ++i); if (i < step.t.length) later(tick, 14); else { cur.remove(); finish(); } };
+      tick();
     }, delay);
-    delay += (step.k === "call" || step.k === "q") ? 300 + step.t.length*18 : 650;
+    delay += (step.k === "call" || step.k === "q") ? 450 + step.t.length*14 : 800;
   });
 };
 

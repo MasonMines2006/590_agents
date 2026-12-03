@@ -1,7 +1,7 @@
 # PIVOT talk script (COMP 590H, Fri Dec 4, 12–3 PM slot)
 
 Mason Mines and Yewon Song. The slot is 12 minutes **including 2 for questions**, so we talk for 10 at most.
-This script runs about **9.4 minutes** of speech, which leaves room for pauses and clicks.
+This script runs about **9.7 minutes** of speech, which leaves room for pauses and clicks.
 
 The deck is `docs/slides/index.html` on branch `pivot/audience-pass`. The same text is in the speaker notes:
 open the deck and press **N** for presenter view (notes, next slide, timer).
@@ -14,11 +14,11 @@ Slide 6 has **4 clicks** before it moves on. To see every reveal at once (printi
 | Part | Slides | Speaker | Time |
 |---|---|---|---|
 | 01 Introduction | 1–6 | Mason | ~2:10 |
-| 02 Experiments | 7–11 | Yewon | ~2:35 |
-| 03 Results | 12–18 | Mason (17–18 are Yewon) | ~2:55 |
-| 04 Conclusion | 19–22 | Mason | ~1:55 |
+| 02 Experiments | 7–12 | Yewon | ~3:00 |
+| 03 Results | 13–19 | Mason (18–19 are Yewon) | ~2:55 |
+| 04 Conclusion | 20–23 | Mason | ~1:50 |
 
-Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yewon at slide 17, Yewon → Mason at slide 19.
+Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 13, Mason → Yewon at slide 18, Yewon → Mason at slide 20.
 
 ---
 
@@ -57,55 +57,58 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 ### 9 · Four setups, from memory to a steam tool (~30 s)
 > Every setup is the same agent with different tools. Memory only can just submit an answer. Plus Python adds a shell; that's our baseline. Plus steam tables adds the printed tables a human candidate gets. Plus steam tool is the baseline with our tool and a one-page instruction file. Comparing the last one to Python isolates the tool.
 
-### 10 · One run of the steam tool (~42 s)
+### 10 · The printed steam tables, and why they take work (~25 s)
+> This is what the steam-tables setup gets: the same kind of printed tables a candidate uses, three files and about thirteen hundred lines. 230 psia isn't a row, so you find the rows around it, interpolate, and subtract. It works, which is why tables help, but the model has to search and do the arithmetic itself. Our tool does the lookup and interpolation exactly in one call.
+
+### 11 · One run of the steam tool (~42 s)
 > Here's one real run with the tool. The question asks for the superheat of steam at 490 psia and 860 degrees. The agent reads the tool's instruction file, asks the tool for the boiling point at 490 psia, gets 465, subtracts, and submits 395. The grader checks it against the physics key and marks it correct. Every run works like this one: it's a Harbor task, a fresh Docker container with the agent installed, graded by code against the physics key, with a five-minute limit. Harbor saves the whole trajectory, which is where this trace comes from.
 
-### 11 · The fine print (~40 s)
+### 12 · The fine print (~40 s)
 > The fine print is on this slide so we don't spend time on it. We merged our two harnesses, so every setup runs the same loop. The grader uses a different steam formulation and library than the tool, so the tool never grades itself. Only the tool setup can reach a steam library, and we checked every run. Every setup gets the same budget. And the held-out set ran once, on frozen code. The point is that the tool is the only difference.
 
 ## 03 Results (Mason, then Yewon on 17)
 
-### 12 · 03 Results (~3 s)
+### 13 · 03 Results (~3 s)
 > Here's what happened.
 
-### 13 · Adding the tool raised accuracy by about 20 points (~25 s)
+### 14 · Adding the tool raised accuracy by about 20 points (~25 s)
 > This is the main result, on the 20 held-out questions. With Python only, luna got 70 percent and terra 73. Add the steam tool and they reach 90 and almost 92. That's a gain of about 20 points for luna and 18 for terra.
 
-### 14 · With the tool, every answer landed on the key (~12 s)
+### 15 · With the tool, every answer landed on the key (~12 s)
 > Remember this question? Same chart, with the steam tool added at the bottom. All six runs land on the key.
 
-### 15 · Only the setups with steam data improved (~35 s)
+### 16 · Only the setups with steam data improved (~35 s)
 > All four setups, left to right. Memory only and Python score about the same, because a shell doesn't help if you don't know the steam numbers. Printed tables help. The tool helps most, though its lead over the tables is within the noise: with 20 questions, each bar is uncertain by about ten points either way. Nothing reaches the dashed 95 percent line.
 
-### 16 · The tool costs less than tables, more than Python (~30 s)
+### 17 · The tool costs less than tables, more than Python (~30 s)
 > Cost, as tokens per correct answer. The tool costs more than Python alone, so we missed our token target. But the fair comparison is the printed tables, which is what a human gets: tables cost more than twice as much per correct answer. Time per run was about the same everywhere.
 
-### 17 · Follow-ups and inverse questions: the same gain (Yewon, ~35 s)
+### 18 · Follow-ups and inverse questions: the same gain (Yewon, ~35 s)
 > I tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. Keys are still computed by physics code. On held-out questions the tool raised accuracy by 15 to 22 points, about the same gain as the main result, and it reached 100 percent on inverse questions for both models. One caveat: I built these from four simpler lookup templates, so the totals aren't directly comparable to the main set.
 
-### 18 · Why the tool setup still missed 95% (Yewon, ~35 s)
+### 19 · Why the tool setup still missed 95% (Yewon, ~35 s)
 > We read all eleven wrong runs from the tool setup. Six are one badly worded question about a 2 percent efficiency gain. Two are luna finding the right number and never submitting it. Three are rounding or skipping the tool. So we missed 95, and the smaller model didn't gain more. But when the tool was actually called, it was right 92 times out of 95.
 
 ## 04 Conclusion (Mason)
 
-### 19 · 04 Conclusion (~3 s)
+### 20 · 04 Conclusion (~3 s)
 > To wrap up.
 
-### 20 · With the tool, Yewon's quizzes are right 9 times in 10 (~70 s)
+### 21 · With the tool, Yewon's quizzes are right 9 times in 10 (~63 s)
 > Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it.
 >
 > Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported.
 >
-> What we learned: when the agent actually called the tool, it was right 92 times out of 95. Most of what's left isn't physics. It's one badly worded question, a few answers never submitted, and rounding. So the next gains come from fixing the test and the agent's habits, not from a better tool. And on cost, the tool costs more tokens than plain Python, but far fewer than printed tables.
+> What we learned: when the agent actually called the tool, it was right 92 times out of 95. Most of what's left isn't physics. It's one badly worded question, a few answers never submitted, and rounding. So the next gains come from fixing the test and the agent's habits, not from a better tool.
 >
 > Next, for my NURETH paper in January, we're running the same four setups on many more models, Qwen, Llama, DeepSeek, Claude and others, with that vague question reworded. After that, the tool and grader go into CORA, a tutor for NC State's reactor course.
 >
 > **Yewon (optional):** "For the record, I would have passed."
 
-### 21 · PIE next to how frontier labs build benchmarks (~35 s)
+### 22 · PIE next to how frontier labs build benchmarks (~35 s)
 > How does this compare to how frontier labs build benchmarks? On method we already match the good practice: questions a model can't have memorized, keys computed and graded by code, a frozen held-out set, and a sandbox per question with every trace saved. What labs add is scale, hundreds to thousands of questions where we have twenty. They have experts review each item, which would have caught our badly worded question. They compare against people, and they run many model families. Our advantage is that physics lets PIE generate unlimited fresh, correct questions, so scale is just compute.
 
-### 22 · Questions? (~6 s)
+### 23 · Questions? (~6 s)
 > Thanks. Happy to take questions. The writeup has every number and how to rerun it.
 
 ---
