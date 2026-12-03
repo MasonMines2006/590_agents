@@ -151,6 +151,7 @@ svg .step.in{transform:none}
 .shviz .shq.ok{font-size:44px;fill:var(--good)}
 .examwrap{justify-self:end;position:relative;margin-top:3cqw}
 .yr{position:absolute;left:-12.5cqw;top:-3cqw;width:11cqw;height:11cqw;z-index:3}
+.yr .yav{width:100%;height:100%;border-radius:50%;display:block;overflow:hidden;border:.35cqw solid #fff;box-shadow:0 .6cqw 1.6cqw rgba(15,23,42,.25);box-sizing:border-box}
 .yr img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:.35cqw solid #fff;box-shadow:0 .6cqw 1.6cqw rgba(15,23,42,.25)}
 .yr svg{position:absolute;inset:-3cqw;width:calc(100% + 6cqw);height:calc(100% + 6cqw);overflow:visible;pointer-events:none}
 .yr .bubble{position:absolute;left:8.5cqw;top:-3.2cqw;white-space:nowrap;background:#fff;border:.15cqw solid var(--ink);border-radius:1.4cqw;padding:.4cqw 1cqw;
@@ -279,7 +280,11 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="t2">Physics-Informed Verification Of Tool-use</div>
       <div class="t3"><b>Mason Mines</b> · <b>Yewon Song</b><br>COMP 590H · Fri Dec 4, 2026</div>
     </div>
-    <div class="examwrap"><div class="yr"><img src="yewon.png" alt="Yewon">
+    <div class="examwrap"><div class="yr"><svg class="yav" viewBox="-40 -22 80 80" role="img" aria-label="Yewon (drawn)"><rect x="-40" y="-22" width="80" height="80" fill="#eef2ff"/>
+          <path d="M-26 70 Q-26 30 0 30 Q26 30 26 70 Z" fill="#6250d6"/><circle cx="0" cy="12" r="17" fill="#f1c7a5"/>
+          <path d="M-18 14 Q-20 -8 0 -8 Q20 -8 18 14 Q14 2 0 2 Q-12 2 -18 14 Z" fill="#1f2433"/>
+          <path d="M-18 12 L-19 24 Q-15 20 -14 12 Z M18 12 L19 24 Q15 20 14 12 Z" fill="#1f2433"/>
+          <circle cx="-6" cy="14" r="1.8" fill="#1f2433"/><circle cx="6" cy="14" r="1.8" fill="#1f2433"/></svg>
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <path d="M84 6 q5 9 0 13 q-5 -4 0 -13z" fill="#60a5fa"/><path d="M95 22 q4 7 0 10 q-4 -3 0 -10z" fill="#60a5fa"/><path d="M4 14 q4 7 0 10 q-4 -3 0 -10z" fill="#60a5fa"/>
           <path d="M-6 52 l8 -4 l-6 9 l9 -3" stroke="#e34948" stroke-width="2.5" fill="none" stroke-linecap="round"/>
@@ -543,7 +548,11 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="t2">Code, tasks, every run's results · writeup on GitHub Pages</div>
       <div class="t3">Thanks to Kris Jordan and COMP 590H. AI-assisted: see the writeup's disclosure.</div>
     </div>
-    <div class="examwrap"><div class="yr"><img src="yewon.png" alt="Yewon">
+    <div class="examwrap"><div class="yr"><svg class="yav" viewBox="-40 -22 80 80" role="img" aria-label="Yewon (drawn)"><rect x="-40" y="-22" width="80" height="80" fill="#eef2ff"/>
+          <path d="M-26 70 Q-26 30 0 30 Q26 30 26 70 Z" fill="#6250d6"/><circle cx="0" cy="12" r="17" fill="#f1c7a5"/>
+          <path d="M-18 14 Q-20 -8 0 -8 Q20 -8 18 14 Q14 2 0 2 Q-12 2 -18 14 Z" fill="#1f2433"/>
+          <path d="M-18 12 L-19 24 Q-15 20 -14 12 Z M18 12 L19 24 Q15 20 14 12 Z" fill="#1f2433"/>
+          <circle cx="-6" cy="14" r="1.8" fill="#1f2433"/><circle cx="6" cy="14" r="1.8" fill="#1f2433"/></svg>
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <g fill="#6250d6"><circle cx="-2" cy="8" r="3"/><circle cx="104" cy="12" r="2.5"/></g><g fill="#eb6834"><circle cx="96" cy="-2" r="2.5"/><circle cx="2" cy="96" r="2.5"/></g>
           <g fill="#1baf7a"><rect x="102" y="40" width="5" height="5" transform="rotate(20 104 42)"/><rect x="-9" y="44" width="5" height="5" transform="rotate(-25 -6 46)"/></g>
@@ -3759,13 +3768,16 @@ BUILD["Models"] = s => {
   el("text", {x:x0, y:430, class:"label"}, svg, "orange: + Python · purple: + Steam tool · gain in points · ⚠ often never submitted");
 };
 
-// ---------- Yewon (her photo, used with her OK) with a small prop for each scene ----------
+// ---------- Yewon, drawn as a simple flat figure (not a likeness), with a prop for each scene ----------
 function yewonSVG(scene){
   const skin = "#f1c7a5", hair = "#1f2433", top = "#6250d6";
   const person = (x, y) => `<g transform="translate(${x},${y})">
-    <clipPath id="yc-${scene}"><circle cx="0" cy="34" r="36"/></clipPath>
-    <circle cx="0" cy="34" r="38" fill="#fff" stroke="${top}" stroke-width="3"/>
-    <image href="yewon.png" x="-36" y="-2" width="72" height="72" clip-path="url(#yc-${scene})" preserveAspectRatio="xMidYMid slice"/></g>`;
+    <path d="M-26 70 Q-26 30 0 30 Q26 30 26 70 Z" fill="${top}"/>
+    <circle cx="0" cy="12" r="17" fill="${skin}"/>
+    <path d="M-18 14 Q-20 -8 0 -8 Q20 -8 18 14 Q14 2 0 2 Q-12 2 -18 14 Z" fill="${hair}"/>
+    <path d="M-18 12 L-19 24 Q-15 20 -14 12 Z M18 12 L19 24 Q15 20 14 12 Z" fill="${hair}"/>
+    <circle cx="-6" cy="14" r="1.8" fill="${hair}"/><circle cx="6" cy="14" r="1.8" fill="${hair}"/></g>`;
+
   const desk = `<rect x="10" y="118" width="180" height="8" rx="3" fill="#cbd5e1"/>`;
   const S = {
     study: `${person(70,48)}${desk}
