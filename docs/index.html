@@ -175,6 +175,40 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
 </table></div>
 <p><strong>What it shows.</strong> The tool's gain carries over to questions that change what is asked, not only the numbers: 15 to 22 points, close to the main result. The four tool-arm misses were runs that called the tool and never submitted. The absolute numbers are higher than the main held-out set because these four templates are simpler lookups than, for example, turbine work or plant efficiency, so they should not be read as "perturbed questions are easier." Wrong A1 values have not yet been traced to causes.</p>
 
+<h3 id="after">After the main study: closing the gap and 17 more models (exploratory)</h3>
+<p>These runs came after the held-out results above and are reported beside them, not merged into them. Both use development (practice) questions, so they are exploratory.</p>
+<p><strong>Closing the gap</strong> (branch <code>pivot/close-the-gap</code>, <code>pivot/close_the_gap/RESULTS_dev.md</code>). We read every wrong tool-setup run and fixed the causes as new arms, leaving the original arms unchanged: a submit reminder and a patient API client (Bv2), stricter answer rules (B3p), unit-conversion helpers for the tool (B3t), and a verify step before submitting (B3v). On all 54 development questions, 3 trials each:</p>
+<div class="tablewrap"><table>
+<tr><th>Arm</th><th>luna</th><th>terra</th><th>Tokens per correct vs Bv2</th></tr>
+<tr><td>Bv2 (fixed baseline)</td><td>162/162 (100%)</td><td>158/162 (97.5%)</td><td>1×</td></tr>
+<tr><td>B3p (stricter rules)</td><td>159/162 (98.1%)</td><td>160/162 (98.8%)</td><td>1.4×</td></tr>
+<tr><td>B3t (unit helpers)</td><td>162/162 (100%)</td><td>162/162 (100%)</td><td>1.6×</td></tr>
+<tr><td>B3v (verify step)</td><td>162/162 (100%)</td><td>162/162 (100%)</td><td>2.2×</td></tr>
+</table></div>
+<p>Rewording the ambiguous "2 percent" question in the benchmark took the tool setup from 0 of 6 to 6 of 6 (luna) and 5 of 6 (terra). Because the fixes were designed from these questions, the 100% is a ceiling, not a claim: a pre-registered check of Bv2 vs B3t on 54 freshly generated held-out questions (new seed, tagged code <code>pivot-b3t-heldout-v1</code>) is running.</p>
+<p><strong>17 more models</strong> (branch <code>pivot/multi-provider</code>, <code>pivot/RESULTS_smoke_dev.md</code>). The harness now runs on Anthropic and OpenAI-compatible providers. A quick test on 20 development questions, one trial, original arms:</p>
+<div class="tablewrap"><table>
+<tr><th>Model</th><th>+ Python (A1)</th><th>+ Steam tool (B)</th><th>Tool runs never submitted</th></tr>
+<tr><td>Qwen3.5 9B</td><td>55%</td><td>100%</td><td>0/20</td></tr>
+<tr><td>DeepSeek V4 Flash</td><td>40%</td><td>100%</td><td>0/20</td></tr>
+<tr><td>Claude Haiku 5.5</td><td>72%</td><td>98%</td><td>0/40</td></tr>
+<tr><td>GLM 4.7 Flash</td><td>40%</td><td>95%</td><td>0/19</td></tr>
+<tr><td>LFM 2.5 24B</td><td>35%</td><td>90%</td><td>1/20</td></tr>
+<tr><td>MiniMax M3.1 Flash</td><td>60%</td><td>90%</td><td>1/20</td></tr>
+<tr><td>Granite 4.2 8B</td><td>15%</td><td>65%</td><td>16/20</td></tr>
+<tr><td>Grok 4.20</td><td>45%</td><td>65%</td><td>5/20</td></tr>
+<tr><td>Nemotron 3 Nano</td><td>10%</td><td>60%</td><td>8/20</td></tr>
+<tr><td>Mistral Small 3.2</td><td>15%</td><td>50%</td><td>0/20</td></tr>
+<tr><td>gpt-oss-20b</td><td>25%</td><td>50%</td><td>7/20</td></tr>
+<tr><td>Kimi K2.5</td><td>10%</td><td>45%</td><td>0/20</td></tr>
+<tr><td>GPT-4o-mini</td><td>10%</td><td>40%</td><td>1/20</td></tr>
+<tr><td>Gemma 4 26B</td><td>0%</td><td>30%</td><td>14/20</td></tr>
+<tr><td>Nova Micro</td><td>8%</td><td>18%</td><td>4/40</td></tr>
+<tr><td>Llama 3.1 8B</td><td>0%</td><td>0%</td><td>8/20</td></tr>
+<tr><td>Command R7B</td><td>0%</td><td>0%</td><td>17/20</td></tr>
+</table></div>
+<p>The tool raised accuracy for 15 of 17 models, often by 30 to 60 points, and six reached 90 to 100%. Models with many runs that never submitted mostly could not drive the tool loop in this harness, so their scores measure tool-calling compatibility as much as physics. With one trial on 20 questions, each number is uncertain by roughly ±20 points; this test chooses models for full runs, it is not a result.</p>
+
 <h2 id="trace"><span class="n">07</span>One execution trace</h2>
 <p id="trace-intro"></p>
 <div class="trace" id="trace-box"></div>
@@ -184,7 +218,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
 
 <h2 id="limits"><span class="n">09</span>Limitations</h2>
 <ul>
-  <li><strong>One model family, two sizes.</strong> The size effect is two points, not a trend.</li>
+  <li><strong>One model family, two sizes</strong> in the pre-registered study. The size effect is two points, not a trend. The 17-model test after the study is a quick check, not a controlled result.</li>
   <li><strong>Thermodynamics only.</strong> 27 templates over the GFE's thermo topics; no reactor theory or components.</li>
   <li><strong>Twenty questions.</strong> Differences of a few points sit inside the intervals. Most of the spread is between questions, not between trials of one question, so more trials would barely narrow them; NURETH will use many more questions. A follow-up after the freeze (same frozen code, exploratory, not part of the results above) points the same way: on 34 held-out questions not used here, A1 → B was +20.6 points for luna and +14.7 for terra, and a full repeat of the 480 runs gave +20.0 and +25.0.</li>
   <li><strong>No ill-posed items</strong> made it into this task set, so "missed an ill-posed question" could not be measured; only wrongly flagged answers are counted.</li>

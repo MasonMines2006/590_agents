@@ -150,6 +150,20 @@ svg .step.in{transform:none}
 .shviz .shb{fill:none;stroke:var(--b);stroke-width:3}
 .shviz .shq{font-family:var(--display);font-weight:800;font-size:64px;fill:var(--b)}
 .shviz .shq.ok{font-size:44px;fill:var(--good)}
+.exam{justify-self:end;width:36cqw;background:#fffef9;border:1px solid #e7e2d4;border-radius:.4cqw;padding:2cqw 2.4cqw 2.2cqw;
+  box-shadow:0 1.2cqw 2.6cqw rgba(15,23,42,.14);transform:rotate(-2.2deg);font-family:Georgia,"Times New Roman",serif;color:#1f2433}
+.exam .eh{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1f2433;padding-bottom:.8cqw;margin-bottom:1.2cqw}
+.exam .eh .org{font-family:var(--mono);font-size:.78cqw;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+.exam .eh img{width:4.6cqw;height:4.6cqw;border-radius:50%;object-fit:cover;border:.2cqw solid var(--b)}
+.exam .name{font-size:1.25cqw;margin-bottom:1cqw}.exam .name u{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:1.6cqw;color:#1d4ed8;text-decoration-color:#94a3b8}
+.exam .qn{font-family:var(--mono);font-size:.85cqw;color:#64748b;letter-spacing:.08em}
+.exam .stem{font-size:1.6cqw;line-height:1.4;margin:.5cqw 0 1.2cqw}.exam .stem b{color:var(--b)}
+.exam ol{list-style:none;margin:0;padding:0;font-size:1.5cqw;line-height:2}
+.exam li{display:flex;gap:1cqw;align-items:center}.exam li .bub{width:1.8cqw;height:1.8cqw;border-radius:50%;border:.15cqw solid #64748b;display:grid;place-items:center;font-family:var(--mono);font-size:.9cqw}
+.exam li.right .bub{background:var(--good);border-color:var(--good);color:#fff}.exam li.right{color:var(--good);font-weight:700}
+.exam .grade{margin-top:1cqw;font-family:var(--mono);font-size:1cqw;color:var(--good)}
+.exam .pencil{margin-top:1cqw;font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:1.4cqw;color:#1d4ed8}
+.mbars text{font-family:var(--mono)}
 .quiz{justify-self:end;width:34cqw;padding:2cqw 2.2cqw;background:#fff;border:1px solid var(--line);border-radius:1.2cqw;
   box-shadow:0 1cqw 2.4cqw rgba(15,23,42,.10);font-size:1.6cqw;line-height:1.45;color:var(--ink2);transform:rotate(-1.5deg)}
 .quiz .tag{font-family:var(--mono);font-size:.85cqw;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-bottom:.8cqw}
@@ -257,18 +271,13 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="t2">Physics-Informed Verification Of Tool-use</div>
       <div class="t3"><b>Mason Mines</b> · <b>Yewon Song</b><br>COMP 590H · Fri Dec 4, 2026</div>
     </div>
-    <!-- A visual example of one exam question: superheat at 230 psia and 900 °F. -->
-    <svg class="shviz" viewBox="0 0 440 400" role="img" aria-label="Superheat example: water boils at 394 °F at 230 psia; steam at 900 °F; superheat is the gap">
-      <text x="0" y="22" class="shh">For steam at <tspan class="n">230 psia</tspan> and <tspan class="n">900 °F</tspan>,</text>
-      <text x="0" y="44" class="shh">how far is it above boiling?</text>
-      <defs><linearGradient id="shg0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2a78d6"/><stop offset=".45" stop-color="#e0e7ff"/><stop offset="1" stop-color="#eb6834"/></linearGradient></defs>
-      <rect x="150" y="70" width="34" height="300" rx="17" fill="url(#shg0)"/>
-      <line x1="140" x2="250" y1="110" y2="110" class="shl"/><text x="130" y="106" class="shr">900 °F</text><text x="130" y="124" class="shs r">the steam</text>
-      <line x1="140" x2="250" y1="300" y2="300" class="shl"/><text x="130" y="296" class="shr">394 °F</text><text x="130" y="314" class="shs r">water boils here at 230 psia</text>
-      <path d="M262 112 h12 v186 h-12" class="shb"/>
-      <text x="292" y="140" class="shs">superheat</text><text x="292" y="226" class="shq">?</text>
-      <text x="150" y="392" class="shs">a steam-table lookup, then subtraction</text>
-    </svg>
+    <div class="exam" role="img" aria-label="Yewon's NRC exam paper with a superheat question">
+      <div class="eh"><div class="org">U.S. NRC · Generic Fundamentals<br>Examination · Thermodynamics</div><img src="yewon.png" alt=""></div>
+      <div class="name">Name: <u>Yewon Song</u></div>
+      <div class="qn">QUESTION 3 · PWR BANK P1275</div>
+      <div class="stem">For steam at <b>230 psia</b> and <b>900 °F</b>, what is the approximate amount of superheat?</div>
+      <ol><li class=""><span class="bub">A</span>368 °F</li><li class=""><span class="bub">B</span>393 °F</li><li class=""><span class="bub">C</span>506 °F</li><li class=""><span class="bub">D</span>535 °F</li></ol><div class="pencil">hmm… my practice quiz said 393?</div>
+    </div>
   </div>
   <aside class="notes" data-who="Mason">Hi, we're Mason and Yewon. Our project asks whether a coding agent gets nuclear exam questions right more often when it can call a steam-property tool, and what that costs. (≈12 s)</aside>
 </section>
@@ -445,7 +454,7 @@ Units: P psia, T degF, h Btu/lbm. Source: IAPWS-IF97.
   <div class="eyebrow">held-out set · baseline vs. tool</div>
   <h1>Adding the tool raised accuracy by about 20 points</h1>
   <div class="viz"><div class="ba" id="ba"></div></div>
-  <aside class="notes" data-who="Mason">This is the main result, on the 20 held-out questions. With Python only, luna got 70 percent and terra 73. Add the steam tool and they reach 90 and almost 92. That's a gain of about 20 points for luna and 18 for terra. (≈25 s) [If asked: six memory-only and Python-only runs hit our 30-second API timeout and count as wrong; without them, luna's gain is about 16 points.]</aside>
+  <aside class="notes" data-who="Mason">This is the main result, on the 20 held-out questions. With Python only, luna got 70 percent and terra 73. Add the steam tool and they reach 90 and almost 92. That's a gain of about 20 points for luna and 18 for terra. Printed tables landed in between, and Python alone barely beat memory. (≈30 s) [If asked: six memory-only and Python-only runs hit our 30-second API timeout and count as wrong; without them, luna's gain is about 16 points.]</aside>
 </section>
 
 <!-- PAYOFF: the same question, with the tool ============================== -->
@@ -455,15 +464,6 @@ Units: P psia, T degF, h Btu/lbm. Source: IAPWS-IF97.
   <h1>With the tool, every answer landed on the key</h1>
   <div class="viz"><svg id="payoff-viz" viewBox="0 0 1000 430" role="img" aria-label="The same question: memory and Python scatter, the steam tool lands on the key in all six runs"></svg></div>
   <aside class="notes" data-who="Mason">Remember this question? Same chart, with the steam tool added at the bottom. All six runs land on the key. (≈12 s)</aside>
-</section>
-
-<!-- ALL FOUR SETUPS ========================================================= -->
-<section class="slide" data-title="Accuracy" data-results>
-  <div class="stamp">PLACEHOLDER</div>
-  <div class="eyebrow">held-out accuracy by setup</div>
-  <h1>Only the setups with steam data improved</h1>
-  <div class="viz"><svg id="bars-viz" viewBox="0 0 1000 430" role="img" aria-label="Accuracy for each setup and model, with the 95 percent target line"></svg></div>
-  <aside class="notes" data-who="Mason">All four setups, left to right. Memory only and Python score about the same, because a shell doesn't help if you don't know the steam numbers. Printed tables help. The tool helps most, though its lead over the tables is within the noise: with 20 questions, each bar is uncertain by about ten points either way. Nothing reaches the dashed 95 percent line. (≈35 s)</aside>
 </section>
 
 <!-- COST ==================================================================== -->
@@ -491,17 +491,25 @@ Units: P psia, T degF, h Btu/lbm. Source: IAPWS-IF97.
   <aside class="notes" data-who="Yewon">I tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. Keys are still computed by physics code. On held-out questions the tool raised accuracy by 15 to 22 points, about the same gain as the main result, and it reached 100 percent on inverse questions for both models. One caveat: I built these from four simpler lookup templates, so the totals aren't directly comparable to the main set. (≈35 s)</aside>
 </section>
 
-<!-- MISSES + TARGET ========================================================= -->
-<section class="slide" data-title="Misses">
-  <div class="eyebrow">where it still fails <span class="who">· Yewon</span></div>
-  <h1>Why the tool setup still missed 95%</h1>
+<!-- RESULTS · CLOSING THE GAP (follow-up after the main study) ======================= -->
+<section class="slide" data-title="Gap">
+  <div class="eyebrow">after the main study · practice set</div>
+  <h1>We traced every miss, then closed the gap</h1>
   <div class="viz"><div class="misses">
-    <div class="mrow"><div class="n">6</div><div><b>One ambiguously worded question.</b> "Improve efficiency by 2 percent": the key means two percentage points, and the model read it as 2 percent of the current value. The tool can't help with wording.</div></div>
-    <div class="mrow"><div class="n">2</div><div><b>Right number, never submitted.</b> Luna got the value from the tool and stopped without calling submit.</div></div>
-    <div class="mrow"><div class="n">3</div><div><b>Rounding, or skipped the tool.</b> For example 20 or 21 °F when the key was 18.76.</div></div>
-    <div class="take"><b>Target and hypothesis</b>90.0% and 91.7%, short of 95%, though the intervals reach past it. The smaller model didn't gain more (20 vs. 18 points, within noise). When the tool was called, the answer was right 92 times out of 95.</div>
+    <div class="mrow"><div class="n">6</div><div><b>A vaguely worded question.</b> "Improve efficiency by 2 percent": points or percent? We reworded it in the benchmark. The tool setup went from 0 of 6 to 6 of 6 on it.</div></div>
+    <div class="mrow"><div class="n">2</div><div><b>Right number, never submitted.</b> A one-line reminder to submit fixed it.</div></div>
+    <div class="mrow"><div class="n">3</div><div><b>Rounding and hand unit conversions.</b> We gave the tool unit-conversion helpers.</div></div>
+    <div class="take"><b>With those fixes: 100% for both models</b>162 of 162 practice runs each, at about 1.6× the tokens. Practice questions only: a run on 54 fresh held-out questions is in progress.</div>
   </div></div>
-  <aside class="notes" data-who="Yewon">We read all eleven wrong runs from the tool setup. Six are one badly worded question about a 2 percent efficiency gain. Two are luna finding the right number and never submitting it. Three are rounding or skipping the tool. So we missed 95, and the smaller model didn't gain more. But when the tool was actually called, it was right 92 times out of 95. (≈35 s)</aside>
+  <aside class="notes" data-who="Mason">The main study missed 95, so we read all eleven wrong runs. Six were one vaguely worded question, which is a bug in our benchmark, so we reworded it. Two were answers never submitted, fixed with a reminder. Three were rounding and converting units by hand, so we gave the tool unit-conversion helpers. With those fixes both models scored 100 percent on the practice questions, every one of 162 runs. That's on the questions we designed the fixes from, so a held-out check on 54 fresh questions is running now. (≈35 s)</aside>
+</section>
+
+<!-- RESULTS · MANY MODELS (follow-up, smoke test) ================================ -->
+<section class="slide" data-title="Models">
+  <div class="eyebrow">after the main study · 17 more models · practice set</div>
+  <h1>The tool helped 15 of 17 other models</h1>
+  <div class="viz"><svg id="models-viz" class="mbars" viewBox="0 0 1000 440" role="img" aria-label="Accuracy with Python only and with the steam tool for 17 models"></svg></div>
+  <aside class="notes" data-who="Mason">We then ran the same setups on seventeen more models from different labs, open and closed, small and large. Orange is Python only, purple adds our tool. It helped fifteen of them, often by thirty to sixty points. A nine-billion-parameter Qwen model went from 55 to 100 percent. The two that didn't move mostly never managed to call the tool at all. This is a quick check, twenty practice questions and one try each, so treat it as a ranking, not a result. (≈35 s)</aside>
 </section>
 
 <!-- SECTION 04 · CONCLUSION =============================================== -->
@@ -518,11 +526,11 @@ Units: P psia, T degF, h Btu/lbm. Source: IAPWS-IF97.
   <div class="eyebrow">what it means</div>
   <h1>With the tool, Yewon's quizzes are right 9 times in 10</h1>
   <div class="viz"><div class="wrap3">
-    <div class="wcol"><div class="k">what we learned</div><ul><li>About +20 points over Python alone.</li><li>More tokens than Python, far fewer than tables.</li><li>We missed the 95% target and the smaller-model hypothesis.</li><li>When called, the tool was right 92 of 95.</li></ul></div>
-    <div class="wcol"><div class="k">what we can't claim</div><ul><li>One model family, two sizes.</li><li>Steam thermodynamics only, 27 templates.</li><li>20 held-out questions, so wide intervals.</li><li>The tool and the tables share the IF97 code.</li></ul></div>
-    <div class="wcol"><div class="k">next</div><ul><li>NURETH-22 paper (Jan): the same test on many more models (Qwen, Llama, DeepSeek, Claude…), more questions, the vague one reworded.</li><li>CORA, NC State's reactor-course tutor: the tool for answers, the grader to check quiz keys.</li></ul></div>
+    <div class="wcol"><div class="k">what we learned</div><ul><li>About +20 points over Python alone.</li><li>More tokens than Python, far fewer than tables.</li><li>We missed 95% in the main study; fixes reached 100% on practice questions.</li><li>The tool helped 15 of 17 other models.</li></ul></div>
+    <div class="wcol"><div class="k">what we can't claim</div><ul><li>Main study: one model family; the 17-model check is a quick test.</li><li>Steam thermodynamics only, 27 templates.</li><li>20 held-out questions, so wide intervals.</li><li>The tool and the tables share the IF97 code.</li></ul></div>
+    <div class="wcol"><div class="k">next</div><ul><li>Held-out check of the fixes (running now), then full runs on the best models for the NURETH-22 paper in January.</li><li>CORA, NC State's reactor-course tutor: the tool for answers, the grader to check quiz keys.</li></ul></div>
   </div></div>
-  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: when the agent actually called the tool, it was right 92 times out of 95. Most of what's left isn't physics. It's one badly worded question, a few answers never submitted, and rounding. So the next gains come from fixing the test and the agent's habits, not from a better tool. Next, for my NURETH paper in January, we're running the same four setups on many more models, Qwen, Llama, DeepSeek, Claude and others, with that vague question reworded. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈63 s)</aside>
+  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and once we fixed the test and the agent's habits, both models hit 100 percent on practice questions, and the tool helped fifteen of seventeen other models. Next, a held-out check of those fixes, then full runs on the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈55 s)</aside>
 </section>
 
 <!-- CONCLUSION · BENCHMARK vs FRONTIER-LAB PRACTICE ============================ -->
@@ -545,17 +553,13 @@ Units: P psia, T degF, h Btu/lbm. Source: IAPWS-IF97.
       <div class="t2">Code, tasks, every run's results · writeup on GitHub Pages</div>
       <div class="t3">Thanks to Kris Jordan and COMP 590H. AI-assisted: see the writeup's disclosure.</div>
     </div>
-    <svg class="shviz" viewBox="0 0 440 400" role="img" aria-label="Superheat example: water boils at 394 °F at 230 psia; steam at 900 °F; superheat is the gap">
-      <text x="0" y="22" class="shh">For steam at <tspan class="n">230 psia</tspan> and <tspan class="n">900 °F</tspan>,</text>
-      <text x="0" y="44" class="shh">how far is it above boiling?</text>
-      <defs><linearGradient id="shg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2a78d6"/><stop offset=".45" stop-color="#e0e7ff"/><stop offset="1" stop-color="#eb6834"/></linearGradient></defs>
-      <rect x="150" y="70" width="34" height="300" rx="17" fill="url(#shg1)"/>
-      <line x1="140" x2="250" y1="110" y2="110" class="shl"/><text x="130" y="106" class="shr">900 °F</text><text x="130" y="124" class="shs r">the steam</text>
-      <line x1="140" x2="250" y1="300" y2="300" class="shl"/><text x="130" y="296" class="shr">394 °F</text><text x="130" y="314" class="shs r">water boils here at 230 psia</text>
-      <path d="M262 112 h12 v186 h-12" class="shb"/>
-      <text x="292" y="140" class="shs">superheat</text><text x="292" y="212" class="shq ok">506 °F</text><text x="292" y="236" class="shs">graded by physics code</text>
-      <text x="150" y="392" class="shs">a steam-table lookup, then subtraction</text>
-    </svg>
+    <div class="exam" role="img" aria-label="Yewon's NRC exam paper with a superheat question">
+      <div class="eh"><div class="org">U.S. NRC · Generic Fundamentals<br>Examination · Thermodynamics</div><img src="yewon.png" alt=""></div>
+      <div class="name">Name: <u>Yewon Song</u></div>
+      <div class="qn">QUESTION 3 · PWR BANK P1275</div>
+      <div class="stem">For steam at <b>230 psia</b> and <b>900 °F</b>, what is the approximate amount of superheat?</div>
+      <ol><li class=""><span class="bub">A</span>368 °F</li><li class=""><span class="bub">B</span>393 °F</li><li class="right"><span class="bub">C</span>506 °F</li><li class=""><span class="bub">D</span>535 °F</li></ol><div class="grade">✓ C · checked against a key computed by physics code</div>
+    </div>
   </div>
   <aside class="notes" data-who="Mason">Thanks. Happy to take questions. The writeup has every number and how to rerun it. (≈6 s)</aside>
 </section>
@@ -3727,6 +3731,28 @@ BUILD["Cost"] = s => {
   el("text", {x:240, y:420, class:"label"}, svg, "tokens per correct answer, held-out set · lighter: luna · darker: terra");
 };
 
+
+// ---------- 17-model smoke test (pivot/RESULTS_smoke_dev.md on pivot/multi-provider) ----------
+// [model, + Python (A1), + Steam tool (B), tool runs that never submitted / runs]
+const MODELS = [["Qwen3.5 9B",55,100,"0/20"],["DeepSeek V4 Flash",40,100,"0/20"],["Claude Haiku 5.5",72,98,"0/40"],["GLM 4.7 Flash",40,95,"0/19"],
+  ["LFM 2.5 24B",35,90,"1/20"],["MiniMax M3.1 Flash",60,90,"1/20"],["Granite 4.2 8B",15,65,"16/20"],["Grok 4.20",45,65,"5/20"],
+  ["Nemotron 3 Nano",10,60,"8/20"],["Mistral Small 3.2",15,50,"0/20"],["gpt-oss-20b",25,50,"7/20"],["Kimi K2.5",10,45,"0/20"],
+  ["GPT-4o-mini",10,40,"1/20"],["Gemma 4 26B",0,30,"14/20"],["Nova Micro",8,18,"4/40"],["Llama 3.1 8B",0,0,"8/20"],["Command R7B",0,0,"17/20"]];
+BUILD["Models"] = s => {
+  const svg = s.querySelector("#models-viz"); clear(svg);
+  const x0 = 250, w = 640, X = v => x0 + v/100*w, rowH = 22.5;
+  [0,25,50,75,100].forEach(v => { el("line", {x1:X(v), x2:X(v), y1:12, y2:12+MODELS.length*rowH, stroke:"var(--line)"}, svg);
+    el("text", {x:X(v), y:28+MODELS.length*rowH, "text-anchor":"middle", class:"label"}, svg, v + "%"); });
+  MODELS.forEach(([name, a1, b, ns], i) => {
+    const y = 14 + i*rowH, g = el("g", {class:"step"}, svg), weak = +ns.split("/")[0] >= 0.25*(+ns.split("/")[1]);
+    el("text", {x:x0-10, y:y+15, "text-anchor":"end", class:"label-ink", "font-size":13}, g, name + (weak ? " ⚠" : ""));
+    el("rect", {x:x0, y:y+3, width:Math.max(2, X(a1)-x0), height:7, rx:2, fill:"var(--a1)"}, g);
+    el("rect", {x:x0, y:y+11, width:Math.max(2, X(b)-x0), height:9, rx:2, fill:"var(--b)"}, g);
+    el("text", {x:X(b)+6, y:y+20, class:"label-ink", "font-size":12, "font-weight":700}, g, b + "%");
+    later(() => g.classList.add("in"), 150 + i*70);
+  });
+  el("text", {x:x0, y:430, class:"label"}, svg, "orange: + Python · purple: + Steam tool · ⚠ often never submitted · 20 practice questions, 1 try");
+};
 
 // ---------- Yewon (her photo, used with her OK) with a small prop for each scene ----------
 function yewonSVG(scene){
