@@ -110,8 +110,7 @@ svg .step.in{transform:none}
 .term .who{display:inline-block;width:8.5cqw;color:#64748b}
 .term mark{background:none;font-weight:700;border-radius:.3cqw;padding:0 .2cqw}
 .term mark.in{color:#93c5fd;background:#1e3a8a55} .term mark.look{color:#f0abfc;background:#86198f55} .term mark.ans{color:#86efac;background:#14532d66}
-.term .note{display:block;margin:.1cqw 0 0 8.5cqw;font-family:var(--body);font-size:1.05cqw;color:#fbbf24}
-.term .math{color:#fde68a}
+.term .math{color:#f8fafc}
 .term .call{color:#c4b5fd}.term .out{color:#94a3b8}.term .ok{color:#86efac}.term .q{color:#f8fafc}
 .term .cursor{display:inline-block;width:.6cqw;height:1.1cqw;background:#c4b5fd;vertical-align:-.15cqw;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -150,7 +149,15 @@ svg .step.in{transform:none}
 .shviz .shb{fill:none;stroke:var(--b);stroke-width:3}
 .shviz .shq{font-family:var(--display);font-weight:800;font-size:64px;fill:var(--b)}
 .shviz .shq.ok{font-size:44px;fill:var(--good)}
-.exam{justify-self:end;width:36cqw;background:#fffef9;border:1px solid #e7e2d4;border-radius:.4cqw;padding:2cqw 2.4cqw 2.2cqw;
+.examwrap{justify-self:end;position:relative;margin-top:3cqw}
+.yr{position:absolute;left:-12.5cqw;top:-3cqw;width:11cqw;height:11cqw;z-index:3}
+.yr img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:.35cqw solid #fff;box-shadow:0 .6cqw 1.6cqw rgba(15,23,42,.25)}
+.yr svg{position:absolute;inset:-3cqw;width:calc(100% + 6cqw);height:calc(100% + 6cqw);overflow:visible;pointer-events:none}
+.yr .bubble{position:absolute;left:8.5cqw;top:-3.2cqw;white-space:nowrap;background:#fff;border:.15cqw solid var(--ink);border-radius:1.4cqw;padding:.4cqw 1cqw;
+  font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:1.35cqw;color:var(--ink)}
+.stamp-pass{position:absolute;right:1.6cqw;bottom:5.4cqw;transform:rotate(-14deg);border:.3cqw solid var(--good);color:var(--good);border-radius:.6cqw;
+  padding:.3cqw 1.1cqw;font-family:var(--display);font-weight:800;font-size:3.2cqw;letter-spacing:.06em;background:#f0fdf4cc}
+.exam{width:36cqw;background:#fffef9;border:1px solid #e7e2d4;border-radius:.4cqw;padding:2cqw 2.4cqw 2.2cqw;
   box-shadow:0 1.2cqw 2.6cqw rgba(15,23,42,.14);transform:rotate(-2.2deg);font-family:Georgia,"Times New Roman",serif;color:#1f2433}
 .exam .eh{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1f2433;padding-bottom:.8cqw;margin-bottom:1.2cqw}
 .exam .eh .org{font-family:var(--mono);font-size:.78cqw;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
@@ -177,6 +184,7 @@ svg .step.in{transform:none}
 .fcard .t{font-family:var(--display);font-weight:800;font-size:2.3cqw;line-height:1.05;color:var(--ink)}
 .fcard .s{font-size:1.45cqw;line-height:1.4;color:var(--ink2)}
 .fcard:not(:last-child)::after{content:"→";position:absolute;right:-2.2cqw;top:45%;font-size:2.2cqw;color:var(--faint)}
+.fcard .mini{margin:.2cqw 0 0;padding:.6cqw .8cqw;background:var(--wash);border:1px solid var(--line);border-radius:.5cqw;font-family:var(--mono);font-size:.95cqw;line-height:1.45;color:var(--ink2)}
 .fcard.bad{border-color:var(--bad);background:#fff5f5}.fcard.bad b{color:var(--bad)}
 .mission{position:absolute;inset:1cqw 0 1.8cqw;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:2cqw}
 .mbox{background:#fff;border:1px solid var(--line);border-left:.6cqw solid var(--b);border-radius:1cqw;padding:2cqw 2.2cqw}
@@ -271,13 +279,17 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="t2">Physics-Informed Verification Of Tool-use</div>
       <div class="t3"><b>Mason Mines</b> · <b>Yewon Song</b><br>COMP 590H · Fri Dec 4, 2026</div>
     </div>
-    <div class="exam" role="img" aria-label="Yewon's NRC exam paper with a superheat question">
-      <div class="eh"><div class="org">U.S. NRC · Generic Fundamentals<br>Examination · Thermodynamics</div><img src="yewon.png" alt=""></div>
+    <div class="examwrap"><div class="yr"><img src="yewon.png" alt="Yewon">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M84 6 q5 9 0 13 q-5 -4 0 -13z" fill="#60a5fa"/><path d="M95 22 q4 7 0 10 q-4 -3 0 -10z" fill="#60a5fa"/><path d="M4 14 q4 7 0 10 q-4 -3 0 -10z" fill="#60a5fa"/>
+          <path d="M-6 52 l8 -4 l-6 9 l9 -3" stroke="#e34948" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg><div class="bubble">which one was it again?!</div></div><div class="exam" role="img" aria-label="Yewon's NRC exam paper with a superheat question">
+      <div class="eh"><div class="org">U.S. NRC · Generic Fundamentals<br>Examination · Thermodynamics</div></div>
       <div class="name">Name: <u>Yewon Song</u></div>
       <div class="qn">QUESTION 3 · PWR BANK P1275</div>
       <div class="stem">For steam at <b>230 psia</b> and <b>900 °F</b>, what is the approximate amount of superheat?</div>
-      <ol><li class=""><span class="bub">A</span>368 °F</li><li class=""><span class="bub">B</span>393 °F</li><li class=""><span class="bub">C</span>506 °F</li><li class=""><span class="bub">D</span>535 °F</li></ol><div class="pencil">hmm… my practice quiz said 393?</div>
-    </div>
+      <ol><li class=""><span class="bub">A</span>368 °F</li><li class=""><span class="bub">B</span>393 °F</li><li class=""><span class="bub">C</span>506 °F</li><li class=""><span class="bub">D</span>535 °F</li></ol><div class="pencil">my practice quiz said 393…?</div>
+    </div></div>
   </div>
   <aside class="notes" data-who="Mason">Hi, we're Mason and Yewon. Our project asks whether a coding agent gets nuclear exam questions right more often when it can call a steam-property tool, and what that costs. (≈12 s)</aside>
 </section>
@@ -309,7 +321,10 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">the motivating case</div>
   <h1>Yewon wants to run a reactor</h1>
   <div class="viz"><div class="flow" id="story-flow">
-    <div class="fcard step"><div class="yfig" data-scene="study"></div><div class="t">Studies the fundamentals</div><div class="s">Exam thermo is mostly looking up steam properties in printed tables.</div></div>
+    <div class="fcard step"><div class="yfig" data-scene="study"></div><div class="t">Studies the fundamentals</div><div class="s">Exam thermo is mostly looking up steam properties in printed tables.</div>
+      <pre class="mini">   P    Tsat     hg
+ 200.0  381.81  1198.8
+ 250.0  400.98  1201.6</pre></div>
     <div class="fcard step"><div class="yfig" data-scene="ask"></div><div class="t">Asks a chatbot for practice quizzes</div><div class="s">Questions in the style of the real exam, with answer keys.</div></div>
     <div class="fcard step"><div class="yfig" data-scene="memorize"></div><div class="t">Studies the keys</div><div class="s">She trusts the numbers and learns them.</div></div>
     <div class="fcard step bad"><div class="yfig" data-scene="exam"></div><div class="t">Fails the NRC exam</div><div class="s">Without tools, the keys are wrong roughly 1 time in 3.</div></div>
@@ -359,7 +374,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <!-- VARIANTS ================================================================ -->
 <section class="slide" data-title="Variants">
   <div class="eyebrow">the eval suite <span class="who">· Yewon</span></div>
-  <h1>Same question, <em>new numbers</em></h1>
+  <h1>Same exam question, <em>many varieties</em></h1>
   <div class="viz" id="morph">
     <div class="qcard parent" id="parent-card">
       <div class="tag">NRC GFE · P1275 · printed key</div>
@@ -367,7 +382,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="key">key: <span id="parent-key">506 °F (C)</span></div>
     </div>
   </div>
-  <aside class="notes" data-who="Yewon">The exam's question bank is public, so a model may have memorized the printed answers. That's test-set contamination. Our generator keeps the wording, draws new numbers, and computes the key with physics code. A model that only remembers 506 now gets it wrong. We built 27 templates and kept 20 questions aside as a held-out set. (≈30 s)</aside>
+  <aside class="notes" data-who="Yewon">The exam's question bank is public, so a model may have memorized the printed answers. That's test-set contamination. So PIE turns each real question into new ones: new numbers, a new scenario, a follow-up after conditions change, or an inverse question that gives the answer and asks for the input. Every key is computed with physics code, so a model that only remembers 506 gets them wrong. We built 27 templates and kept fresh questions aside as held-out sets. (≈33 s)</aside>
 </section>
 
 <!-- SETUPS ================================================================== -->
@@ -376,31 +391,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <h1>Four setups, from memory to a steam tool</h1>
   <div class="viz" id="ladder"></div>
   <aside class="notes" data-who="Yewon">Every setup is the same agent with different tools. Memory only can just submit an answer. Plus Python adds a shell; that's our baseline. Plus steam tables adds the printed tables a human candidate gets. Plus steam tool is the baseline with our tool and a one-page instruction file. Comparing the last one to Python isolates the tool. (≈30 s)</aside>
-</section>
-
-<!-- EXPERIMENTS · WHAT THE PRINTED TABLES LOOK LIKE ============================= -->
-<section class="slide" data-title="Tables">
-  <div class="eyebrow">what "+ steam tables" gets <span class="who">· Yewon</span></div>
-  <h1>The printed steam tables, and why they take work</h1>
-  <div class="viz"><div class="tbl">
-<pre><span class="hd">SATURATED WATER AND STEAM, BY PRESSURE
-Units: P psia, T degF, h Btu/lbm. Source: IAPWS-IF97.
-
-    P       Tsat       hf       hfg       hg</span>
-  180.0   373.08   346.21   851.1   1197.3
-<span class="hit">  200.0   381.81   355.53   843.3   1198.8</span>
-<span class="gap">  230.0   ??????   ← not a row: interpolate</span>
-<span class="hit">  250.0   400.98   376.16   825.4   1201.6</span>
-  300.0   417.37   394.00   809.4   1203.4
-  350.0   431.75   409.84   794.6   1204.5</pre>
-    <div class="steps"><ol>
-      <li>Find the rows around 230 psia (3 files, about 1,300 lines).</li>
-      <li>Interpolate: <code>381.81 + 0.6 × (400.98 − 381.81) ≈ 393.3 °F</code></li>
-      <li>Subtract: <code>900 − 393.3 ≈ 507 °F</code> of superheat (key: 506).</li>
-    </ol>
-    <div class="take">The data is all there, like retrieval. The model still has to find the right rows and do the math. The steam tool does steps 1 and 2 exactly, in one call.</div></div>
-  </div></div>
-  <aside class="notes" data-who="Yewon">This is what the steam-tables setup gets: the same kind of printed tables a candidate uses, three files and about thirteen hundred lines. 230 psia isn't a row, so you find the rows around it, interpolate, and subtract. It works, which is why tables help, but the model has to search and do the arithmetic itself. Our tool does the lookup and interpolation exactly in one call. (≈25 s)</aside>
 </section>
 
 <!-- TRACE =================================================================== -->
@@ -448,13 +438,21 @@ Units: P psia, T degF, h Btu/lbm. Source: IAPWS-IF97.
   <aside class="notes" data-who="Mason">Here's what happened. (≈3 s)</aside>
 </section>
 
+<!-- RESULTS · MANY MODELS (follow-up, smoke test) ================================ -->
+<section class="slide" data-title="Models">
+  <div class="eyebrow">17 models from different labs · practice set</div>
+  <h1>The tool helped 15 of 17 models</h1>
+  <div class="viz"><svg id="models-viz" class="mbars" viewBox="0 0 1000 440" role="img" aria-label="Accuracy with Python only and with the steam tool for 17 models"></svg></div>
+  <aside class="notes" data-who="Mason">Here's the widest view first. We ran seventeen models from different labs, open and closed, small and large. Orange is the model with Python, purple adds our steam tool, and the number on the right is the gain. It helped fifteen of the seventeen, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent: a nine-billion-parameter Qwen model went from 55 to 100. The two at the bottom mostly never managed to call the tool. This is a quick test, twenty practice questions and one try each. Next, the controlled study behind it. (≈38 s)</aside>
+</section>
+
 <!-- HEADLINE: before / after ================================================ -->
 <section class="slide" data-title="Tool effect" data-results>
   <div class="stamp">PLACEHOLDER</div>
   <div class="eyebrow">held-out set · baseline vs. tool</div>
   <h1>Adding the tool raised accuracy by about 20 points</h1>
   <div class="viz"><div class="ba" id="ba"></div></div>
-  <aside class="notes" data-who="Mason">This is the main result, on the 20 held-out questions. With Python only, luna got 70 percent and terra 73. Add the steam tool and they reach 90 and almost 92. That's a gain of about 20 points for luna and 18 for terra. Printed tables landed in between, and Python alone barely beat memory. (≈30 s) [If asked: six memory-only and Python-only runs hit our 30-second API timeout and count as wrong; without them, luna's gain is about 16 points.]</aside>
+  <aside class="notes" data-who="Mason">Now the controlled, pre-registered study: two GPT models on 20 held-out questions. With Python only, luna got 70 percent and terra 73. Add the steam tool and they reach 90 and almost 92. That's a gain of about 20 points for luna and 18 for terra. Printed tables landed in between, and Python alone barely beat memory. (≈30 s) [If asked: six memory-only and Python-only runs hit our 30-second API timeout and count as wrong; without them, luna's gain is about 16 points.]</aside>
 </section>
 
 <!-- PAYOFF: the same question, with the tool ============================== -->
@@ -504,14 +502,6 @@ Units: P psia, T degF, h Btu/lbm. Source: IAPWS-IF97.
   <aside class="notes" data-who="Mason">The main study missed 95, so we read all eleven wrong runs. Six were one vaguely worded question, which is a bug in our benchmark, so we reworded it. Two were answers never submitted, fixed with a reminder. Three were rounding and converting units by hand, so we gave the tool unit-conversion helpers. With those fixes both models scored 100 percent on the practice questions, every one of 162 runs. That's on the questions we designed the fixes from, so a held-out check on 54 fresh questions is running now. (≈35 s)</aside>
 </section>
 
-<!-- RESULTS · MANY MODELS (follow-up, smoke test) ================================ -->
-<section class="slide" data-title="Models">
-  <div class="eyebrow">after the main study · 17 more models · practice set</div>
-  <h1>The tool helped 15 of 17 other models</h1>
-  <div class="viz"><svg id="models-viz" class="mbars" viewBox="0 0 1000 440" role="img" aria-label="Accuracy with Python only and with the steam tool for 17 models"></svg></div>
-  <aside class="notes" data-who="Mason">We then ran the same setups on seventeen more models from different labs, open and closed, small and large. Orange is Python only, purple adds our tool. It helped fifteen of them, often by thirty to sixty points. A nine-billion-parameter Qwen model went from 55 to 100 percent. The two that didn't move mostly never managed to call the tool at all. This is a quick check, twenty practice questions and one try each, so treat it as a ranking, not a result. (≈35 s)</aside>
-</section>
-
 <!-- SECTION 04 · CONCLUSION =============================================== -->
 <section class="slide divider" data-title="Conclusion">
   <div class="num">04</div>
@@ -553,13 +543,18 @@ Units: P psia, T degF, h Btu/lbm. Source: IAPWS-IF97.
       <div class="t2">Code, tasks, every run's results · writeup on GitHub Pages</div>
       <div class="t3">Thanks to Kris Jordan and COMP 590H. AI-assisted: see the writeup's disclosure.</div>
     </div>
-    <div class="exam" role="img" aria-label="Yewon's NRC exam paper with a superheat question">
-      <div class="eh"><div class="org">U.S. NRC · Generic Fundamentals<br>Examination · Thermodynamics</div><img src="yewon.png" alt=""></div>
+    <div class="examwrap"><div class="yr"><img src="yewon.png" alt="Yewon">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <g fill="#6250d6"><circle cx="-2" cy="8" r="3"/><circle cx="104" cy="12" r="2.5"/></g><g fill="#eb6834"><circle cx="96" cy="-2" r="2.5"/><circle cx="2" cy="96" r="2.5"/></g>
+          <g fill="#1baf7a"><rect x="102" y="40" width="5" height="5" transform="rotate(20 104 42)"/><rect x="-9" y="44" width="5" height="5" transform="rotate(-25 -6 46)"/></g>
+          <path d="M50 -10 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1z" fill="#fbbf24"/>
+        </svg><div class="bubble">passed! 🎉</div></div><div class="exam" role="img" aria-label="Yewon's NRC exam paper with a superheat question">
+      <div class="eh"><div class="org">U.S. NRC · Generic Fundamentals<br>Examination · Thermodynamics</div></div>
       <div class="name">Name: <u>Yewon Song</u></div>
       <div class="qn">QUESTION 3 · PWR BANK P1275</div>
       <div class="stem">For steam at <b>230 psia</b> and <b>900 °F</b>, what is the approximate amount of superheat?</div>
       <ol><li class=""><span class="bub">A</span>368 °F</li><li class=""><span class="bub">B</span>393 °F</li><li class="right"><span class="bub">C</span>506 °F</li><li class=""><span class="bub">D</span>535 °F</li></ol><div class="grade">✓ C · checked against a key computed by physics code</div>
-    </div>
+    </div><div class="stamp-pass">PASSED</div></div>
   </div>
   <aside class="notes" data-who="Mason">Thanks. Happy to take questions. The writeup has every number and how to rerun it. (≈6 s)</aside>
 </section>
@@ -3171,6 +3166,12 @@ BUILD["PIVOT"] = s => drawDome(s.querySelector("#dome-title"), {axes:true});
 BUILD["Questions"] = s => drawDome(s.querySelector("#dome-end"));
 
 // --- 2: a question morphing into seeded variants --------------------------
+// Four kinds of new question built from one exam item (real items: seed-22 variant and Yewon's perturbation set).
+const VARIETIES = [
+  ["new numbers", 'For steam at <span class="num">310</span> psia and <span class="num">630</span>°F, what is the approximate amount of superheat?', "209.6 °F"],
+  ["new scenario", 'A steam-line operating point is <span class="num">300</span> psia and <span class="num">557</span>°F. What is the steam superheat?', "139.6 °F"],
+  ["follow-up", 'Then pressure drops to <span class="num">260</span> psia at the same temperature. What is the change in superheat?', "+12.9 °F"],
+  ["inverse", 'Steam at <span class="num">680</span> psia has <span class="num">70.1</span>°F of superheat. What is its temperature?', "570.0 °F"]];
 const VARIANTS = [["310","630","209.6 °F"],["850","940","414.7 °F"],["650","940","445.1 °F"],["580","800","317.4 °F"]];
 BUILD["Variants"] = s => {
   const box = s.querySelector("#morph");
@@ -3180,10 +3181,10 @@ BUILD["Variants"] = s => {
   s.querySelector("#parent-key").innerHTML = "506 °F (C)";
   const nums = parent.querySelectorAll(".num");
   // Make 4 variant cards that fan out to the right, each with new numbers.
-  const cards = VARIANTS.map(([p,t,key], i) => {
+  const cards = VARIETIES.map(([kind, html, key], i) => {
     const c = document.createElement("div");
     c.className = "qcard child";
-    c.innerHTML = `<div class="tag">variant · seed 22 · v${i}</div>For steam at <span class="num">${p}</span> psia and <span class="num">${t}</span>°F, what is the approximate amount of superheat?<div class="key">key (IAPWS-95): <b>${key}</b></div>`;
+    c.innerHTML = `<div class="tag">${kind}</div>${html}<div class="key">key (physics code): <b>${key}</b></div>`;
     box.appendChild(c); return c;
   });
   // Roll the parent's numbers like a slot machine, then fan out the variants.
@@ -3193,7 +3194,7 @@ BUILD["Variants"] = s => {
   later(() => {
     parent.classList.add("moved");
     cards.forEach((c, i) => {
-      const dx = 14, dy = (i - 1.5) * 9.6;
+      const dx = 4 + (i % 2) * 26.5, dy = (Math.floor(i / 2) - 0.5) * 15;  // 2 x 2 grid
       later(() => { c.style.opacity = 1; c.style.transform = `translate(-50%,-50%) translate(${dx}cqw,${dy}cqw) scale(1)`; }, i*180);
     });
     later(() => { s.querySelector("#parent-key").innerHTML = "<s>506 °F</s> → a model that answers 506 is replaying memory"; }, 1100);
@@ -3375,7 +3376,7 @@ BUILD["Trace"] = s => {
     const line = document.createElement("div"); line.className = "line";
     line.innerHTML = `<span class="who">${label[step.k] || step.k}</span><span class="${step.k === "bad" ? "call" : step.k}"></span>`;
     const span = line.lastChild;
-    const finish = () => { span.innerHTML = paint(step.t); if (step.note) { const n = document.createElement("span"); n.className = "note"; n.textContent = step.note; line.appendChild(n); } };
+    const finish = () => { span.innerHTML = paint(step.t); };
     later(() => {
       term.appendChild(line);
       if (still || !(step.k === "call" || step.k === "q")) { finish(); return; }
@@ -3740,18 +3741,22 @@ const MODELS = [["Qwen3.5 9B",55,100,"0/20"],["DeepSeek V4 Flash",40,100,"0/20"]
   ["GPT-4o-mini",10,40,"1/20"],["Gemma 4 26B",0,30,"14/20"],["Nova Micro",8,18,"4/40"],["Llama 3.1 8B",0,0,"8/20"],["Command R7B",0,0,"17/20"]];
 BUILD["Models"] = s => {
   const svg = s.querySelector("#models-viz"); clear(svg);
-  const x0 = 250, w = 640, X = v => x0 + v/100*w, rowH = 22.5;
-  [0,25,50,75,100].forEach(v => { el("line", {x1:X(v), x2:X(v), y1:12, y2:12+MODELS.length*rowH, stroke:"var(--line)"}, svg);
-    el("text", {x:X(v), y:28+MODELS.length*rowH, "text-anchor":"middle", class:"label"}, svg, v + "%"); });
+  const x0 = 220, w = 600, X = v => x0 + v/100*w, rowH = 22.5, top = 12;
+  [0,25,50,75,100].forEach(v => { el("line", {x1:X(v), x2:X(v), y1:top, y2:top+MODELS.length*rowH, stroke:"var(--line)"}, svg);
+    el("text", {x:X(v), y:top+16+MODELS.length*rowH, "text-anchor":"middle", class:"label"}, svg, v + "%"); });
+  el("text", {x:X(100)+70, y:top-2, "text-anchor":"middle", class:"label"}, svg, "gain");
   MODELS.forEach(([name, a1, b, ns], i) => {
-    const y = 14 + i*rowH, g = el("g", {class:"step"}, svg), weak = +ns.split("/")[0] >= 0.25*(+ns.split("/")[1]);
-    el("text", {x:x0-10, y:y+15, "text-anchor":"end", class:"label-ink", "font-size":13}, g, name + (weak ? " ⚠" : ""));
+    const y = top + i*rowH, g = el("g", {class:"step"}, svg), weak = +ns.split("/")[0] >= 0.25*(+ns.split("/")[1]), best = b >= 95;
+    if (best) el("rect", {x:0, y:y, width:X(100)+110, height:rowH-1, rx:4, fill:"#ede9fe"}, g);
+    el("text", {x:x0-10, y:y+15, "text-anchor":"end", class:"label-ink", "font-size":13, "font-weight":best ? 700 : 400}, g, name + (weak ? " ⚠" : ""));
     el("rect", {x:x0, y:y+3, width:Math.max(2, X(a1)-x0), height:7, rx:2, fill:"var(--a1)"}, g);
     el("rect", {x:x0, y:y+11, width:Math.max(2, X(b)-x0), height:9, rx:2, fill:"var(--b)"}, g);
     el("text", {x:X(b)+6, y:y+20, class:"label-ink", "font-size":12, "font-weight":700}, g, b + "%");
+    const d = b - a1;
+    el("text", {x:X(100)+70, y:y+17, "text-anchor":"middle", class:"big", "font-size":17, fill: d > 0 ? "var(--good)" : "var(--faint)"}, g, (d > 0 ? "+" : "±") + d);
     later(() => g.classList.add("in"), 150 + i*70);
   });
-  el("text", {x:x0, y:430, class:"label"}, svg, "orange: + Python · purple: + Steam tool · ⚠ often never submitted · 20 practice questions, 1 try");
+  el("text", {x:x0, y:430, class:"label"}, svg, "orange: + Python · purple: + Steam tool · gain in points · ⚠ often never submitted");
 };
 
 // ---------- Yewon (her photo, used with her OK) with a small prop for each scene ----------
