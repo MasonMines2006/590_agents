@@ -1,7 +1,7 @@
 # PIVOT talk script (COMP 590H, Fri Dec 4, 12–3 PM slot)
 
 Mason Mines and Yewon Song. The slot is 12 minutes **including 2 for questions**, so we talk for 10 at most.
-This script runs about **9.0 minutes** of speech, which leaves room for pauses and clicks.
+This script runs about **8.9 minutes** of speech, which leaves room for pauses and clicks.
 
 The deck is `docs/slides/index.html` on branch `pivot/audience-pass`. The same text is in the speaker notes:
 open the deck and press **N** for presenter view (notes, next slide, timer).
@@ -14,7 +14,7 @@ Slide 6 has **4 clicks** before it moves on. To see every reveal at once (printi
 | Part | Slides | Speaker | Time |
 |---|---|---|---|
 | 01 Introduction | 1–6 | Mason | ~2:15 |
-| 02 Experiments | 7–11 | Yewon | ~2:28 |
+| 02 Experiments | 7–11 | Yewon | ~2:23 |
 | 03 Results | 12–17 | Mason (16 Yewon) | ~2:40 |
 | 04 Conclusion | 18–21 | Mason | ~1:39 |
 
@@ -61,8 +61,8 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 ### 10 · One run of the steam tool (Yewon, ~42 s)
 > Here's one real run with the tool. The question asks for the superheat of steam at 490 psia and 860 degrees. The agent reads the tool's instruction file, asks the tool for the boiling point at 490 psia, gets 465, subtracts, and submits 395. The grader checks it against the physics key and marks it correct. Every run works like this one: it's a Harbor task, a fresh Docker container with the agent installed, graded by code against the physics key, with a five-minute limit. Harbor saves the whole trajectory, which is where this trace comes from.
 
-### 11 · The fine print (Yewon, ~40 s)
-> The fine print is on this slide so we don't spend time on it. We merged our two harnesses, so every setup runs the same loop. The grader uses a different steam formulation and library than the tool, so the tool never grades itself. Only the tool setup can reach a steam library, and we checked every run. Every setup gets the same budget. And the held-out set ran once, on frozen code. The point is that the tool is the only difference.
+### 11 · Only the tools change (Yewon, ~35 s)
+> This is how we kept it fair. On the left are the four setups, and the tools are the only thing that differs. Everything on the right is the same for all of them: one merged harness, one budget, a fresh sandbox for every run, and a grader that uses a different steam formulation from the tool, so the tool never grades itself. We checked every run for a steam library, and the held-out set ran once on frozen code.
 
 
 ## 03 Results

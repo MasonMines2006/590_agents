@@ -34,7 +34,7 @@ body{background:#0b1020;color:var(--ink);font-family:var(--body);display:grid;pl
 .eyebrow{font-family:var(--mono);font-size:.95cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--b);
   display:flex;gap:1cqw;align-items:center}
 .eyebrow .who{color:var(--faint)}
-h1{font-family:var(--display);font-weight:800;font-size:4.6cqw;line-height:.95;margin:.6cqw 0 0;letter-spacing:.005em}
+h1{font-family:var(--display);font-weight:800;font-size:4.6cqw;line-height:.95;margin:.2cqw 0 0;letter-spacing:.005em}
 h1 em{font-style:normal;color:var(--b)}
 .viz{flex:1;min-height:0;position:relative;margin-top:1.6cqw}
 .viz svg{width:100%;height:100%;display:block;overflow:visible}
@@ -230,6 +230,18 @@ svg .step.in{transform:none}
 .emat td{text-align:center;border-radius:.6cqw;padding:.7cqw .4cqw;width:9cqw}
 .emat td b{display:block;font-family:var(--display);font-size:2.4cqw;line-height:1} .emat td small{font-family:var(--mono);font-size:.8cqw;opacity:.8}
 .emat .take{font-size:1.5cqw;line-height:1.45;color:var(--ink2);padding:1.2cqw 1.4cqw;border-left:.35cqw solid var(--b);background:#f5f3ff}
+.fair{position:absolute;inset:.4cqw 0 0;display:grid;grid-template-columns:1fr 1.35fr;grid-template-rows:1fr auto;gap:1.4cqw 3.4cqw}
+.fair .lhead{font-family:var(--mono);font-size:.9cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:.4cqw}
+.fair .lanes,.fair .pipe{display:flex;flex-direction:column;gap:.8cqw;position:relative}
+.fair .lane{display:flex;justify-content:space-between;align-items:center;padding:1cqw 1.4cqw;border-radius:.8cqw;background:#fff;border:1px solid var(--line);border-left:.6cqw solid var(--c)}
+.fair .lane b{font-family:var(--display);font-size:2cqw;color:var(--c)} .fair .lane span{font-family:var(--mono);font-size:.95cqw;color:var(--ink2)}
+.fair .lanes::after{content:"→";position:absolute;right:-2.7cqw;top:50%;font-size:2.6cqw;color:var(--faint)}
+.fair .stage{padding:.85cqw 1.4cqw;border-radius:.8cqw;background:var(--wash);border:1px solid var(--line)}
+.fair .stage b{display:block;font-family:var(--display);font-size:1.75cqw;color:var(--ink)} .fair .stage span{font-size:1.15cqw;color:var(--ink2)}
+.fair .stage.grade{background:#ecfdf5;border-color:#a7f3d0}
+.fair .chips{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
+.fair .chips div{background:#fff;border:1px solid var(--line);border-radius:.8cqw;padding:.8cqw 1.2cqw;font-size:1.15cqw;color:var(--ink2);display:flex;gap:1cqw;align-items:center}
+.fair .chips b{font-family:var(--display);font-size:2.6cqw;color:var(--b)}
 .pert{position:absolute;inset:1.4cqw 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:1.6cqw 2cqw}
 .pcard .k{font-family:var(--mono);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
@@ -300,7 +312,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- 2 · OUTLINE ============================================================ -->
 <section class="slide agenda" data-title="Outline">
-  <div class="eyebrow">outline</div>
   <h1>How this talk runs</h1>
   <div class="rail">
     <div><b>01</b>Introduction<span>A trainee, a chatbot, and what we set out to build</span></div>
@@ -322,7 +333,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- STORY ================================================================== -->
 <section class="slide" data-title="Story">
-  <div class="eyebrow">the motivating case</div>
   <h1>Yewon wants to run a reactor</h1>
   <div class="viz"><div class="flow" id="story-flow">
     <div class="fcard step"><div class="yfig" data-scene="study"></div><div class="t">Studies the fundamentals</div><div class="s">Exam thermo is mostly looking up steam properties in printed tables.</div>
@@ -338,7 +348,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- PROBLEM ================================================================= -->
 <section class="slide" data-title="Problem">
-  <div class="eyebrow">the problem, on one real exam question</div>
   <h1>Ask the same question, get a different key each time</h1>
   <div class="viz"><svg id="problem-viz" viewBox="0 0 1000 430" role="img" aria-label="Answers to one held-out question from memory and with Python scatter around the key"></svg></div>
   <aside class="notes" data-who="Mason">Here is one real held-out question: steam at 390 psia and 577 degrees, how much heat can it lose before droplets form? psia is absolute pressure. The key is 89.5, and the green band is our 1 percent tolerance. From memory, the two models answered anywhere from 60 to 90 and got it right three times out of six. With Python they got none of six; the closest was 92, about 3 percent off. Across all twenty questions, memory alone was within 1 percent 68 and 73 percent of the time, and within 5 percent about 85 to 90 percent of the time. (≈38 s)</aside>
@@ -347,7 +356,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- MISSION: nested rings, one per click ================================== -->
 <section class="slide" data-title="Mission">
-  <div class="eyebrow">what we built</div>
   <h1>An agent with a physics tool, inside a physics-graded benchmark</h1>
   <div class="viz"><div class="rings">
     <svg id="rings-viz" viewBox="0 0 440 440" role="img" aria-label="Nested rings: LLM inside the agent harness, inside the physics tool layer, inside the PIE benchmark"></svg>
@@ -377,7 +385,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- VARIANTS ================================================================ -->
 <section class="slide" data-title="Variants">
-  <div class="eyebrow">the eval suite <span class="who">· Yewon</span></div>
   <h1>Same exam question, <em>many varieties</em></h1>
   <div class="viz" id="morph">
     <div class="qcard parent" id="parent-card">
@@ -391,7 +398,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- SETUPS ================================================================== -->
 <section class="slide" data-title="Arms">
-  <div class="eyebrow">what we compared <span class="who">· Yewon</span></div>
   <h1>Four setups, from memory to a steam tool</h1>
   <div class="viz" id="ladder"></div>
   <aside class="notes" data-who="Yewon">Every setup is the same agent with different tools. Memory only can just submit an answer. Plus Python adds a shell; that's our baseline. Plus steam tables adds the printed tables a human candidate gets. Plus steam tool is the baseline with our tool and a one-page instruction file. Comparing the last one to Python isolates the tool. (≈30 s)</aside>
@@ -400,7 +406,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <!-- TRACE =================================================================== -->
 <section class="slide" data-title="Trace" data-results>
   <div class="stamp">PLACEHOLDER</div>
-  <div class="eyebrow">one execution trace <span class="who">· Yewon</span></div>
   <h1 id="trace-title">One run of the steam tool</h1>
   <div class="viz">
     <div class="term" id="term"></div>
@@ -420,17 +425,29 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- DETAILS (all the fine print on one slide) =============================== -->
 <section class="slide" data-title="Details">
-  <div class="eyebrow">how we kept it fair <span class="who">· Yewon</span></div>
-  <h1>The fine print</h1>
-  <div class="viz"><div class="details">
-    <div><b>Harness</b>Mason's agent as the base (several tools, Harbor tracing, skill files), with Yewon's safety parts merged in: bounded shell output, run and token limits, reply status checks, secret redaction. Every setup runs this one loop.</div>
-    <div><b>Grading</b>The tool uses IF97. The grader uses IAPWS-95, the more precise scientific formulation, through a different library (CoolProp). An answer is right within 1% of the key. No LLM judge.</div>
-    <div><b>Leak check</b>Only the steam-tool setup has a steam library. The other shells can't install packages, and every run logs whether one was importable. None was.</div>
-    <div><b>Budget</b>Same for every setup: 15 model turns, about 8,000 output tokens per call, 5 minutes per run. Two models from one family: luna (smaller) and terra (larger).</div>
-    <div><b>Held-out set</b>Built on 54 development questions. Then the code was frozen and tagged, and 20 held-out questions ran once: 20 × 3 trials × 4 setups × 2 models = 480 scored runs (3 interrupted runs were rerun).</div>
-    <div class="take"><b>Key takeaway</b>The only thing that changes between the baseline and the tool setup is the tool.</div>
+  <h1>Only the tools change</h1>
+  <div class="viz"><div class="fair">
+    <div class="lanes">
+      <div class="lhead">tools (the only difference)</div>
+      <div class="lane" style="--c:var(--a0)"><b>Memory only</b><span>submit_answer</span></div>
+      <div class="lane" style="--c:var(--a1)"><b>+ Python</b><span>+ shell, no steam data</span></div>
+      <div class="lane" style="--c:var(--a2)"><b>+ Steam tables</b><span>+ printed table files</span></div>
+      <div class="lane" style="--c:var(--b)"><b>+ Steam tool</b><span>+ steam_properties</span></div>
+    </div>
+    <div class="pipe">
+      <div class="lhead">the same for every setup</div>
+      <div class="stage"><b>One harness</b><span>Mason's agent loop + Yewon's limits, status checks, secret redaction</span></div>
+      <div class="stage"><b>One budget</b><span>15 turns · ~8k output tokens per call · 5 min</span></div>
+      <div class="stage"><b>Fresh sandbox</b><span>a new Docker container per run; can't install packages</span></div>
+      <div class="stage grade"><b>Physics grader</b><span>IAPWS-95 via CoolProp, not the tool's IF97 · within 1% · no LLM judge</span></div>
+    </div>
+    <div class="chips">
+      <div><b>0</b> of 360 runs in the other setups could import a steam library</div>
+      <div><b>1</b> held-out run, on frozen, tagged code</div>
+      <div><b>480</b> scored runs: 20 questions × 3 tries × 4 setups × 2 models</div>
+    </div>
   </div></div>
-  <aside class="notes" data-who="Yewon">The fine print is on this slide so we don't spend time on it. We merged our two harnesses, so every setup runs the same loop. The grader uses a different steam formulation and library than the tool, so the tool never grades itself. Only the tool setup can reach a steam library, and we checked every run. Every setup gets the same budget. And the held-out set ran once, on frozen code. The point is that the tool is the only difference. (≈40 s)</aside>
+  <aside class="notes" data-who="Yewon">This is how we kept it fair. On the left are the four setups, and the tools are the only thing that differs. Everything on the right is the same for all of them: one merged harness, one budget, a fresh sandbox for every run, and a grader that uses a different steam formulation from the tool, so the tool never grades itself. We checked every run for a steam library, and the held-out set ran once on frozen code. (≈35 s)</aside>
 </section>
 
 <!-- SECTION 03 · RESULTS ================================================== -->
@@ -444,16 +461,14 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- RESULTS · MANY MODELS (follow-up, smoke test) ================================ -->
 <section class="slide" data-title="Models">
-  <div class="eyebrow">main study: 2 models, held-out, 3 tries · then 17 more models, practice set, 1 try</div>
   <h1>The tool helped 17 of 19 models</h1>
-  <div class="viz"><svg id="models-viz" class="mbars" viewBox="0 0 1000 470" role="img" aria-label="Accuracy with Python only and with the steam tool for 17 models"></svg></div>
+  <div class="viz"><svg id="models-viz" class="mbars" viewBox="0 0 1000 485" role="img" aria-label="Accuracy with Python only and with the steam tool for 17 models"></svg></div>
   <aside class="notes" data-who="Mason">Here are all the results on one chart. The top two rows are our main, pre-registered study: two GPT models on 20 held-out questions, three tries each. With Python only they got 70 and 73 percent; with our steam tool, 90 and 92, a gain of about 20 points. Below that, we ran seventeen more models from different labs as a quick test. The tool helped fifteen of them, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent, like a nine-billion-parameter Qwen model going from 55 to 100. The two at the bottom mostly never managed to call the tool. (≈45 s)</aside>
 </section>
 
 <!-- PAYOFF: the same question, with the tool ============================== -->
 <section class="slide" data-title="Payoff" data-results>
   <div class="stamp">PLACEHOLDER</div>
-  <div class="eyebrow">back to the question from the start</div>
   <h1>With the tool, every answer landed on the key</h1>
   <div class="viz"><svg id="payoff-viz" viewBox="0 0 1000 430" role="img" aria-label="The same question: memory and Python scatter, the steam tool lands on the key in all six runs"></svg></div>
   <aside class="notes" data-who="Mason">Remember this question? Same chart, with the steam tool added at the bottom. All six runs land on the key. (≈12 s)</aside>
@@ -462,7 +477,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <!-- COST ==================================================================== -->
 <section class="slide" data-title="Cost" data-results>
   <div class="stamp">PLACEHOLDER</div>
-  <div class="eyebrow">tokens per correct answer (lower is cheaper)</div>
   <h1>The tool costs less than tables, more than Python</h1>
   <div class="viz"><svg id="cost-viz" viewBox="0 0 1000 430" role="img" aria-label="Tokens per correct answer for each setup and model"></svg></div>
   <aside class="notes" data-who="Mason">Cost, as tokens per correct answer. The tool costs more than Python alone, so we missed our token target. But the fair comparison is the printed tables, which is what a human gets: tables cost more than twice as much per correct answer. Time per run was about the same everywhere. (≈30 s)</aside>
@@ -470,7 +484,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- RESULTS · PERTURBATIONS (Yewon) ============================================ -->
 <section class="slide" data-title="Perturbations">
-  <div class="eyebrow">harder question types <span class="who">· Yewon</span></div>
   <h1>Follow-ups and inverse questions: the same gain</h1>
   <div class="viz"><div class="pert">
     <div class="pcard"><div class="k">follow-up question</div><div class="ex">"Steam is at 300 psia and 557 °F. What is its superheat?" Then: the pressure changes, what is the change in superheat?</div>
@@ -486,11 +499,10 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- RESULTS · WHERE THE WRONG ANSWERS COME FROM (held-out, both models) ============ -->
 <section class="slide" data-title="Errors">
-  <div class="eyebrow">held-out main study · share of runs wrong · both models</div>
   <h1>Where the wrong answers come from</h1>
   <div class="viz"><div class="emat">
     <table><tr><th></th><th style="color:var(--a0)">Memory only</th><th style="color:var(--a1)">+ Python</th><th style="color:var(--a2)">+ Steam tables</th><th style="color:var(--b)">+ Steam tool</th></tr><tr><th><b>Unit conversions</b><small>gauge ↔ absolute, vacuum</small></th><td style="background:rgba(227,73,72,0.28);color:var(--ink)"><b>17%</b><small>2/12</small></td><td style="background:rgba(227,73,72,0.08);color:var(--ink)"><b>0%</b><small>0/12</small></td><td style="background:rgba(227,73,72,0.08);color:var(--ink)"><b>0%</b><small>0/12</small></td><td style="background:rgba(227,73,72,0.17);color:var(--ink)"><b>8%</b><small>1/12</small></td></tr><tr><th><b>State lookups</b><small>boiling point, superheat, quality</small></th><td style="background:rgba(227,73,72,0.21);color:var(--ink)"><b>11%</b><small>4/36</small></td><td style="background:rgba(227,73,72,0.17);color:var(--ink)"><b>8%</b><small>3/36</small></td><td style="background:rgba(227,73,72,0.24);color:var(--ink)"><b>14%</b><small>5/36</small></td><td style="background:rgba(227,73,72,0.15);color:var(--ink)"><b>6%</b><small>2/36</small></td></tr><tr><th><b>Heat and energy</b><small>heat to add or remove</small></th><td style="background:rgba(227,73,72,0.30);color:var(--ink)"><b>19%</b><small>7/36</small></td><td style="background:rgba(227,73,72,0.41);color:var(--ink)"><b>28%</b><small>10/36</small></td><td style="background:rgba(227,73,72,0.21);color:var(--ink)"><b>11%</b><small>4/36</small></td><td style="background:rgba(227,73,72,0.15);color:var(--ink)"><b>6%</b><small>2/36</small></td></tr><tr><th><b>Throttling</b><small>temperature after a valve</small></th><td style="background:rgba(227,73,72,0.76);color:#fff"><b>58%</b><small>7/12</small></td><td style="background:rgba(227,73,72,0.90);color:#fff"><b>83%</b><small>10/12</small></td><td style="background:rgba(227,73,72,0.37);color:var(--ink)"><b>25%</b><small>3/12</small></td><td style="background:rgba(227,73,72,0.08);color:var(--ink)"><b>0%</b><small>0/12</small></td></tr><tr><th><b>Turbines and cycles</b><small>work, efficiency, power</small></th><td style="background:rgba(227,73,72,0.81);color:#fff"><b>62%</b><small>15/24</small></td><td style="background:rgba(227,73,72,0.62);color:#fff"><b>46%</b><small>11/24</small></td><td style="background:rgba(227,73,72,0.42);color:var(--ink)"><b>29%</b><small>7/24</small></td><td style="background:rgba(227,73,72,0.37);color:var(--ink)"><b>25%</b><small>6/24</small></td></tr></table>
-    <div class="take">Single lookups are mostly fine from memory. Multi-step questions are where models go wrong, and where the tool helps most: throttling drops from 83% wrong to 0%. All six turbine misses with the tool are one vaguely worded efficiency question.</div>
+    <div class="take"><b>Share of runs wrong</b> on the held-out main study, both models. Single lookups are mostly fine from memory. Multi-step questions are where models go wrong, and where the tool helps most: throttling drops from 83% wrong to 0%. All six turbine misses with the tool are one vaguely worded efficiency question.</div>
   </div></div>
   <aside class="notes" data-who="Mason">Where do the wrong answers come from? Each cell is the share of runs that were wrong, both models together. Single lookups, like a boiling point, are mostly fine even from memory. The trouble is multi-step questions. Throttling, the temperature after steam passes a valve, was wrong 83 percent of the time with Python and never with the tool. Turbines and cycles stay hardest, but all six tool misses there are one vaguely worded efficiency question. (≈35 s)</aside>
 </section>
@@ -506,7 +518,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- CONCLUSION ============================================================== -->
 <section class="slide" data-title="Wrap-up">
-  <div class="eyebrow">what it means</div>
   <h1>With the tool, Yewon's quizzes are right 9 times in 10</h1>
   <div class="viz"><div class="wrap3">
     <div class="wcol"><div class="k">what we learned</div><ul><li>About +20 points over Python alone.</li><li>More tokens than Python, far fewer than tables.</li><li>We missed 95% in the main study.</li><li>The tool helped 15 of 17 other models.</li></ul></div>
@@ -518,7 +529,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- CONCLUSION · BENCHMARK vs FRONTIER-LAB PRACTICE ============================ -->
 <section class="slide" data-title="Benchmark">
-  <div class="eyebrow">how PIE compares</div>
   <h1>PIE next to how frontier labs build benchmarks</h1>
   <div class="viz"><div class="wrap3">
     <div class="wcol"><div class="k">what PIE already does</div><ul><li>Fresh numbers, so models can't have memorized the keys.</li><li>Keys computed by physics code, answers graded by code.</li><li>Held-out set run once, on frozen, tagged code.</li><li>A sandbox per question, with every trace saved.</li></ul></div>
@@ -3750,7 +3760,8 @@ BUILD["Models"] = s => {
     el("text", {x:X(100)+70, y:y+16, "text-anchor":"middle", class:"big", "font-size":16, fill: d > 0 ? "var(--good)" : "var(--faint)"}, g, (d > 0 ? "+" : "±") + d);
     later(() => g.classList.add("in"), 150 + i*70);
   });
-  el("text", {x:x0, y:bottom+36, class:"label"}, svg, "orange: + Python · purple: + Steam tool · gain in points · ⚠ often never submitted");
+  el("text", {x:x0, y:bottom+34, class:"label"}, svg, "top two: main study, held-out, 3 tries · others: practice set, 1 try");
+  el("text", {x:x0, y:bottom+50, class:"label"}, svg, "orange: + Python · purple: + Steam tool · ⚠ often never submitted");
 };
 
 // ---------- Yewon (her photo, story slide only) with a prop for each scene ----------
