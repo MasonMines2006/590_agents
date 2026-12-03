@@ -159,6 +159,30 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
 <h3>Error codes on wrong runs</h3>
 <div class="tablewrap"><table id="errors-table"></table></div>
 
+<h3 id="by-topic">Where the wrong answers come from, by question type</h3>
+<p>Share of held-out runs that were wrong, both models together (2 models × 3 trials per question). The 20 questions group into five types.</p>
+<div class="tablewrap wide"><table>
+<tr><th>Question type</th><th>Memory only (A0)</th><th>+ Python (A1)</th><th>+ Steam tables (A2)</th><th>+ Steam tool (B)</th></tr>
+<tr><td>Unit conversions<br><small>gauge ↔ absolute · 2 questions</small></td><td>17% (2/12)</td><td>0% (0/12)</td><td>0% (0/12)</td><td>8% (1/12)</td></tr>
+<tr><td>State lookups<br><small>superheat, quality · 6 questions</small></td><td>11% (4/36)</td><td>8% (3/36)</td><td>14% (5/36)</td><td>6% (2/36)</td></tr>
+<tr><td>Heat and energy<br><small>heat added or removed · 6 questions</small></td><td>19% (7/36)</td><td>28% (10/36)</td><td>11% (4/36)</td><td>6% (2/36)</td></tr>
+<tr><td>Throttling<br><small>after a valve · 2 questions</small></td><td>58% (7/12)</td><td>83% (10/12)</td><td>25% (3/12)</td><td>0% (0/12)</td></tr>
+<tr><td>Turbines and cycles<br><small>work, efficiency · 4 questions</small></td><td>62% (15/24)</td><td>46% (11/24)</td><td>29% (7/24)</td><td>25% (6/24)</td></tr>
+<tr><td><strong>All 20 questions</strong></td><td><strong>29% (35/120)</strong></td><td><strong>28% (34/120)</strong></td><td><strong>16% (19/120)</strong></td><td><strong>9% (11/120)</strong></td></tr>
+</table></div>
+<p><strong>What it shows.</strong> Unit conversions and state lookups are mostly right in every setup, even from memory (0 to 17% wrong). The wrong answers pile up on questions that chain several steps. Throttling was wrong in 10 of 12 runs with Python and in none with the tool. Turbines and cycles stay hardest in every setup, but all 6 tool misses there are one question, the vaguely worded "2 percent" efficiency question (b7240, see section 08).</p>
+
+<h3 id="exam-style">Exact answers vs exam-style scoring</h3>
+<p>Our grader asks for the number itself, within 1% of the IAPWS-95 key. The real GFE is multiple choice. To see what that difference means, we rescored the same held-out runs "exam style": a run counts as right if its submitted number is closest to the correct printed option (<code>pivot/exam_style/score_exam_style.py</code>, results in <code>exam_style_heldout.json</code>; done after the study, so exploratory). In parentheses: questions missed out of 20, where a question counts as missed when at least 2 of its 3 runs were wrong.</p>
+<div class="tablewrap"><table>
+<tr><th>Setup</th><th>luna, exact (1%)</th><th>luna, exam style</th><th>terra, exact (1%)</th><th>terra, exam style</th></tr>
+<tr><td>Memory only (A0)</td><td>68.3% (7)</td><td>85.0% (3)</td><td>73.3% (6)</td><td>91.7% (2)</td></tr>
+<tr><td>+ Python (A1)</td><td>70.0% (6)</td><td>83.3% (3)</td><td>73.3% (5)</td><td>88.3% (2)</td></tr>
+<tr><td>+ Steam tables (A2)</td><td>81.7% (3)</td><td>88.3% (1)</td><td>86.7% (2)</td><td>96.7% (1)</td></tr>
+<tr><td>+ Steam tool (B)</td><td>90.0% (2)</td><td>91.7% (2)</td><td>91.7% (1)</td><td>95.0% (1)</td></tr>
+</table></div>
+<p><strong>What it shows.</strong> Scored like the exam, every setup is above 80%, memory only included. Memory gets close enough to pick the right option, but not close enough to give the number: within 1%, memory-only runs are right 68 to 73% of the time. Over memory or Python, the tool raises the exact score by about 20 points and the exam-style score by only 3 to 8. Memory answers also land on round values; on one question the memory-only answers included 60, 70, 85 and 90 for a key of 89.47. Multiple-choice scoring can hide that kind of guessing.</p>
+
 <h3 id="perturbations">Harder question types: follow-ups and inverse problems</h3>
 <p>Yewon built two perturbation types on top of PIE (branch <code>yewon/perturbations</code> of <code>nureth22-gfe-variants</code>, <code>reports/perturbations/</code>) and ran them with the same frozen A1 and B arms, both models and 3 trials per question. Keys are still computed with IAPWS-95 and graded by code.</p>
 <ul>
@@ -215,6 +239,8 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
 
 <h2 id="discussion"><span class="n">08</span>What the evidence supports</h2>
 <div id="discussion-body"><p>Discussion pending the held-out results.</p></div>
+<h3 id="claim">The claim we can defend</h3>
+<p>Scored like the multiple-choice exam, every setup is above 80%, memory only included (<a href="#exam-style">exam-style table</a>), so we do not claim that these models would fail the GFE. The claim the data supports is narrower: <strong>without a property tool, these agents are imprecise on steam-table problems and miss most multi-step ones, and a typed physics tool fixes most of that</strong> (<a href="#by-topic">wrong answers by question type</a>). Printed tables (A2) behave like retrieval: they help, but cost 2.2 to 2.5 times the tokens per correct answer and still leave the interpolation to the model. The tool does the computation itself.</p>
 
 <h2 id="limits"><span class="n">09</span>Limitations</h2>
 <ul>

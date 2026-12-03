@@ -24,4 +24,5 @@ for k in sorted(acc):
     mq=sum(1 for t,c in missq[k].items() if c>=2); mx=sum(1 for t,c in missx[k].items() if c>=2)
     out["|".join(k)]=dict(exam=round(a/n,3),exact=round(e/n,3),missed_exam=mq,missed_exact=mx,n=n)
     print(k, f"exam {a/n:.1%}  exact {e/n:.1%}  | questions missed (majority of 3, of 20): exam {mq}  exact {mx}")
-json.dump(out,open("/private/tmp/claude-501/-Users-masonmines-VSCode-Projects-590-agents/b670af87-c357-4973-8213-e5512be06272/scratchpad/exam_style.json","w"),indent=1)
+# Write next to this script so the writeup's numbers can be regenerated from the repo.
+json.dump(out,open("pivot/exam_style/exam_style_heldout.json","w"),indent=1)
