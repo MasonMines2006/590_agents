@@ -1,13 +1,19 @@
 # PIVOT talk script (COMP 590H, Fri Dec 4, 12–3 PM slot)
 
-Mason Mines and Yewon Song. The slot is 12 minutes **including 2 for questions**, so we talk for 10 at most.
-This script runs about **9.0 minutes** of speech, which leaves room for pauses and clicks.
+Mason Mines and Yewon Song. The slot is 12 minutes **including 2 for questions**,
+so we talk for 10 at most.
+This script runs about **9.6 minutes** of speech (23 slides),
+which leaves room for pauses and clicks.
 
-The deck is `docs/slides/index.html` on branch `pivot/audience-pass`. The same text is in the speaker notes:
-open the deck and press **N** for presenter view (notes, next slide, timer).
+The deck is `docs/slides/index.html` on branch `pivot/audience-pass`.
+The same text is in the speaker notes: open the deck and press **N** for presenter view
+(notes, next slide, timer). This file is generated from those notes by
+`python3 pivot/build_talk_script.py`; edit the notes, then rerun it.
 
-**Keys:** → / Space / click = next step · ← = back · N = presenter view · M = motion on/off.
-Slide 6 has **4 clicks** before it moves on. To see every reveal at once (printing, checking), add `?clicks=all` to the URL.
+**Keys:** → / Space / click = next step · ← = back · N = presenter view ·
+M = motion on/off.
+Slide 6 has **4 clicks** and slide 15 has **1 click** before moving on.
+To see every reveal at once (printing, checking), add `?clicks=all` to the URL.
 
 ## Who says what
 
@@ -15,10 +21,10 @@ Slide 6 has **4 clicks** before it moves on. To see every reveal at once (printi
 |---|---|---|---|
 | 01 Introduction | 1–6 | Mason | ~2:15 |
 | 02 Experiments | 7–11 | Yewon | ~2:23 |
-| 03 Results | 12–17 | Mason (17 Yewon) | ~2:43 |
-| 04 Conclusion | 18–21 | Mason | ~1:39 |
+| 03 Results | 12–18 | Mason (18 Yewon) | ~2:50 |
+| 04 Conclusion | 19–23 | Mason | ~2:06 |
 
-Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yewon at slide 17, Yewon → Mason at slide 18.
+Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yewon at slide 18, Yewon → Mason at slide 19.
 
 ---
 ### 1 · Title (~12 s)
@@ -73,31 +79,38 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 ### 13 · The tool helped 17 of 19 models (~45 s)
 > Here are all the results on one chart. The top two rows are our main, pre-registered study: two GPT models on 20 held-out questions, three tries each. With Python only they got 70 and 73 percent; with our steam tool, 90 and 92, a gain of about 20 points. Below that, we ran seventeen more models from different labs as a quick test. The tool helped fifteen of them, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent, like a nine-billion-parameter Qwen model going from 55 to 100. The two at the bottom mostly never managed to call the tool.
 
-### 14 · Four setups, four models, up close (~38 s)
-> Here are four models up close, all four setups each. The pattern repeats: memory and Python are close, tables help, the tool is best. On the right is how many of the 20 held-out questions each model missed, most of three tries. Graded exactly, memory-only missed six or seven. Graded like the real exam, by picking the nearest of the four options, it missed only two or three, so these models would pass a multiple-choice exam from memory. Where they need the tool is the exact number.
+### 14 · Four setups, four models, up close (~15 s)
+> Here are four models up close, all four setups each. The pattern repeats on every model: memory and Python are close, the printed tables help, and the tool is best.
 
-### 15 · With the tool, every answer landed on the key (~12 s)
-> Remember this question? Same chart, with the steam tool added at the bottom. All six runs land on the key.
+### 15 · Right letter, wrong number (~32 s, **1 click**)
+> The real exam is multiple choice, so we also graded it the way the exam does. Same question as before. The options are 50, 89, 115 and 128, so any answer from about 70 to 102 picks B, the right letter. With Python, the models got zero of six exact, but five of six would pick B.
+> **[click]** across all twenty questions, graded like the exam, memory alone already passes, at 88 percent. The gap between the two dots is the right letter with the wrong number: 21 of 120 runs from memory, 3 with the tool.
 
-### 16 · The tool costs less than tables, more than Python (~30 s)
+### 16 · With the tool, every answer landed on the key (~10 s)
+> Now the same question with the steam tool, at the bottom. All six runs land on the key, the exact number.
+
+### 17 · The tool costs less than tables, more than Python (~30 s)
 > Cost, as tokens per correct answer. The tool costs more than Python alone, so we missed our token target. But the fair comparison is the printed tables, which is what a human gets: tables cost more than twice as much per correct answer. Time per run was about the same everywhere.
 
-### 17 · Follow-ups and inverse questions: the same gain (Yewon, ~35 s)
+### 18 · Follow-ups and inverse questions: the same gain (Yewon, ~35 s)
 > I tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. Keys are still computed by physics code. On held-out questions the tool raised accuracy by 15 to 22 points, about the same gain as the main result, and it reached 100 percent on inverse questions for both models. One caveat: I built these from four simpler lookup templates, so the totals aren't directly comparable to the main set.
 
 
 ## 04 Conclusion
 
-### 18 · 04 Conclusion (~3 s)
+### 19 · 04 Conclusion (~3 s)
 > To wrap up.
 
-### 19 · With the tool, Yewon's quizzes are right 9 times in 10 (~55 s)
+### 20 · With the tool, Yewon's quizzes are right 9 times in 10 (~55 s)
 > Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of seven in ten, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and the tool helped fifteen of seventeen other models. Next, we fix the test and the agent's habits, check that on fresh held-out questions, and run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed."
 
-### 20 · PIE next to how frontier labs build benchmarks (~35 s)
-> How does this compare to how frontier labs build benchmarks? On method we already match the good practice: questions a model can't have memorized, keys computed and graded by code, a frozen held-out set, and a sandbox per question with every trace saved. What labs add is scale, hundreds to thousands of questions where we have twenty. They have experts review each item, which would have caught our badly worded question. They compare against people, and they run many model families. Our advantage is that physics lets PIE generate unlimited fresh, correct questions, so scale is just compute.
+### 21 · Steam tables are a small slice. Why care? (~35 s)
+> If steam tables are one topic in a big benchmark, does this matter? By weight, barely: in a fifty-topic benchmark, our twenty-point gain moves the average by less than half a point. That's the problem. Like multiple choice, an average hides imprecision. For an operator or a tutor, this slice is the whole job, and one wrong lookup feeds every later step. Two things carry over: given Python, two runs in three never used it, so knowing when to compute is a skill every agent needs, and the recipe works in any field with trusted physics code.
 
-### 21 · Questions (~6 s)
+### 22 · PIE next to how frontier labs build benchmarks (~27 s)
+> How does PIE compare to how frontier labs build benchmarks? On method we match good practice: questions a model can't have memorized, keys graded by code, a frozen held-out set, and every trace saved. Labs add scale, thousands of questions where we have twenty, expert review of each item, which would have caught our vague question, and human baselines. Because physics code writes our questions, scale is just compute for us.
+
+### 23 · Questions (~6 s)
 > Thanks. Happy to take questions. The writeup has every number and how to rerun it.
 
 ---
@@ -121,5 +134,5 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 
 - [ ] Each of us reads our slides aloud once and marks anything that doesn't sound like us.
 - [ ] One timed run-through together (target ≤ 10:00).
-- [ ] Yewon OKs the trainee joke and the optional line on slide 19.
+- [ ] Yewon OKs the trainee joke and the optional line on slide 20.
 
