@@ -1,6 +1,6 @@
 # Closing the gap from ~92% toward 100% (Dec 2, 2026)
 
-> **PAUSED, incomplete, exploratory.** Mason paused all runs on Dec 2 at about 16:40 ET. Round 1
+> **DONE Dec 3, 02:25 ET (all 1,296 dev runs graded), exploratory. Results: `close_the_gap/RESULTS_dev.md`.** Earlier note: Mason paused all runs on Dec 2 at about 16:40 ET. Round 1
 > of 3 is finished for every cell; rounds 2 and 3 have not run. **No accuracy has been read or
 > reported for these runs**: the committed plan (`CLOSE_THE_GAP_PLAN.md`, rule "no score is read
 > until every trial of part 2 is graded") allows no interim look, so there are no results here yet.
