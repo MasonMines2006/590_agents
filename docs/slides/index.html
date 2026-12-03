@@ -223,6 +223,13 @@ svg .step.in{transform:none}
 .tbl pre .hd{color:var(--mute)} .tbl pre .hit{background:#e0e7ff;color:var(--ink);font-weight:700} .tbl pre .gap{color:var(--b);font-weight:700}
 .tbl .steps{font-size:1.5cqw;line-height:1.45;color:var(--ink2)} .tbl .steps ol{margin:0;padding-left:2cqw} .tbl .steps li{margin-bottom:.9cqw}
 .tbl .steps code{font-family:var(--mono);font-size:1.15cqw;color:var(--ink)} .tbl .take{margin-top:1.2cqw;padding:1cqw 1.2cqw;border-left:.35cqw solid var(--a2);background:#ecfdf5;font-size:1.35cqw}
+.emat{position:absolute;inset:.6cqw 0 0;display:grid;grid-template-columns:1.6fr 1fr;gap:2.4cqw;align-items:center}
+.emat table{border-collapse:separate;border-spacing:.4cqw;width:100%}
+.emat th{font-family:var(--mono);font-size:.95cqw;font-weight:600;text-align:left;color:var(--ink2);padding:.2cqw .6cqw}
+.emat th b{display:block;font-family:var(--body);font-size:1.4cqw;color:var(--ink)} .emat th small{font-size:.85cqw;color:var(--mute)}
+.emat td{text-align:center;border-radius:.6cqw;padding:.7cqw .4cqw;width:9cqw}
+.emat td b{display:block;font-family:var(--display);font-size:2.4cqw;line-height:1} .emat td small{font-family:var(--mono);font-size:.8cqw;opacity:.8}
+.emat .take{font-size:1.5cqw;line-height:1.45;color:var(--ink2);padding:1.2cqw 1.4cqw;border-left:.35cqw solid var(--b);background:#f5f3ff}
 .pert{position:absolute;inset:1.4cqw 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:1.6cqw 2cqw}
 .pcard .k{font-family:var(--mono);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
@@ -445,19 +452,10 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- RESULTS · MANY MODELS (follow-up, smoke test) ================================ -->
 <section class="slide" data-title="Models">
-  <div class="eyebrow">17 models from different labs · practice set</div>
-  <h1>The tool helped 15 of 17 models</h1>
-  <div class="viz"><svg id="models-viz" class="mbars" viewBox="0 0 1000 440" role="img" aria-label="Accuracy with Python only and with the steam tool for 17 models"></svg></div>
-  <aside class="notes" data-who="Mason">Here's the widest view first. We ran seventeen models from different labs, open and closed, small and large. Orange is the model with Python, purple adds our steam tool, and the number on the right is the gain. It helped fifteen of the seventeen, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent: a nine-billion-parameter Qwen model went from 55 to 100. The two at the bottom mostly never managed to call the tool. This is a quick test, twenty practice questions and one try each. Next, the controlled study behind it. (≈38 s)</aside>
-</section>
-
-<!-- HEADLINE: before / after ================================================ -->
-<section class="slide" data-title="Tool effect" data-results>
-  <div class="stamp">PLACEHOLDER</div>
-  <div class="eyebrow">held-out set · baseline vs. tool</div>
-  <h1>Adding the tool raised accuracy by about 20 points</h1>
-  <div class="viz"><div class="ba" id="ba"></div></div>
-  <aside class="notes" data-who="Mason">Now the controlled, pre-registered study: two GPT models on 20 held-out questions. With Python only, luna got 70 percent and terra 73. Add the steam tool and they reach 90 and almost 92. That's a gain of about 20 points for luna and 18 for terra. Printed tables landed in between, and Python alone barely beat memory. (≈30 s) [If asked: six memory-only and Python-only runs hit our 30-second API timeout and count as wrong; without them, luna's gain is about 16 points.]</aside>
+  <div class="eyebrow">main study: 2 models, held-out, 3 tries · then 17 more models, practice set, 1 try</div>
+  <h1>The tool helped 17 of 19 models</h1>
+  <div class="viz"><svg id="models-viz" class="mbars" viewBox="0 0 1000 470" role="img" aria-label="Accuracy with Python only and with the steam tool for 17 models"></svg></div>
+  <aside class="notes" data-who="Mason">Here are all the results on one chart. The top two rows are our main, pre-registered study: two GPT models on 20 held-out questions, three tries each. With Python only they got 70 and 73 percent; with our steam tool, 90 and 92, a gain of about 20 points. Below that, we ran seventeen more models from different labs as a quick test. The tool helped fifteen of them, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent, like a nine-billion-parameter Qwen model going from 55 to 100. The two at the bottom mostly never managed to call the tool. (≈45 s)</aside>
 </section>
 
 <!-- PAYOFF: the same question, with the tool ============================== -->
@@ -494,17 +492,15 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <aside class="notes" data-who="Yewon">I tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. Keys are still computed by physics code. On held-out questions the tool raised accuracy by 15 to 22 points, about the same gain as the main result, and it reached 100 percent on inverse questions for both models. One caveat: I built these from four simpler lookup templates, so the totals aren't directly comparable to the main set. (≈35 s)</aside>
 </section>
 
-<!-- RESULTS · CLOSING THE GAP (follow-up after the main study) ======================= -->
-<section class="slide" data-title="Gap">
-  <div class="eyebrow">after the main study · practice set</div>
-  <h1>We traced every miss, then closed the gap</h1>
-  <div class="viz"><div class="misses">
-    <div class="mrow"><div class="n">6</div><div><b>A vaguely worded question.</b> "Improve efficiency by 2 percent": points or percent? We reworded it in the benchmark. The tool setup went from 0 of 6 to 6 of 6 on it.</div></div>
-    <div class="mrow"><div class="n">2</div><div><b>Right number, never submitted.</b> A one-line reminder to submit fixed it.</div></div>
-    <div class="mrow"><div class="n">3</div><div><b>Rounding and hand unit conversions.</b> We gave the tool unit-conversion helpers.</div></div>
-    <div class="take"><b>With those fixes: 100% for both models</b>162 of 162 practice runs each, at about 1.6× the tokens. Practice questions only: a run on 54 fresh held-out questions is in progress.</div>
+<!-- RESULTS · WHERE THE WRONG ANSWERS COME FROM (held-out, both models) ============ -->
+<section class="slide" data-title="Errors">
+  <div class="eyebrow">held-out main study · share of runs wrong · both models</div>
+  <h1>Where the wrong answers come from</h1>
+  <div class="viz"><div class="emat">
+    <table><tr><th></th><th style="color:var(--a0)">Memory only</th><th style="color:var(--a1)">+ Python</th><th style="color:var(--a2)">+ Steam tables</th><th style="color:var(--b)">+ Steam tool</th></tr><tr><th><b>Unit conversions</b><small>gauge ↔ absolute, vacuum</small></th><td style="background:rgba(227,73,72,0.28);color:var(--ink)"><b>17%</b><small>2/12</small></td><td style="background:rgba(227,73,72,0.08);color:var(--ink)"><b>0%</b><small>0/12</small></td><td style="background:rgba(227,73,72,0.08);color:var(--ink)"><b>0%</b><small>0/12</small></td><td style="background:rgba(227,73,72,0.17);color:var(--ink)"><b>8%</b><small>1/12</small></td></tr><tr><th><b>State lookups</b><small>boiling point, superheat, quality</small></th><td style="background:rgba(227,73,72,0.21);color:var(--ink)"><b>11%</b><small>4/36</small></td><td style="background:rgba(227,73,72,0.17);color:var(--ink)"><b>8%</b><small>3/36</small></td><td style="background:rgba(227,73,72,0.24);color:var(--ink)"><b>14%</b><small>5/36</small></td><td style="background:rgba(227,73,72,0.15);color:var(--ink)"><b>6%</b><small>2/36</small></td></tr><tr><th><b>Heat and energy</b><small>heat to add or remove</small></th><td style="background:rgba(227,73,72,0.30);color:var(--ink)"><b>19%</b><small>7/36</small></td><td style="background:rgba(227,73,72,0.41);color:var(--ink)"><b>28%</b><small>10/36</small></td><td style="background:rgba(227,73,72,0.21);color:var(--ink)"><b>11%</b><small>4/36</small></td><td style="background:rgba(227,73,72,0.15);color:var(--ink)"><b>6%</b><small>2/36</small></td></tr><tr><th><b>Throttling</b><small>temperature after a valve</small></th><td style="background:rgba(227,73,72,0.76);color:#fff"><b>58%</b><small>7/12</small></td><td style="background:rgba(227,73,72,0.90);color:#fff"><b>83%</b><small>10/12</small></td><td style="background:rgba(227,73,72,0.37);color:var(--ink)"><b>25%</b><small>3/12</small></td><td style="background:rgba(227,73,72,0.08);color:var(--ink)"><b>0%</b><small>0/12</small></td></tr><tr><th><b>Turbines and cycles</b><small>work, efficiency, power</small></th><td style="background:rgba(227,73,72,0.81);color:#fff"><b>62%</b><small>15/24</small></td><td style="background:rgba(227,73,72,0.62);color:#fff"><b>46%</b><small>11/24</small></td><td style="background:rgba(227,73,72,0.42);color:var(--ink)"><b>29%</b><small>7/24</small></td><td style="background:rgba(227,73,72,0.37);color:var(--ink)"><b>25%</b><small>6/24</small></td></tr></table>
+    <div class="take">Single lookups are mostly fine from memory. Multi-step questions are where models go wrong, and where the tool helps most: throttling drops from 83% wrong to 0%. All six turbine misses with the tool are one vaguely worded efficiency question.</div>
   </div></div>
-  <aside class="notes" data-who="Mason">The main study missed 95, so we read all eleven wrong runs. Six were one vaguely worded question, which is a bug in our benchmark, so we reworded it. Two were answers never submitted, fixed with a reminder. Three were rounding and converting units by hand, so we gave the tool unit-conversion helpers. With those fixes both models scored 100 percent on the practice questions, every one of 162 runs. That's on the questions we designed the fixes from, so a held-out check on 54 fresh questions is running now. (≈35 s)</aside>
+  <aside class="notes" data-who="Mason">Where do the wrong answers come from? Each cell is the share of runs that were wrong, both models together. Single lookups, like a boiling point, are mostly fine even from memory. The trouble is multi-step questions. Throttling, the temperature after steam passes a valve, was wrong 83 percent of the time with Python and never with the tool. Turbines and cycles stay hardest, but all six tool misses there are one vaguely worded efficiency question. (≈35 s)</aside>
 </section>
 
 <!-- SECTION 04 · CONCLUSION =============================================== -->
@@ -521,11 +517,11 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="eyebrow">what it means</div>
   <h1>With the tool, Yewon's quizzes are right 9 times in 10</h1>
   <div class="viz"><div class="wrap3">
-    <div class="wcol"><div class="k">what we learned</div><ul><li>About +20 points over Python alone.</li><li>More tokens than Python, far fewer than tables.</li><li>We missed 95% in the main study; fixes reached 100% on practice questions.</li><li>The tool helped 15 of 17 other models.</li></ul></div>
+    <div class="wcol"><div class="k">what we learned</div><ul><li>About +20 points over Python alone.</li><li>More tokens than Python, far fewer than tables.</li><li>We missed 95% in the main study.</li><li>The tool helped 15 of 17 other models.</li></ul></div>
     <div class="wcol"><div class="k">what we can't claim</div><ul><li>Main study: one model family; the 17-model check is a quick test.</li><li>Steam thermodynamics only, 27 templates.</li><li>20 held-out questions, so wide intervals.</li><li>The tool and the tables share the IF97 code.</li></ul></div>
     <div class="wcol"><div class="k">next</div><ul><li>Held-out check of the fixes (running now), then full runs on the best models for the NURETH-22 paper in January.</li><li>CORA, NC State's reactor-course tutor: the tool for answers, the grader to check quiz keys.</li></ul></div>
   </div></div>
-  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and once we fixed the test and the agent's habits, both models hit 100 percent on practice questions, and the tool helped fifteen of seventeen other models. Next, a held-out check of those fixes, then full runs on the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈55 s)</aside>
+  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and the tool helped fifteen of seventeen other models. Next, we fix the test and the agent's habits, check that on fresh held-out questions, and run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈55 s)</aside>
 </section>
 
 <!-- CONCLUSION · BENCHMARK vs FRONTIER-LAB PRACTICE ============================ -->
@@ -3748,24 +3744,30 @@ const MODELS = [["Qwen3.5 9B",55,100,"0/20"],["DeepSeek V4 Flash",40,100,"0/20"]
   ["LFM 2.5 24B",35,90,"1/20"],["MiniMax M3.1 Flash",60,90,"1/20"],["Granite 4.2 8B",15,65,"16/20"],["Grok 4.20",45,65,"5/20"],
   ["Nemotron 3 Nano",10,60,"8/20"],["Mistral Small 3.2",15,50,"0/20"],["gpt-oss-20b",25,50,"7/20"],["Kimi K2.5",10,45,"0/20"],
   ["GPT-4o-mini",10,40,"1/20"],["Gemma 4 26B",0,30,"14/20"],["Nova Micro",8,18,"4/40"],["Llama 3.1 8B",0,0,"8/20"],["Command R7B",0,0,"17/20"]];
+// Main, pre-registered study (held-out, 3 trials): pivot/results/final_summary.json
+const STUDY = [["luna · main study",70,90,"0/60"],["terra · main study",73,92,"0/60"]];
 BUILD["Models"] = s => {
   const svg = s.querySelector("#models-viz"); clear(svg);
-  const x0 = 220, w = 600, X = v => x0 + v/100*w, rowH = 22.5, top = 12;
-  [0,25,50,75,100].forEach(v => { el("line", {x1:X(v), x2:X(v), y1:top, y2:top+MODELS.length*rowH, stroke:"var(--line)"}, svg);
-    el("text", {x:X(v), y:top+16+MODELS.length*rowH, "text-anchor":"middle", class:"label"}, svg, v + "%"); });
+  const x0 = 220, w = 600, X = v => x0 + v/100*w, rowH = 21, top = 12, gapY = 14;
+  const rows = [...STUDY.map(r => [...r, true]), ...MODELS.map(r => [...r, false])];
+  const yOf = i => top + i*rowH + (i >= STUDY.length ? gapY : 0), bottom = yOf(rows.length);
+  [0,25,50,75,100].forEach(v => { el("line", {x1:X(v), x2:X(v), y1:top, y2:bottom, stroke:"var(--line)"}, svg);
+    el("text", {x:X(v), y:bottom+16, "text-anchor":"middle", class:"label"}, svg, v + "%"); });
   el("text", {x:X(100)+70, y:top-2, "text-anchor":"middle", class:"label"}, svg, "gain");
-  MODELS.forEach(([name, a1, b, ns], i) => {
-    const y = top + i*rowH, g = el("g", {class:"step"}, svg), weak = +ns.split("/")[0] >= 0.25*(+ns.split("/")[1]), best = b >= 95;
-    if (best) el("rect", {x:0, y:y, width:X(100)+110, height:rowH-1, rx:4, fill:"#ede9fe"}, g);
-    el("text", {x:x0-10, y:y+15, "text-anchor":"end", class:"label-ink", "font-size":13, "font-weight":best ? 700 : 400}, g, name + (weak ? " ⚠" : ""));
-    el("rect", {x:x0, y:y+3, width:Math.max(2, X(a1)-x0), height:7, rx:2, fill:"var(--a1)"}, g);
-    el("rect", {x:x0, y:y+11, width:Math.max(2, X(b)-x0), height:9, rx:2, fill:"var(--b)"}, g);
-    el("text", {x:X(b)+6, y:y+20, class:"label-ink", "font-size":12, "font-weight":700}, g, b + "%");
+  el("line", {x1:0, x2:X(100)+110, y1:yOf(STUDY.length)-gapY/2, y2:yOf(STUDY.length)-gapY/2, stroke:"var(--ink)", "stroke-dasharray":"4 4"}, svg);
+  rows.forEach(([name, a1, b, ns, study], i) => {
+    const y = yOf(i), g = el("g", {class:"step"}, svg), weak = !study && +ns.split("/")[0] >= 0.25*(+ns.split("/")[1]), best = b >= 95;
+    if (study) el("rect", {x:0, y:y, width:X(100)+110, height:rowH-1, rx:4, fill:"#fff7ed"}, g);
+    else if (best) el("rect", {x:0, y:y, width:X(100)+110, height:rowH-1, rx:4, fill:"#ede9fe"}, g);
+    el("text", {x:x0-10, y:y+15, "text-anchor":"end", class:"label-ink", "font-size":13, "font-weight":(best || study) ? 700 : 400}, g, name + (weak ? " ⚠" : ""));
+    el("rect", {x:x0, y:y+3, width:Math.max(2, X(a1)-x0), height:6, rx:2, fill:"var(--a1)"}, g);
+    el("rect", {x:x0, y:y+10, width:Math.max(2, X(b)-x0), height:8, rx:2, fill:"var(--b)"}, g);
+    el("text", {x:X(b)+6, y:y+18, class:"label-ink", "font-size":12, "font-weight":700}, g, b + "%");
     const d = b - a1;
-    el("text", {x:X(100)+70, y:y+17, "text-anchor":"middle", class:"big", "font-size":17, fill: d > 0 ? "var(--good)" : "var(--faint)"}, g, (d > 0 ? "+" : "±") + d);
+    el("text", {x:X(100)+70, y:y+16, "text-anchor":"middle", class:"big", "font-size":16, fill: d > 0 ? "var(--good)" : "var(--faint)"}, g, (d > 0 ? "+" : "±") + d);
     later(() => g.classList.add("in"), 150 + i*70);
   });
-  el("text", {x:x0, y:430, class:"label"}, svg, "orange: + Python · purple: + Steam tool · gain in points · ⚠ often never submitted");
+  el("text", {x:x0, y:bottom+36, class:"label"}, svg, "orange: + Python · purple: + Steam tool · gain in points · ⚠ often never submitted");
 };
 
 // ---------- Yewon, drawn as a simple flat figure (not a likeness), with a prop for each scene ----------
