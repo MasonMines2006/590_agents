@@ -156,6 +156,22 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
 <h3>Error codes on wrong runs</h3>
 <div class="tablewrap"><table id="errors-table"></table></div>
 
+<h3 id="perturbations">Harder question types: follow-ups and inverse problems</h3>
+<p>Yewon built two perturbation types on top of PIE (branch <code>yewon/perturbations</code> of <code>nureth22-gfe-variants</code>, <code>reports/perturbations/</code>) and ran them with the same frozen A1 and B arms, both models and 3 trials per question. Keys are still computed with IAPWS-95 and graded by code.</p>
+<ul>
+  <li><strong>Follow-up (P2).</strong> Two linked questions about one steam state: the first asks for a property, the second asks for the signed change after an operating condition changes. Each part is a separate graded task, not a conversation, and the analysis resamples each pair together.</li>
+  <li><strong>Inverse (P3).</strong> The question gives the result and asks for the input, for example "steam at 680 psia has 70.1 °F of superheat; what is its temperature?" Keys come from a root find on a strictly monotone bracket, and the IF97 oracle agrees with the IAPWS-95 key within 0.1%.</li>
+</ul>
+<p>Each type has 20 development and 20 held-out questions from four state-property templates (superheat, subcooling margin, mixture enthalpy, reheater exit temperature). Held-out results, + Python (A1) vs + steam tool (B), paired 95% CI:</p>
+<div class="tablewrap"><table>
+<tr><th>Type</th><th>Model</th><th>A1</th><th>B</th><th>B − A1</th></tr>
+<tr><td>Follow-up</td><td>luna</td><td>45/60 (75%)</td><td>57/60 (95%)</td><td>+20.0 (+6.7 to +36.7)</td></tr>
+<tr><td>Follow-up</td><td>terra</td><td>50/60 (83%)</td><td>59/60 (98%)</td><td>+15.0 (+0.0 to +33.3)</td></tr>
+<tr><td>Inverse</td><td>luna</td><td>47/60 (78%)</td><td>60/60 (100%)</td><td>+21.7 (+8.3 to +38.3)</td></tr>
+<tr><td>Inverse</td><td>terra</td><td>48/60 (80%)</td><td>60/60 (100%)</td><td>+20.0 (+6.7 to +36.7)</td></tr>
+</table></div>
+<p><strong>What it shows.</strong> The tool's gain carries over to questions that change what is asked, not only the numbers: 15 to 22 points, close to the main result. The four tool-arm misses were runs that called the tool and never submitted. The absolute numbers are higher than the main held-out set because these four templates are simpler lookups than, for example, turbine work or plant efficiency, so they should not be read as "perturbed questions are easier." Wrong A1 values have not yet been traced to causes.</p>
+
 <h2 id="trace"><span class="n">07</span>One execution trace</h2>
 <p id="trace-intro"></p>
 <div class="trace" id="trace-box"></div>

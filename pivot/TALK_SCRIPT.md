@@ -1,7 +1,7 @@
 # PIVOT talk script (COMP 590H, Fri Dec 4, 12–3 PM slot)
 
 Mason Mines and Yewon Song. The slot is 12 minutes **including 2 for questions**, so we talk for 10 at most.
-This script runs about **8.9 minutes** of speech, which leaves room for pauses and clicks.
+This script runs about **9.4 minutes** of speech, which leaves room for pauses and clicks.
 
 The deck is `docs/slides/index.html` on branch `pivot/audience-pass`. The same text is in the speaker notes:
 open the deck and press **N** for presenter view (notes, next slide, timer).
@@ -15,10 +15,10 @@ Slide 6 has **4 clicks** before it moves on. To see every reveal at once (printi
 |---|---|---|---|
 | 01 Introduction | 1–6 | Mason | ~2:10 |
 | 02 Experiments | 7–11 | Yewon | ~2:35 |
-| 03 Results | 12–17 | Mason (17 is Yewon) | ~2:20 |
-| 04 Conclusion | 18–21 | Mason | ~1:55 |
+| 03 Results | 12–18 | Mason (17–18 are Yewon) | ~2:55 |
+| 04 Conclusion | 19–22 | Mason | ~1:55 |
 
-Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yewon at slide 17, Yewon → Mason at slide 18.
+Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yewon at slide 17, Yewon → Mason at slide 19.
 
 ---
 
@@ -80,15 +80,18 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 ### 16 · The tool costs less than tables, more than Python (~30 s)
 > Cost, as tokens per correct answer. The tool costs more than Python alone, so we missed our token target. But the fair comparison is the printed tables, which is what a human gets: tables cost more than twice as much per correct answer. Time per run was about the same everywhere.
 
-### 17 · Why the tool setup still missed 95% (Yewon, ~35 s)
+### 17 · Follow-ups and inverse questions: the same gain (Yewon, ~35 s)
+> I tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. Keys are still computed by physics code. On held-out questions the tool raised accuracy by 15 to 22 points, about the same gain as the main result, and it reached 100 percent on inverse questions for both models. One caveat: I built these from four simpler lookup templates, so the totals aren't directly comparable to the main set.
+
+### 18 · Why the tool setup still missed 95% (Yewon, ~35 s)
 > We read all eleven wrong runs from the tool setup. Six are one badly worded question about a 2 percent efficiency gain. Two are luna finding the right number and never submitting it. Three are rounding or skipping the tool. So we missed 95, and the smaller model didn't gain more. But when the tool was actually called, it was right 92 times out of 95.
 
 ## 04 Conclusion (Mason)
 
-### 18 · 04 Conclusion (~3 s)
+### 19 · 04 Conclusion (~3 s)
 > To wrap up.
 
-### 19 · With the tool, Yewon's quizzes are right 9 times in 10 (~70 s)
+### 20 · With the tool, Yewon's quizzes are right 9 times in 10 (~70 s)
 > Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of two in three, and the grader can flag a bad key before she ever sees it.
 >
 > Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported.
@@ -99,10 +102,10 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 >
 > **Yewon (optional):** "For the record, I would have passed."
 
-### 20 · PIE next to how frontier labs build benchmarks (~35 s)
+### 21 · PIE next to how frontier labs build benchmarks (~35 s)
 > How does this compare to how frontier labs build benchmarks? On method we already match the good practice: questions a model can't have memorized, keys computed and graded by code, a frozen held-out set, and a sandbox per question with every trace saved. What labs add is scale, hundreds to thousands of questions where we have twenty. They have experts review each item, which would have caught our badly worded question. They compare against people, and they run many model families. Our advantage is that physics lets PIE generate unlimited fresh, correct questions, so scale is just compute.
 
-### 21 · Questions? (~6 s)
+### 22 · Questions? (~6 s)
 > Thanks. Happy to take questions. The writeup has every number and how to rerun it.
 
 ---

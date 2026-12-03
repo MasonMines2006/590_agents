@@ -181,6 +181,15 @@ svg .step.in{transform:none}
 .wcol .k{font-family:var(--mono);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b);margin-bottom:.8cqw}
 .wcol ul{margin:0;padding-left:1.6cqw;font-size:1.75cqw;line-height:1.5;color:var(--ink2)}
 .wcol li{margin-bottom:.7cqw}
+.pert{position:absolute;inset:1.4cqw 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:1.6cqw 2cqw}
+.pcard .k{font-family:var(--mono);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
+.pcard .ex{font-size:1.35cqw;color:var(--mute);margin:.6cqw 0 1.2cqw;line-height:1.4}
+.pcard .row{display:grid;grid-template-columns:9cqw 1fr;align-items:baseline;margin-top:.5cqw}
+.pcard .m{font-family:var(--mono);font-size:1cqw;color:var(--mute)}
+.pcard .v{font-family:var(--display);font-weight:800;font-size:3.4cqw;line-height:1.05}
+.pcard .v .a1{color:var(--a1)} .pcard .v .b{color:var(--b)} .pcard .v .ar{color:var(--faint);font-size:.7em}
+.ptake{grid-column:1/3;font-size:1.5cqw;color:var(--ink2)}
 
 .ygrid{justify-self:end;display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;width:40cqw}
 .yp{background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:.8cqw;display:flex;flex-direction:column;align-items:center;gap:.3cqw}
@@ -414,6 +423,22 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <h1>The tool costs less than tables, more than Python</h1>
   <div class="viz"><svg id="cost-viz" viewBox="0 0 1000 430" role="img" aria-label="Tokens per correct answer for each setup and model"></svg></div>
   <aside class="notes" data-who="Mason">Cost, as tokens per correct answer. The tool costs more than Python alone, so we missed our token target. But the fair comparison is the printed tables, which is what a human gets: tables cost more than twice as much per correct answer. Time per run was about the same everywhere. (≈30 s)</aside>
+</section>
+
+<!-- RESULTS · PERTURBATIONS (Yewon) ============================================ -->
+<section class="slide" data-title="Perturbations">
+  <div class="eyebrow">harder question types <span class="who">· Yewon</span></div>
+  <h1>Follow-ups and inverse questions: the same gain</h1>
+  <div class="viz"><div class="pert">
+    <div class="pcard"><div class="k">follow-up question</div><div class="ex">"Steam is at 300 psia and 557 °F. What is its superheat?" Then: the pressure changes, what is the change in superheat?</div>
+      <div class="row"><span class="m">luna</span><span class="v"><span class="a1">75%</span> <span class="ar">→</span> <span class="b">95%</span></span></div>
+      <div class="row"><span class="m">terra</span><span class="v"><span class="a1">83%</span> <span class="ar">→</span> <span class="b">98%</span></span></div></div>
+    <div class="pcard"><div class="k">inverse question</div><div class="ex">"Steam at 680 psia has 70.1 °F of superheat. What is its temperature?" The answer has to be worked backwards.</div>
+      <div class="row"><span class="m">luna</span><span class="v"><span class="a1">78%</span> <span class="ar">→</span> <span class="b">100%</span></span></div>
+      <div class="row"><span class="m">terra</span><span class="v"><span class="a1">80%</span> <span class="ar">→</span> <span class="b">100%</span></span></div></div>
+    <div class="ptake"><b>+ Python → + Steam tool</b>, held-out, 20 questions per type, 3 trials. Gains of 15 to 22 points, like the main result. These use four simpler lookup templates, so the higher totals are not a sign that the new types are easier.</div>
+  </div></div>
+  <aside class="notes" data-who="Yewon">I tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. Keys are still computed by physics code. On held-out questions the tool raised accuracy by 15 to 22 points, about the same gain as the main result, and it reached 100 percent on inverse questions for both models. One caveat: I built these from four simpler lookup templates, so the totals aren't directly comparable to the main set. (≈35 s)</aside>
 </section>
 
 <!-- MISSES + TARGET ========================================================= -->
