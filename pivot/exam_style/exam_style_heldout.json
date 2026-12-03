@@ -1,0 +1,58 @@
+{
+ "luna|A0": {
+  "exam": 0.85,
+  "exact": 0.683,
+  "missed_exam": 3,
+  "missed_exact": 7,
+  "n": 60
+ },
+ "luna|A1": {
+  "exam": 0.833,
+  "exact": 0.7,
+  "missed_exam": 3,
+  "missed_exact": 6,
+  "n": 60
+ },
+ "luna|A2": {
+  "exam": 0.883,
+  "exact": 0.817,
+  "missed_exam": 1,
+  "missed_exact": 3,
+  "n": 60
+ },
+ "luna|B": {
+  "exam": 0.917,
+  "exact": 0.9,
+  "missed_exam": 2,
+  "missed_exact": 2,
+  "n": 60
+ },
+ "terra|A0": {
+  "exam": 0.917,
+  "exact": 0.733,
+  "missed_exam": 2,
+  "missed_exact": 6,
+  "n": 60
+ },
+ "terra|A1": {
+  "exam": 0.883,
+  "exact": 0.733,
+  "missed_exam": 2,
+  "missed_exact": 5,
+  "n": 60
+ },
+ "terra|A2": {
+  "exam": 0.967,
+  "exact": 0.867,
+  "missed_exam": 1,
+  "missed_exact": 2,
+  "n": 60
+ },
+ "terra|B": {
+  "exam": 0.95,
+  "exact": 0.917,
+  "missed_exam": 1,
+  "missed_exact": 1,
+  "n": 60
+ }
+}

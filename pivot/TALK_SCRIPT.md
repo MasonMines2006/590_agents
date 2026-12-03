@@ -1,7 +1,7 @@
 # PIVOT talk script (COMP 590H, Fri Dec 4, 12–3 PM slot)
 
 Mason Mines and Yewon Song. The slot is 12 minutes **including 2 for questions**, so we talk for 10 at most.
-This script runs about **8.4 minutes** of speech, which leaves room for pauses and clicks.
+This script runs about **9.0 minutes** of speech, which leaves room for pauses and clicks.
 
 The deck is `docs/slides/index.html` on branch `pivot/audience-pass`. The same text is in the speaker notes:
 open the deck and press **N** for presenter view (notes, next slide, timer).
@@ -15,10 +15,10 @@ Slide 6 has **4 clicks** before it moves on. To see every reveal at once (printi
 |---|---|---|---|
 | 01 Introduction | 1–6 | Mason | ~2:15 |
 | 02 Experiments | 7–11 | Yewon | ~2:23 |
-| 03 Results | 12–16 | Mason (16 Yewon) | ~2:05 |
-| 04 Conclusion | 17–20 | Mason | ~1:39 |
+| 03 Results | 12–17 | Mason (17 Yewon) | ~2:43 |
+| 04 Conclusion | 18–21 | Mason | ~1:39 |
 
-Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yewon at slide 16, Yewon → Mason at slide 17.
+Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yewon at slide 17, Yewon → Mason at slide 18.
 
 ---
 ### 1 · Title (~12 s)
@@ -73,28 +73,31 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 ### 13 · The tool helped 17 of 19 models (~45 s)
 > Here are all the results on one chart. The top two rows are our main, pre-registered study: two GPT models on 20 held-out questions, three tries each. With Python only they got 70 and 73 percent; with our steam tool, 90 and 92, a gain of about 20 points. Below that, we ran seventeen more models from different labs as a quick test. The tool helped fifteen of them, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent, like a nine-billion-parameter Qwen model going from 55 to 100. The two at the bottom mostly never managed to call the tool.
 
-### 14 · With the tool, every answer landed on the key (~12 s)
+### 14 · Four setups, four models, up close (~38 s)
+> Here are four models up close, all four setups each. The pattern repeats: memory and Python are close, tables help, the tool is best. On the right is how many of the 20 held-out questions each model missed, most of three tries. Graded exactly, memory-only missed six or seven. Graded like the real exam, by picking the nearest of the four options, it missed only two or three, so these models would pass a multiple-choice exam from memory. Where they need the tool is the exact number.
+
+### 15 · With the tool, every answer landed on the key (~12 s)
 > Remember this question? Same chart, with the steam tool added at the bottom. All six runs land on the key.
 
-### 15 · The tool costs less than tables, more than Python (~30 s)
+### 16 · The tool costs less than tables, more than Python (~30 s)
 > Cost, as tokens per correct answer. The tool costs more than Python alone, so we missed our token target. But the fair comparison is the printed tables, which is what a human gets: tables cost more than twice as much per correct answer. Time per run was about the same everywhere.
 
-### 16 · Follow-ups and inverse questions: the same gain (Yewon, ~35 s)
+### 17 · Follow-ups and inverse questions: the same gain (Yewon, ~35 s)
 > I tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. Keys are still computed by physics code. On held-out questions the tool raised accuracy by 15 to 22 points, about the same gain as the main result, and it reached 100 percent on inverse questions for both models. One caveat: I built these from four simpler lookup templates, so the totals aren't directly comparable to the main set.
 
 
 ## 04 Conclusion
 
-### 17 · 04 Conclusion (~3 s)
+### 18 · 04 Conclusion (~3 s)
 > To wrap up.
 
-### 18 · With the tool, Yewon's quizzes are right 9 times in 10 (~55 s)
+### 19 · With the tool, Yewon's quizzes are right 9 times in 10 (~55 s)
 > Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of seven in ten, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and the tool helped fifteen of seventeen other models. Next, we fix the test and the agent's habits, check that on fresh held-out questions, and run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed."
 
-### 19 · PIE next to how frontier labs build benchmarks (~35 s)
+### 20 · PIE next to how frontier labs build benchmarks (~35 s)
 > How does this compare to how frontier labs build benchmarks? On method we already match the good practice: questions a model can't have memorized, keys computed and graded by code, a frozen held-out set, and a sandbox per question with every trace saved. What labs add is scale, hundreds to thousands of questions where we have twenty. They have experts review each item, which would have caught our badly worded question. They compare against people, and they run many model families. Our advantage is that physics lets PIE generate unlimited fresh, correct questions, so scale is just compute.
 
-### 20 · Questions (~6 s)
+### 21 · Questions (~6 s)
 > Thanks. Happy to take questions. The writeup has every number and how to rerun it.
 
 ---
@@ -109,6 +112,7 @@ Handoffs: Mason → Yewon at slide 7, Yewon → Mason at slide 12, Mason → Yew
 | Why only one model family? | The pre-registered study used one family for budget. A follow-up quick test on 17 other models (Claude, Qwen, DeepSeek, Llama, Grok and others; 20 practice questions, 1 try) found the tool helped 15 of them. |
 | Could the tool and the grader agree by accident? | They use different formulations (IF97 in the tool, IAPWS-95 via CoolProp in the grader). Their largest disagreement on these questions is under 0.1%, far inside the 1% tolerance. |
 | Are models really wrong 1 time in 3? | Only under our strict rule (within 1% of the exact key). Within 5% the memory-only answers were right 85–90% of the time; the typical miss was about 4% off. Multi-step questions (throttling, turbines) miss far more. |
+| Would they pass the real (multiple-choice) exam? | Probably, from memory. Scored by the nearest printed option, memory-only was 85% (luna) and 92% (terra) on held-out questions, above the 80% passing bar. Exact answers (within 1%) are where they fall short and the tool matters. |
 | What about the 2 percent question? | Its wording is ambiguous (percentage points vs relative). We scored it as written in the main study, then reworded it: the tool setup went from 0 of 6 to 6 of 6 on it. |
 
 | Is 100% real? | It's on the practice questions the fixes were designed from (162 of 162 runs per model). A pre-registered check on 54 fresh held-out questions is running; say its result if it has finished. |

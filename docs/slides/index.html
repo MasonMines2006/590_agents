@@ -242,6 +242,14 @@ svg .step.in{transform:none}
 .fair .chips{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
 .fair .chips div{background:#fff;border:1px solid var(--line);border-radius:.8cqw;padding:.8cqw 1.2cqw;font-size:1.15cqw;color:var(--ink2);display:flex;gap:1cqw;align-items:center}
 .fair .chips b{font-family:var(--display);font-size:2.6cqw;color:var(--b)}
+.zoom{position:absolute;inset:.4cqw 0 0;display:grid;grid-template-columns:1.15fr 1fr;gap:2.4cqw;align-items:center}
+.zoom svg{width:100%;height:100%}
+.zmiss .k{font-family:var(--mono);font-size:.9cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:.6cqw}
+.zmiss table{border-collapse:collapse;width:100%;font-size:1.2cqw}
+.zmiss th{font-family:var(--mono);font-size:.85cqw;color:var(--mute);font-weight:600;text-align:center;padding:.3cqw}
+.zmiss td{text-align:center;padding:.45cqw .3cqw;border-bottom:1px solid var(--line);font-family:var(--display);font-size:1.9cqw;color:var(--ink)}
+.zmiss td:first-child{text-align:left;font-family:var(--mono);font-size:.95cqw;color:var(--ink2)} .zmiss td b{color:var(--b)}
+.zmiss .take{margin-top:1cqw;font-size:1.25cqw;line-height:1.45;color:var(--ink2);padding:.9cqw 1.1cqw;border-left:.35cqw solid var(--b);background:#f5f3ff}
 .pert{position:absolute;inset:1.4cqw 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:1.6cqw 2cqw}
 .pcard .k{font-family:var(--mono);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
@@ -464,6 +472,26 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <h1>The tool helped 17 of 19 models</h1>
   <div class="viz"><svg id="models-viz" class="mbars" viewBox="0 0 1000 485" role="img" aria-label="Accuracy with Python only and with the steam tool for 17 models"></svg></div>
   <aside class="notes" data-who="Mason">Here are all the results on one chart. The top two rows are our main, pre-registered study: two GPT models on 20 held-out questions, three tries each. With Python only they got 70 and 73 percent; with our steam tool, 90 and 92, a gain of about 20 points. Below that, we ran seventeen more models from different labs as a quick test. The tool helped fifteen of them, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent, like a nine-billion-parameter Qwen model going from 55 to 100. The two at the bottom mostly never managed to call the tool. (≈45 s)</aside>
+</section>
+
+<!-- RESULTS · ZOOM: FOUR SETUPS ON FOUR MODELS ================================ -->
+<section class="slide" data-title="Zoom">
+  <h1>Four setups, four models, up close</h1>
+  <div class="viz"><div class="zoom">
+    <svg id="zoom-viz" viewBox="0 0 640 420" role="img" aria-label="Accuracy of the four setups for luna, terra, Qwen3.5 9B and Claude Haiku 5.5"></svg>
+    <div class="zmiss">
+      <div class="k">held-out questions missed, out of 20</div>
+      <table>
+        <tr><th></th><th>Memory</th><th>+ Python</th><th>+ Tables</th><th>+ Tool</th></tr>
+        <tr><td>luna · exact (1%)</td><td>7</td><td>6</td><td>3</td><td><b>2</b></td></tr>
+        <tr><td>luna · exam-style</td><td>3</td><td>3</td><td>1</td><td><b>2</b></td></tr>
+        <tr><td>terra · exact (1%)</td><td>6</td><td>5</td><td>2</td><td><b>1</b></td></tr>
+        <tr><td>terra · exam-style</td><td>2</td><td>2</td><td>1</td><td><b>1</b></td></tr>
+      </table>
+      <div class="take">Exam-style = the nearest of the four printed options. Picking a letter, the models already pass from memory. Getting the exact number is where they need the tool.</div>
+    </div>
+  </div></div>
+  <aside class="notes" data-who="Mason">Here are four models up close, all four setups each. The pattern repeats: memory and Python are close, tables help, the tool is best. On the right is how many of the 20 held-out questions each model missed, most of three tries. Graded exactly, memory-only missed six or seven. Graded like the real exam, by picking the nearest of the four options, it missed only two or three, so these models would pass a multiple-choice exam from memory. Where they need the tool is the exact number. (≈38 s)</aside>
 </section>
 
 <!-- PAYOFF: the same question, with the tool ============================== -->
@@ -3752,6 +3780,26 @@ BUILD["Models"] = s => {
   });
   el("text", {x:x0, y:bottom+34, class:"label"}, svg, "top two: main study, held-out, 3 tries · others: practice set, 1 try");
   el("text", {x:x0, y:bottom+50, class:"label"}, svg, "orange: + Python · purple: + Steam tool · ⚠ often never submitted");
+};
+
+// ---------- zoom: four setups on four models (exact, within 1%) ----------
+// luna/terra: held-out main study (final_summary.json); Qwen and Haiku: practice set, 1 try (RESULTS_smoke_dev.md)
+const ZOOM = [["luna","held-out",[68,70,82,90]],["terra","held-out",[73,73,87,92]],["Qwen3.5 9B","practice",[55,55,60,100]],["Claude Haiku 5.5","practice",[75,72,90,98]]];
+BUILD["Zoom"] = s => {
+  const svg = s.querySelector("#zoom-viz"); clear(svg);
+  const base = 340, top = 20, Y = v => base - v/100*(base-top), gw = 150, bw = 30;
+  [0,25,50,75,100].forEach(v => { el("line", {x1:40, x2:630, y1:Y(v), y2:Y(v), stroke:"var(--line)"}, svg); el("text", {x:32, y:Y(v)+4, "text-anchor":"end", class:"label"}, svg, v + "%"); });
+  ZOOM.forEach(([name, set, vals], gi) => {
+    const x0 = 55 + gi*gw;
+    vals.forEach((v, i) => {
+      const arm = ARMS[i], x = x0 + i*(bw+3), bar = el("rect", {x, width:bw, y:base, height:0, rx:3, fill:ARM_COLOR[arm]}, svg);
+      grow(bar, "height", 0, base - Y(v), 800, 150 + gi*250 + i*90, e => bar.setAttribute("y", base - (base - Y(v))*e));
+      el("text", {x:x+bw/2, y:Y(v)-6, "text-anchor":"middle", class:"label-ink", "font-size":11, "font-weight":i === 3 ? 700 : 400}, svg, v);
+    });
+    el("text", {x:x0+66, y:base+22, "text-anchor":"middle", class:"label-ink", "font-weight":700}, svg, name);
+    el("text", {x:x0+66, y:base+38, "text-anchor":"middle", class:"label"}, svg, set);
+  });
+  ARMS.forEach((arm, i) => { el("rect", {x:60 + i*140, y:392, width:12, height:12, rx:2, fill:ARM_COLOR[arm]}, svg); el("text", {x:78 + i*140, y:403, class:"label"}, svg, ARM_NAME[arm]); });
 };
 
 // ---------- Yewon (her photo, story slide only) with a prop for each scene ----------
