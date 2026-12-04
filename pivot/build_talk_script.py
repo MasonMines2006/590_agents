@@ -6,7 +6,8 @@ The deck (docs/slides/index.html) is the source of truth: every slide's <aside c
 holds the words, the speaker (data-who) and an estimated time "(≈N s)". This script turns them into
 the script file: a header with the total time, a who-says-what table, handoffs, one section per
 slide, and "**[click]**" lines wherever the notes say "Click:". Everything from "## Likely
-questions" onward is kept from the existing file, because it is written by hand.
+questions" onward is kept from the existing file, because it is written by hand. It also writes
+pivot/TALK_SCRIPT.html, the same script as a formatted page for copying into Google Docs.
 """
 
 import html
@@ -18,6 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 DECK = REPO / "docs" / "slides" / "index.html"
 SCRIPT = REPO / "pivot" / "TALK_SCRIPT.md"
+SCRIPT_HTML = REPO / "pivot" / "TALK_SCRIPT.html"  # same text, formatted for Google Docs
 MAIN_SPEAKER = "Mason"  # untagged in the script; anyone else gets "(Name, ~N s)"
 TAIL_MARKER = "\n---\n\n## Likely questions"
 # Slides without an <h1>: a readable name for the script.
@@ -149,6 +151,80 @@ def build(slides: list[Slide], tail: str) -> str:
     return "\n".join(head) + "\n".join(slide_section(s) for s in slides) + tail
 
 
+def inline_html(text: str) -> str:
+    """Markdown inline marks to HTML: escape <, > and & first, then **bold** and `code`."""
+    out = html.escape(text, quote=False)
+    out = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", out)
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
+
+
+def table_html(rows: list[list[str]]) -> str:
+    head, *body = rows
+    cells = "".join(f"<th>{inline_html(c)}</th>" for c in head)
+    lines = [f"<tr>{cells}</tr>"]
+    lines += ["<tr>" + "".join(f"<td>{inline_html(c)}</td>" for c in row) + "</tr>" for row in body]
+    return "<table>" + "".join(lines) + "</table>"
+
+
+def to_html(markdown: str) -> str:
+    """Turn this script's Markdown into a plain HTML page.
+
+    Pasting Markdown into Google Docs shows the raw ** and | marks; copying this page from a
+    browser pastes real headings, bold and tables. It handles only what the script uses:
+    headings, "> " lines, tables, "- " lists, "---" rules and plain paragraphs.
+    """
+    blocks: list[str] = []
+    # Lines are collected until the block they belong to ends (a blank line or another kind).
+    paragraph: list[str] = []
+    table: list[list[str]] = []
+    items: list[str] = []
+
+    def flush() -> None:
+        if paragraph:
+            blocks.append(f"<p>{inline_html(' '.join(paragraph))}</p>")
+        if table:
+            blocks.append(table_html(table))
+        if items:
+            blocks.append("<ul>" + "".join(f"<li>{inline_html(i)}</li>" for i in items) + "</ul>")
+        paragraph.clear()
+        table.clear()
+        items.clear()
+
+    for line in markdown.splitlines():
+        heading = re.match(r"(#{1,3}) (.*)", line)
+        if line.startswith("|"):
+            if paragraph or items:
+                flush()
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if not all(set(c) <= set("-: ") for c in cells):  # skip the |---| row under the header
+                table.append(cells)
+        elif line.startswith("- "):
+            if paragraph or table:
+                flush()
+            items.append(line[2:].replace("[ ] ", "☐ ").replace("[x] ", "☑ "))
+        elif heading or line.startswith("> ") or line == "---" or not line.strip():
+            flush()
+            if heading:
+                level = len(heading.group(1))
+                blocks.append(f"<h{level}>{inline_html(heading.group(2))}</h{level}>")
+            elif line.startswith("> "):
+                blocks.append(f"<p>{inline_html(line[2:])}</p>")
+            elif line == "---":
+                blocks.append("<hr>")
+        else:
+            paragraph.append(line.strip())
+    flush()
+    style = (
+        "body{font:16px/1.5 Arial,sans-serif;max-width:46em;margin:2em auto;padding:0 1em}"
+        "table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;"
+        "text-align:left;vertical-align:top}"
+    )
+    return (
+        '<!doctype html><html><head><meta charset="utf-8"><title>PIVOT talk script</title>'
+        f"<style>{style}</style></head><body>\n" + "\n".join(blocks) + "\n</body></html>\n"
+    )
+
+
 def main() -> None:
     slides = read_slides()
     old = SCRIPT.read_text()
@@ -158,9 +234,12 @@ def main() -> None:
     # The hand-written tail names the wrap-up slide by number; keep that number current.
     wrap_up = next(s.number for s in slides if s.title.startswith("With the tool, Yewon"))
     tail = re.sub(r"optional line on slide \d+", f"optional line on slide {wrap_up}", tail)
-    SCRIPT.write_text(build(slides, tail))
+    script = build(slides, tail)
+    SCRIPT.write_text(script)
+    SCRIPT_HTML.write_text(to_html(script))
     minutes = sum(s.seconds for s in slides) / 60
     print(f"{SCRIPT.relative_to(REPO)}: {len(slides)} slides, {minutes:.1f} min")
+    print(f"{SCRIPT_HTML.relative_to(REPO)}: open in a browser, select all, paste into Google Docs")
 
 
 if __name__ == "__main__":
