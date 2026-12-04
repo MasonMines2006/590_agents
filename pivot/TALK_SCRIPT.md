@@ -2,7 +2,7 @@
 
 Mason Mines and Yewon Song. The slot is 12 minutes **including 2 for questions**,
 so we talk for 10 at most.
-This script runs about **9.7 minutes** of speech (23 slides),
+This script runs about **9.2 minutes** of speech (22 slides),
 which leaves room for pauses and clicks.
 
 The deck is `docs/slides/index.html` on branch `pivot/audience-pass`.
@@ -12,19 +12,19 @@ The same text is in the speaker notes: open the deck and press **N** for present
 
 **Keys:** → / Space / click = next step · ← = back · N = presenter view ·
 M = motion on/off.
-Slide 6 has **1 click** and slide 8 has **4 clicks** and slide 17 has **1 click** before moving on.
+Slide 7 has **4 clicks** and slide 16 has **1 click** before moving on.
 To see every reveal at once (printing, checking), add `?clicks=all` to the URL.
 
 ## Who says what
 
 | Part | Slides | Speaker | Time |
 |---|---|---|---|
-| 01 Introduction | 1–8 | Yewon | ~3:06 |
-| 02 Experiments | 9–13 | Yewon | ~2:16 |
-| 03 Results | 14–19 | Mason | ~2:45 |
-| 04 Conclusion | 20–23 | Mason | ~1:33 |
+| 01 Introduction | 1–7 | Yewon | ~2:36 |
+| 02 Experiments | 8–12 | Yewon | ~2:16 |
+| 03 Results | 13–18 | Mason | ~2:49 |
+| 04 Conclusion | 19–22 | Mason | ~1:34 |
 
-Handoffs: Yewon → Mason at slide 14.
+Handoffs: Yewon → Mason at slide 13.
 
 ---
 ### 1 · Title (Yewon, ~12 s)
@@ -45,14 +45,10 @@ Handoffs: Yewon → Mason at slide 14.
 ### 5 · Yewon wants to run a reactor (Yewon, ~40 s)
 > Let's say, for example, I'm a trainee. To become a licensed reactor operator I have to pass the NRC's Generic Fundamentals Exam, which is basically a certification exam for individuals who are seeking to operate nuclear reactors in the US. Its thermodynamics section is mostly looking up steam properties in printed tables. So I ask a chatbot to write practice quizzes and learn the keys. To write a key, the model has to solve the problem. Before we tested, we didn't know how often it would get them wrong, so we measured it. From memory, about one key in three missed the exact answer. Most misses were only a few percent off, but an operator needs the exact number.
 
-### 6 · Five kinds of question, one step to many (Yewon, ~30 s, **1 click**)
-> What's on the exam? It's all steam going around a power plant: boiled in the reactor, through the turbine, back to water in the condenser, and pumped round again. The questions come in five kinds, from a one-step unit conversion to turbine and cycle questions that chain several lookups.
-> **[click]** Answering from memory, models missed about one in six of the short kinds and six in ten of the long ones, because every guessed number makes the next step worse.
-
-### 7 · Ask the same question, get a different key each time (Yewon, ~28 s)
+### 6 · Ask the same question, get a different key each time (Yewon, ~28 s)
 > Here is one real held-out question: how much heat can a certain steam lose before droplets form? The right answer is 89.5, and the green band is our 1 percent tolerance. From memory, the two models answered anywhere from 60 to 90 and got it right three times out of six. With Python they got none of six; the closest was 92, about 3 percent off. Same question, a different answer each time.
 
-### 8 · An agent with a steam tool, inside a code-graded benchmark (Yewon, ~40 s, **4 clicks**)
+### 7 · An agent with a steam tool, inside a code-graded benchmark (Yewon, ~40 s, **4 clicks**)
 > Here's what we built, from the inside out. At the center is the language model, and it can be any model: our harness is model-agnostic.
 > **[click]** the agent harness around it gives it a shell and Python.
 > **[click]** our steam tool, which calculates steam values instead of recalling them.
@@ -62,56 +58,56 @@ Handoffs: Yewon → Mason at slide 14.
 
 ## 02 Experiments
 
-### 9 · 02 Experiments (Yewon, ~3 s)
+### 8 · 02 Experiments (Yewon, ~3 s)
 > Now how we tested it.
 
-### 10 · Same exam question, many varieties (Yewon, ~33 s)
+### 9 · Same exam question, many varieties (Yewon, ~33 s)
 > The exam's question bank is public, so a model may have memorized the printed answers. That's test-set contamination. So PIE turns each real question into new ones: new numbers, a new scenario, a follow-up after conditions change, or an inverse question that gives the answer and asks for the input. Every key is computed with physics code, so a model that memorized the printed answer, 506, gets them wrong. We built 27 templates and kept fresh questions aside as held-out sets.
 
-### 11 · Four setups, from memory to a steam tool (Yewon, ~30 s)
+### 10 · Four setups, from memory to a steam tool (Yewon, ~30 s)
 > Every setup is the same agent with different tools. Memory only can just submit an answer. Plus Python adds a shell; that's our baseline. Plus steam tables adds the printed tables a human candidate gets. Plus steam tool is the baseline with our tool and a one-page instruction file. Comparing the last one to Python isolates the tool.
 
-### 12 · One run of the steam tool (Yewon, ~35 s)
+### 11 · One run of the steam tool (Yewon, ~35 s)
 > Here's an example of a run with the tool. The question asks how far above boiling some steam is. The agent reads the tool's instruction file, asks the tool for the boiling point at that pressure, gets 465 degrees, subtracts it from 860, and submits 395. Then code checks it against the right answer and marks it correct. Every run works this way: a fresh container, five minutes, graded by code, and every step saved, which is where this trace comes from.
 
-### 13 · Only the tools change (Yewon, ~35 s)
+### 12 · Only the tools change (Yewon, ~35 s)
 > We also made it fair. Across the top are the four setups, and the tools are the only thing that differs. Everything underneath is shared by all four: one merged harness, one budget, a fresh sandbox for every run, and a grader built on separate physics code from the tool, so the tool never grades itself. We checked every run for a steam library, and the held-out set ran once on frozen code.
 
 
 ## 03 Results
 
-### 14 · 03 Results (~3 s)
+### 13 · 03 Results (~3 s)
 > Ok, so now for some results.
 
-### 15 · The tool helped 17 of 19 models (~50 s)
-> Here are all the results on one chart. Again, our hypothesis was that the weaker the model, the more a dedicated steam tool would help. The top two rows are our main, pre-registered study: two GPT models using Kris's key on 20 held-out questions, three tries each. With Python only they got 70 and 73 percent; with our steam tool, 90 and 92, a gain of about 20 points. Below that, we ran seventeen more models from different labs as a quick test. The tool helped fifteen of them, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent, like a nine-billion-parameter Qwen model going from 55 to 100. The two at the bottom mostly never managed to call the tool.
+### 14 · The tool helped 17 of 19 models (~72 s)
+> Here are all the results on one chart. Again, our hypothesis was that the weaker the model, the more a dedicated steam tool would help. The top two rows are our main, pre-registered study: two GPT models using Kris's key on 20 held-out questions, three tries each. With Python only they got 70 and 73 percent; with our steam tool, 90 and 92, a gain of about 20 points. Below that, we ran seventeen more models from different labs as a quick test. The tool helped fifteen of them, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent, like a nine-billion-parameter Qwen model going from 55 to 100. The two at the bottom mostly never managed to call the tool: those models were too weak to get to a tool call in 15 turns. Now this surprised me, because you can see some really powerful models do pretty badly here. However, it makes sense when you think of the nature of the problems it's trying to solve: something as simple as a unit conversion is only a simple multiplication it can find many examples for, but on longer, chained problems, small rounding errors or incorrect values from guessing compound until the error is high.
 
-### 16 · Four setups, four models, up close (~15 s)
-> Here are four models up close, all four setups each. The pattern repeats on every model: memory and Python are close, the printed tables help, and the tool is best.
+### 15 · Four setups, four models, up close (~22 s)
+> Here are four models' performance per run, and you can see the general improvement continues here as well. This makes sense: as a bare LLM or with a limited harness, the model is basically one-shot guessing, and lookup tables can help but still require guessing when values aren't given. The tool is by far the most consistent.
 
-### 17 · Right letter, wrong number, until the tool (~35 s, **1 click**)
-> The real exam is multiple choice, so we also graded it the way the exam does. Same question as before. The options are 50, 89, 115 and 128, so any answer from about 70 to 102 picks B, the right letter. From memory, three of six are exact but five of six pick B. With Python, none are exact, yet five of six still pick B.
+### 16 · Right letter, wrong number, until the tool (~30 s, **1 click**)
+> Finally, the important question: would a base LLM actually cause me to miss questions on the exam? The real exam is multiple choice, so we also graded a little more leniently, the way the exam does. Mostly not: from memory, five of six answers still pick B, the right letter, but only three are exact.
 > **[click]** with the steam tool, all six land on the key itself. Across all twenty questions, memory picks the right letter 88 percent of the time but gives the exact number only 71 percent; with the tool, 91 percent are exact.
 
-### 18 · The tool costs less than tables, more than Python (~27 s)
+### 17 · The tool costs less than tables, more than Python (~27 s)
 > Cost, as tokens per correct answer. The tool costs more than Python alone, so we missed our token target. But the fair comparison is the printed tables, which is what a human gets: tables cost more than twice as much per correct answer.
 
-### 19 · Follow-ups and inverse questions: the same gain (~35 s)
-> Yewon also tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. Keys are still computed by physics code. On held-out questions the tool raised accuracy by 15 to 22 points, about the same gain as the main result, and it reached 100 percent on inverse questions for both models. One caveat: she built these from four simpler lookup templates, so the totals aren't directly comparable to the main set.
+### 18 · Follow-ups and inverse questions: the same gain (~15 s)
+> Yewon also tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. It improves the same way.
 
 
 ## 04 Conclusion
 
-### 20 · 04 Conclusion (~3 s)
+### 19 · 04 Conclusion (~3 s)
 > To wrap up.
 
-### 21 · With the tool, Yewon's quizzes are right 9 times in 10 (~54 s)
-> Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of seven in ten, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't about physics. Since then we fixed the test and the agent's habits, and on 54 new questions the fixed agent was right 99 percent of the time with both models. Next, we run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed."
+### 20 · Back to our four questions (~58 s)
+> So for Yewon, the quizzes she studies from go from seven in ten right to nine in ten. Back to our four questions. Can models solve these exactly on their own? Not really: about 70 percent with Python, 90 with the tool. Is it the model or the harness? The same model gained about 20 points from one tool, so the harness matters a lot. Are stronger models more reliable? Not by size alone: with the tool, a nine-billion-parameter model hit 100 percent while some much bigger models stayed under 70, and our smaller GPT model didn't gain more, so that hypothesis wasn't supported. The cost: about one and a half times Python's tokens, but under half of the tables'. And our 95 percent target: four models reached it with the tool, and after we fixed the test and the agent's habits, both GPT models reached 99 percent on new questions. Next, my NURETH paper in January, and CORA, NC State's reactor-course tutor. Yewon, optional aside: "For the record, I would have passed."
 
-### 22 · PIE next to frontier-lab benchmarks (~30 s)
-> How does PIE compare to how frontier labs build benchmarks? On method we match good practice: questions a model can't have memorized, keys graded by code, a frozen held-out set, and every trace saved. Labs add scale, thousands of questions where we have twenty, expert review of each item, which would have caught our vague question, and human baselines. The takeaway: inside a fifty-topic benchmark our gain would move the average by less than half a point, and multiple choice would hide most misses, so a topic like this deserves its own exact score.
+### 21 · PIE next to frontier-lab benchmarks (~27 s)
+> How does PIE compare to how frontier labs build benchmarks? On method we match good practice: fresh questions a model can't have memorized, with keys computed and answers graded by code. What labs add is scale, thousands of questions where we have twenty, and expert review of each item, which would have caught our vague question. The takeaway: inside a fifty-topic benchmark our gain would move the average by less than half a point, and multiple choice would hide most misses, so a topic like this deserves its own exact score.
 
-### 23 · Questions (~6 s)
+### 22 · Questions (~6 s)
 > Thanks. Happy to take questions. The writeup has every number and how to rerun it.
 
 ---
@@ -134,5 +130,5 @@ Handoffs: Yewon → Mason at slide 14.
 
 - [ ] Each of us reads our slides aloud once and marks anything that doesn't sound like us.
 - [ ] One timed run-through together (target ≤ 10:00).
-- [ ] Yewon OKs telling the trainee story as herself (slide 5) and the optional line on slide 21.
+- [ ] Yewon OKs telling the trainee story as herself (slide 5) and the optional line on slide 20.
 

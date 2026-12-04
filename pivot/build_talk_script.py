@@ -29,6 +29,7 @@ FALLBACK_TITLES = {"PIVOT": "Title", "Questions": "Questions"}
 @dataclass(frozen=True)
 class Slide:
     number: int
+    key: str  # the slide's data-title, e.g. "Wrap-up"; stable even when the heading changes
     title: str
     divider: str | None  # "01 Introduction" on a section divider, else None
     who: str
@@ -61,7 +62,7 @@ def parse_slide(number: int, data_title: str, body: str) -> Slide:
     title = divider or (
         strip_tags(h1.group(1)) if h1 else FALLBACK_TITLES.get(data_title, data_title)
     )
-    return Slide(number, title, divider, who, int(time.group(1)), lines)
+    return Slide(number, data_title, title, divider, who, int(time.group(1)), lines)
 
 
 def read_slides() -> list[Slide]:
@@ -232,7 +233,7 @@ def main() -> None:
         raise ValueError(f"{SCRIPT} has no '## Likely questions' section to keep")
     tail = old[old.index(TAIL_MARKER) :]
     # The hand-written tail names the wrap-up slide by number; keep that number current.
-    wrap_up = next(s.number for s in slides if s.title.startswith("With the tool, Yewon"))
+    wrap_up = next(s.number for s in slides if s.key == "Wrap-up")
     tail = re.sub(r"optional line on slide \d+", f"optional line on slide {wrap_up}", tail)
     script = build(slides, tail)
     SCRIPT.write_text(script)

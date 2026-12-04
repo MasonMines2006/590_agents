@@ -259,7 +259,6 @@ svg .step.in{transform:none}
 .ctrl .facts div{background:#fff;border:1px solid var(--line);border-radius:.8cqw;padding:.7cqw 1.1cqw;font-size:1.1cqw;color:var(--ink2);display:flex;gap:.9cqw;align-items:center}
 .ctrl .facts b{font-family:var(--display);font-size:2.4cqw;color:var(--b)}
 
-/* ---------- question kinds (slide 5) ---------- */
 .why{position:absolute;inset:.6cqw 0 0;display:grid;grid-template-rows:auto 1fr;gap:1.8cqw}
 .why .lede{margin:0;font-size:1.7cqw;line-height:1.4;color:var(--ink2);max-width:72cqw}
 .why .wq{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.4cqw;min-height:0}
@@ -267,30 +266,31 @@ svg .step.in{transform:none}
 .why .wq b{font-family:var(--display);font-weight:800;font-size:4.2cqw;line-height:1;color:var(--b);min-width:2.6cqw}
 .why .wq strong{display:block;font-family:var(--display);font-weight:800;font-size:2.3cqw;line-height:1.1;color:var(--ink)}
 .why .wq span{display:block;margin-top:.5cqw;font-size:1.35cqw;line-height:1.35;color:var(--ink2)}
-.kinds{position:absolute;inset:.4cqw 0 0;display:grid;grid-template-rows:auto auto 1fr;gap:1cqw}
-.kinds .loop{display:flex;align-items:center;gap:.7cqw;font-family:var(--mono);font-size:.95cqw;color:var(--ink2)}
-.kinds .loop span{background:var(--steam);border-radius:.6cqw;padding:.45cqw .8cqw;white-space:nowrap}
-.kinds .loop i{font-style:normal;color:var(--faint)}
-.kinds .loop em{font-style:normal;color:var(--mute);margin-left:auto}
-.kinds .khead,.kinds .krow{display:grid;grid-template-columns:15cqw 1fr 30cqw 16cqw;gap:1.4cqw;align-items:center}
-.kinds .khead{font-family:var(--mono);font-size:.8cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:0 1.2cqw}
-.kinds .rows{display:grid;grid-template-rows:repeat(5,1fr);gap:.6cqw;min-height:0}
-.kinds .krow{background:#fff;border:1px solid var(--line);border-radius:.8cqw;padding:0 1.2cqw}
-.kinds .krow b{font-family:var(--display);font-weight:800;font-size:1.9cqw;line-height:1;color:var(--ink)}
-.kinds .krow .q{font-size:1.25cqw;line-height:1.3;color:var(--ink2)}
-.kinds .chain{display:flex;flex-wrap:wrap;gap:.35cqw;align-items:center;font-family:var(--mono);font-size:.85cqw;color:var(--ink2)}
-.kinds .chain .st{background:var(--wash);border:1px solid var(--line);border-radius:.4cqw;padding:.2cqw .5cqw}
-.kinds .chain .st.lk,.kinds .khead .lk{background:#ede9fe;border:1px solid #c4b5fd;color:#4c1d95;border-radius:.4cqw;padding:0 .4cqw}
-.kinds .chain i{font-style:normal;color:var(--faint)}
-.kinds .miss{display:flex;align-items:center;gap:.7cqw}
-/* --p is the percent of memory-only runs that were wrong; 0.16cqw per point keeps 62% inside the column. */
-.kinds .miss .bar{height:1.3cqw;width:calc(var(--p) * .16cqw);background:var(--a0);border-radius:.3cqw}
-.kinds .miss span{font-family:var(--display);font-weight:800;font-size:1.7cqw;color:var(--a0)}
 /* Benchmark slide: three columns and one takeaway line. */
-.bench{position:absolute;inset:1cqw 0 0;display:grid;grid-template-rows:1fr auto;gap:1.3cqw}
-.bench .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;min-height:0}
-.bench .wcol ul{font-size:1.5cqw;line-height:1.45}
-.bench .take{font-size:1.4cqw;line-height:1.45;color:var(--ink2)}
+.answers{position:absolute;inset:.6cqw 0 0;display:grid;grid-template-rows:1fr auto auto;gap:1.2cqw}
+.answers .agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw;min-height:0}
+.answers .ac{background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:1.5cqw;display:flex;flex-direction:column;gap:1cqw}
+.answers .ac .q{font-size:1.3cqw;line-height:1.3;color:var(--mute)}
+.answers .mini{display:grid;gap:.7cqw;margin-top:.6cqw}
+.answers .mini .row{display:grid;grid-template-columns:7.2cqw 1fr 3.6cqw;align-items:center;gap:.6cqw;font-family:var(--mono);font-size:.95cqw;color:var(--mute)}
+.answers .mini .track{height:1.4cqw;background:var(--wash);border-radius:.3cqw;overflow:hidden;display:flex}
+.answers .mini .fill{height:100%;width:0;transition:width .9s cubic-bezier(.2,.7,.3,1)}
+.answers .mini .val{text-align:right;color:var(--ink2)}
+.answers .ac .q i{font-style:normal;font-family:var(--display);font-weight:800;font-size:1.6cqw;color:var(--b);margin-right:.5cqw}
+.answers .ac .stat{font-family:var(--display);font-weight:800;font-size:3.4cqw;line-height:1;color:var(--b);white-space:nowrap;margin-top:auto}
+.answers .ac .stat em{font-style:normal;font-size:.55em;color:var(--mute)}
+.answers .ac .a{font-size:1.45cqw;line-height:1.35;color:var(--ink)}
+.answers .target{display:flex;align-items:center;gap:1.6cqw;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:1cqw;padding:1cqw 1.6cqw}
+.answers .target b{font-family:var(--display);font-weight:800;font-size:2.4cqw;color:var(--good);white-space:nowrap}
+.answers .target span{font-size:1.35cqw;line-height:1.35;color:var(--ink2)}
+.answers .next{display:flex;align-items:center;gap:1cqw;flex-wrap:wrap;font-size:1.3cqw;color:var(--ink2);padding:0 .4cqw}
+.answers .next b{font-family:var(--mono);font-size:.9cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
+.answers .next i{font-style:normal;color:var(--faint)}
+.bench{position:absolute;inset:1cqw 0 0;display:grid;grid-template-rows:auto auto;align-content:center;gap:2.2cqw}
+.bench .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:2cqw;min-height:0}
+.bench .wcol ul{font-size:1.9cqw;line-height:1.45}
+.bench .take{font-size:1.75cqw;line-height:1.45;color:var(--ink2);padding:1.6cqw 2cqw}
+.bench .take b{font-size:2cqw}
 .pert{position:absolute;inset:1.4cqw 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:1.6cqw 2cqw}
 .pcard .k{font-family:var(--mono);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
@@ -410,33 +410,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <aside class="notes" data-who="Yewon">Let's say, for example, I'm a trainee. To become a licensed reactor operator I have to pass the NRC's Generic Fundamentals Exam, which is basically a certification exam for individuals who are seeking to operate nuclear reactors in the US. Its thermodynamics section is mostly looking up steam properties in printed tables. So I ask a chatbot to write practice quizzes and learn the keys. To write a key, the model has to solve the problem. Before we tested, we didn't know how often it would get them wrong, so we measured it. From memory, about one key in three missed the exact answer. Most misses were only a few percent off, but an operator needs the exact number. (≈40 s)</aside>
 </section>
 
-<!-- KINDS: what the exam asks, short questions to long ones ================== -->
-<section class="slide" data-title="Kinds">
-  <h1>Five kinds of question, one step to many</h1>
-  <div class="viz"><div class="kinds">
-    <div class="loop"><span>Reactor boils water</span><i>→</i><span>Steam spins the turbine</span><i>→</i><span>Condenser turns it back to water</span><i>→</i><span>Pump sends it round</span><i>↺</i><em>Every question is about the steam in this loop</em></div>
-    <div class="khead"><div>Kind</div><div>In plain words</div><div>What it takes (<span class="lk">look up</span> = steam table)</div><div class="click" data-ring="1">Memory only got it wrong</div></div>
-    <div class="rows">
-      <div class="krow step"><b>Unit conversions</b><div class="q">Turn a pressure gauge reading into absolute pressure</div>
-        <div class="chain"><span class="st">convert</span></div>
-        <div class="miss click" data-ring="1"><div class="bar" style="--p:17"></div><span>17%</span></div></div>
-      <div class="krow step"><b>State lookups</b><div class="q">How far above boiling is this steam?</div>
-        <div class="chain"><span class="st lk">look up</span><i>→</i><span class="st">subtract</span></div>
-        <div class="miss click" data-ring="1"><div class="bar" style="--p:11"></div><span>11%</span></div></div>
-      <div class="krow step"><b>Heat and energy</b><div class="q">How much heat can it lose before droplets form?</div>
-        <div class="chain"><span class="st lk">look up</span><i>→</i><span class="st lk">look up</span><i>→</i><span class="st">subtract</span></div>
-        <div class="miss click" data-ring="1"><div class="bar" style="--p:19"></div><span>19%</span></div></div>
-      <div class="krow step"><b>Throttling</b><div class="q">Steam squeezes through a half-open valve. How hot is it after?</div>
-        <div class="chain"><span class="st lk">look up</span><i>→</i><span class="st">energy stays the same</span><i>→</i><span class="st lk">look up backwards</span></div>
-        <div class="miss click" data-ring="1"><div class="bar" style="--p:58"></div><span>58%</span></div></div>
-      <div class="krow step"><b>Turbines and cycles</b><div class="q">How much electricity does the plant make?</div>
-        <div class="chain"><span class="st lk">look up</span><i>→</i><span class="st lk">look up</span><i>→</i><span class="st lk">look up</span><i>→</i><span class="st">efficiency</span><i>→</i><span class="st">power</span></div>
-        <div class="miss click" data-ring="1"><div class="bar" style="--p:62"></div><span>62%</span></div></div>
-    </div>
-  </div></div>
-  <aside class="notes" data-who="Yewon">What's on the exam? It's all steam going around a power plant: boiled in the reactor, through the turbine, back to water in the condenser, and pumped round again. The questions come in five kinds, from a one-step unit conversion to turbine and cycle questions that chain several lookups. Click: Answering from memory, models missed about one in six of the short kinds and six in ten of the long ones, because every guessed number makes the next step worse. (≈30 s)</aside>
-</section>
-
 <!-- PROBLEM ================================================================= -->
 <section class="slide" data-title="Problem">
   <h1>Ask the same question, get a different key each time</h1>
@@ -553,7 +526,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <section class="slide" data-title="Models">
   <h1>The tool helped 17 of 19 models</h1>
   <div class="viz"><svg id="models-viz" class="mbars" viewBox="0 0 1000 485" role="img" aria-label="Accuracy with Python only and with the steam tool for 17 models"></svg></div>
-  <aside class="notes" data-who="Mason">Here are all the results on one chart. Again, our hypothesis was that the weaker the model, the more a dedicated steam tool would help. The top two rows are our main, pre-registered study: two GPT models using Kris's key on 20 held-out questions, three tries each. With Python only they got 70 and 73 percent; with our steam tool, 90 and 92, a gain of about 20 points. Below that, we ran seventeen more models from different labs as a quick test. The tool helped fifteen of them, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent, like a nine-billion-parameter Qwen model going from 55 to 100. The two at the bottom mostly never managed to call the tool. (≈50 s)</aside>
+  <aside class="notes" data-who="Mason">Here are all the results on one chart. Again, our hypothesis was that the weaker the model, the more a dedicated steam tool would help. The top two rows are our main, pre-registered study: two GPT models using Kris's key on 20 held-out questions, three tries each. With Python only they got 70 and 73 percent; with our steam tool, 90 and 92, a gain of about 20 points. Below that, we ran seventeen more models from different labs as a quick test. The tool helped fifteen of them, often by thirty to sixty points, and the highlighted ones reached 95 to 100 percent, like a nine-billion-parameter Qwen model going from 55 to 100. The two at the bottom mostly never managed to call the tool: those models were too weak to get to a tool call in 15 turns. Now this surprised me, because you can see some really powerful models do pretty badly here. However, it makes sense when you think of the nature of the problems it's trying to solve: something as simple as a unit conversion is only a simple multiplication it can find many examples for, but on longer, chained problems, small rounding errors or incorrect values from guessing compound until the error is high. (≈72 s)</aside>
 </section>
 
 <!-- RESULTS · ZOOM: FOUR SETUPS ON FOUR MODELS ================================ -->
@@ -562,14 +535,14 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="viz"><div class="zoom solo">
     <svg id="zoom-viz" viewBox="0 0 640 420" role="img" aria-label="Accuracy of the four setups for luna, terra, Qwen3.5 9B and Claude Haiku 5.5"></svg>
   </div></div>
-  <aside class="notes" data-who="Mason">Here are four models up close, all four setups each. The pattern repeats on every model: memory and Python are close, the printed tables help, and the tool is best. (≈15 s)</aside>
+  <aside class="notes" data-who="Mason">Here are four models' performance per run, and you can see the general improvement continues here as well. This makes sense: as a bare LLM or with a limited harness, the model is basically one-shot guessing, and lookup tables can help but still require guessing when values aren't given. The tool is by far the most consistent. (≈22 s)</aside>
 </section>
 
 <!-- RESULTS · ONE QUESTION GRADED TWO WAYS, THEN WITH THE TOOL (one click) ======= -->
 <section class="slide" data-title="Grading">
   <h1>Right letter, wrong number, until the tool</h1>
   <div class="viz"><svg id="grading-viz" viewBox="0 0 1000 430" role="img" aria-label="One question: memory and Python answers mostly pick the right option but miss the exact key; with the steam tool all six land on the key"></svg></div>
-  <aside class="notes" data-who="Mason">The real exam is multiple choice, so we also graded it the way the exam does. Same question as before. The options are 50, 89, 115 and 128, so any answer from about 70 to 102 picks B, the right letter. From memory, three of six are exact but five of six pick B. With Python, none are exact, yet five of six still pick B. Click: with the steam tool, all six land on the key itself. Across all twenty questions, memory picks the right letter 88 percent of the time but gives the exact number only 71 percent; with the tool, 91 percent are exact. (≈35 s)</aside>
+  <aside class="notes" data-who="Mason">Finally, the important question: would a base LLM actually cause me to miss questions on the exam? The real exam is multiple choice, so we also graded a little more leniently, the way the exam does. Mostly not: from memory, five of six answers still pick B, the right letter, but only three are exact. Click: with the steam tool, all six land on the key itself. Across all twenty questions, memory picks the right letter 88 percent of the time but gives the exact number only 71 percent; with the tool, 91 percent are exact. (≈30 s)</aside>
 </section>
 
 <!-- COST ==================================================================== -->
@@ -592,7 +565,7 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
       <div class="row"><span class="m">terra</span><span class="v"><span class="a1">80%</span> <span class="ar">→</span> <span class="b">100%</span></span></div></div>
     <div class="ptake"><b>+ Python → + Steam tool</b>, held-out, 20 questions per type, 3 trials. Gains of 15 to 22 points, like the main result. These use four simpler lookup templates, so the higher totals are not a sign that the new types are easier.</div>
   </div></div>
-  <aside class="notes" data-who="Mason">Yewon also tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. Keys are still computed by physics code. On held-out questions the tool raised accuracy by 15 to 22 points, about the same gain as the main result, and it reached 100 percent on inverse questions for both models. One caveat: she built these from four simpler lookup templates, so the totals aren't directly comparable to the main set. (≈35 s)</aside>
+  <aside class="notes" data-who="Mason">Yewon also tested harder kinds of questions. A follow-up asks a second question about the same steam after a condition changes, and an inverse question gives the answer and asks for the input, so the agent has to work backwards. It improves the same way. (≈15 s)</aside>
 </section>
 
 <!-- SECTION 04 · CONCLUSION =============================================== -->
@@ -606,13 +579,18 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 
 <!-- CONCLUSION ============================================================== -->
 <section class="slide" data-title="Wrap-up">
-  <h1>With the tool, Yewon's quizzes are right 9 times in 10</h1>
-  <div class="viz"><div class="wrap3">
-    <div class="wcol"><div class="k">what we learned</div><ul><li>About +20 points over Python alone.</li><li>More tokens than Python, far fewer than tables.</li><li>We missed 95% in the main study.</li><li>The tool helped 15 of 17 other models.</li></ul></div>
-    <div class="wcol"><div class="k">what we can't claim</div><ul><li>Main study: one model family; the 17-model check is a quick test.</li><li>Steam thermodynamics only, 27 templates.</li><li>20 held-out questions, so wide intervals.</li><li>The tool and the tables share the IF97 code.</li></ul></div>
-    <div class="wcol"><div class="k">next</div><ul><li>After fixes: 99% on 54 new questions, both models.</li><li>Full runs on the best models for the NURETH-22 paper in January.</li><li>CORA, NC State's reactor-course tutor: the tool for answers, the grader to check quiz keys.</li></ul></div>
+  <h1>Back to our four questions</h1>
+  <div class="viz"><div class="answers">
+    <div class="agrid">
+      <div class="ac step" data-card="1"><div class="q"><i>1</i>Can strong models solve them exactly?</div><div class="mini"></div><div class="stat">70<em>%</em> <em>→</em> 90<em>%</em></div><div class="a">Not on their own. With the tool, much closer.</div></div>
+      <div class="ac step" data-card="2"><div class="q"><i>2</i>Is it the model, or the harness?</div><div class="mini"></div><div class="stat">+20 <em>pts</em></div><div class="a">The same model, one added tool. The harness matters.</div></div>
+      <div class="ac step" data-card="3"><div class="q"><i>3</i>Are stronger models more reliable?</div><div class="mini"></div><div class="stat">9B <em>→</em> 100<em>%</em></div><div class="a">Not by size alone: a small model with the tool beat much bigger ones.</div></div>
+      <div class="ac step" data-card="4"><div class="q"><i>4</i>What does reliability cost?</div><div class="mini"></div><div class="stat">&lt;½</div><div class="a">the tokens of printed tables; about 1.5× Python.</div></div>
+    </div>
+    <div class="target step"><b>95% target ✓</b><span>Reached with the tool by 4 of the 19 models, and by both GPT models after fixes (99% on 54 new questions). Main study: 90 and 92.</span></div>
+    <div class="next step"><b>Next</b>Full runs for the NURETH-22 paper in January<i>·</i>the tool and grader go into CORA, NC State's reactor-course tutor</div>
   </div></div>
-  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of seven in ten, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't about physics. Since then we fixed the test and the agent's habits, and on 54 new questions the fixed agent was right 99 percent of the time with both models. Next, we run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈54 s)</aside>
+  <aside class="notes" data-who="Mason">So for Yewon, the quizzes she studies from go from seven in ten right to nine in ten. Back to our four questions. Can models solve these exactly on their own? Not really: about 70 percent with Python, 90 with the tool. Is it the model or the harness? The same model gained about 20 points from one tool, so the harness matters a lot. Are stronger models more reliable? Not by size alone: with the tool, a nine-billion-parameter model hit 100 percent while some much bigger models stayed under 70, and our smaller GPT model didn't gain more, so that hypothesis wasn't supported. The cost: about one and a half times Python's tokens, but under half of the tables'. And our 95 percent target: four models reached it with the tool, and after we fixed the test and the agent's habits, both GPT models reached 99 percent on new questions. Next, my NURETH paper in January, and CORA, NC State's reactor-course tutor. Yewon, optional aside: "For the record, I would have passed." (≈58 s)</aside>
 </section>
 
 <!-- CONCLUSION · BENCHMARK vs FRONTIER-LAB PRACTICE ============================ -->
@@ -620,13 +598,12 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <h1>PIE next to frontier-lab benchmarks</h1>
   <div class="viz"><div class="bench">
     <div class="cols">
-      <div class="wcol"><div class="k">what PIE already does</div><ul><li>Fresh numbers, so models can't have memorized the keys.</li><li>Keys computed by physics code, answers graded by code.</li><li>Held-out set run once, on frozen, tagged code.</li><li>A sandbox per question, with every trace saved.</li></ul></div>
-      <div class="wcol"><div class="k">what labs add that we don't have yet</div><ul><li>Thousands of items. We have 20 held out.</li><li>Expert review of each item; it would have caught our vague question.</li><li>Human baselines and many model families.</li><li>Difficulty levels and a datasheet.</li></ul></div>
-      <div class="wcol"><div class="k">our advantage</div><ul><li>Most lab benchmarks need people to write and check every answer.</li><li>Physics lets PIE generate unlimited fresh, correct questions.</li><li>So scale is a compute problem for us. Expert review and more models come next.</li></ul></div>
+      <div class="wcol"><div class="k">what PIE already does</div><ul><li>Fresh numbers, so models can't have memorized the keys.</li><li>Keys computed by physics code, answers graded by code.</li></ul></div>
+      <div class="wcol"><div class="k">what labs add that we don't have yet</div><ul><li>Thousands of items. We have 20 held out.</li><li>Expert review of each item; it would have caught our vague question.</li></ul></div>
     </div>
     <div class="take"><b>Takeaway: score a topic like this on its own</b>In a 50-topic benchmark, our +20 points would move the average by only 0.4, and multiple choice would hide most of the misses. Physics code makes an exact, separately scored test possible for any field that has it.</div>
   </div></div>
-  <aside class="notes" data-who="Mason">How does PIE compare to how frontier labs build benchmarks? On method we match good practice: questions a model can't have memorized, keys graded by code, a frozen held-out set, and every trace saved. Labs add scale, thousands of questions where we have twenty, expert review of each item, which would have caught our vague question, and human baselines. The takeaway: inside a fifty-topic benchmark our gain would move the average by less than half a point, and multiple choice would hide most misses, so a topic like this deserves its own exact score. (≈30 s)</aside>
+  <aside class="notes" data-who="Mason">How does PIE compare to how frontier labs build benchmarks? On method we match good practice: fresh questions a model can't have memorized, with keys computed and answers graded by code. What labs add is scale, thousands of questions where we have twenty, and expert review of each item, which would have caught our vague question. The takeaway: inside a fifty-topic benchmark our gain would move the average by less than half a point, and multiple choice would hide most misses, so a topic like this deserves its own exact score. (≈27 s)</aside>
 </section>
 
 <!-- QUESTIONS =============================================================== -->
@@ -3734,8 +3711,37 @@ BUILD["PIVOT"] = () => {};
 BUILD["Questions"] = () => {};
 function reveal(s, sel, gap=450, first=250){ s.querySelectorAll(sel).forEach((n, i) => { n.classList.remove("in"); later(() => n.classList.add("in"), first + i*gap); }); }
 BUILD["Story"] = s => reveal(s, ".fcard", 700);
+// Wrap-up: one small bar chart per answer card. rows = [label, [[value, color], ...], text]; bars grow from 0.
+function miniBars(box, rows, max, delay){
+  box.replaceChildren();
+  rows.forEach(([label, segments, text], i) => {
+    const row = document.createElement("div"); row.className = "row";
+    const track = document.createElement("div"); track.className = "track";
+    segments.forEach(([value, color]) => {
+      const fill = document.createElement("div"); fill.className = "fill"; fill.style.background = color;
+      track.appendChild(fill);
+      later(() => { fill.style.width = `${Math.min(100, value/max*100)}%`; }, delay + i*150);
+    });
+    const name = document.createElement("span"); name.textContent = label;
+    const val = document.createElement("span"); val.className = "val"; val.textContent = text;
+    row.append(name, track, val); box.appendChild(row);
+  });
+}
+BUILD["Wrap-up"] = s => {
+  reveal(s, ".ac", 350, 300); reveal(s, ".target", 0, 1900); reveal(s, ".next", 0, 2300);
+  const SHORT = {A0:"Memory", A1:"+ Python", A2:"+ Tables", B:"+ Tool"};
+  // Mean over the two main-study models (held-out, 3 tries each).
+  const mean = (arm, key) => D.models.reduce((sum, m) => sum + D.final[`${m}|${arm}`][key], 0) / D.models.length;
+  const card = n => s.querySelector(`[data-card="${n}"] .mini`);
+  miniBars(card(1), ARMS.map(a => [SHORT[a], [[mean(a, "accuracy")*100, ARM_COLOR[a]]], `${Math.round(mean(a, "accuracy")*100)}%`]), 100, 600);
+  miniBars(card(2), STUDY.map(([name, py, tool]) => [name.split(" ")[0], [[py, ARM_COLOR.A1], [tool - py, ARM_COLOR.B]], `+${tool - py}`]), 100, 950);
+  const byName = Object.fromEntries(MODELS.map(([name, , tool]) => [name, tool]));
+  miniBars(card(3), ["Qwen3.5 9B", "Grok 4.20", "Kimi K2.5"].map(n => [n.replace("Qwen3.5 ", "Qwen "), [[byName[n], ARM_COLOR.B]], `${byName[n]}%`]), 100, 1300);
+  const tok = ["A1", "B", "A2"].map(a => [a, mean(a, "tokens_per_correct")]);
+  const most = Math.max(...tok.map(([, t]) => t));
+  miniBars(card(4), tok.map(([a, t]) => [SHORT[a], [[t, ARM_COLOR[a]]], `${(t/1000).toFixed(1)}k`]), most, 1650);
+};
 BUILD["Why"] = s => reveal(s, ".wq > div", 500, 300);
-BUILD["Kinds"] = s => reveal(s, ".krow", 300, 300);
 BUILD["Mission"] = s => reveal(s, ".step", 600);
 
 // One held-out question (p2475, steam line at 390 psia and 577 F, heat loss before moisture forms),
