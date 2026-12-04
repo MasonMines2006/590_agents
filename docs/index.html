@@ -202,7 +202,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
 <p><strong>What it shows.</strong> The tool's gain carries over to questions that change what is asked, not only the numbers: 15 to 22 points, close to the main result. The four tool-arm misses were runs that called the tool and never submitted. The absolute numbers are higher than the main held-out set because these four templates are simpler lookups than, for example, turbine work or plant efficiency, so they should not be read as "perturbed questions are easier." Wrong A1 values have not yet been traced to causes.</p>
 
 <h3 id="after">After the main study: closing the gap and 17 more models (exploratory)</h3>
-<p>These runs came after the held-out results above and are reported beside them, not merged into them. Both use development (practice) questions, so they are exploratory.</p>
+<p>These runs came after the held-out results above and are reported beside them, not merged into them. Both were built on development (practice) questions, so they are exploratory.</p>
 <p><strong>Closing the gap</strong> (branch <code>pivot/close-the-gap</code>, <code>pivot/close_the_gap/RESULTS_dev.md</code>). We read every wrong tool-setup run and fixed the causes as new arms, leaving the original arms unchanged: a submit reminder and a patient API client (Bv2), stricter answer rules (B3p), unit-conversion helpers for the tool (B3t), and a verify step before submitting (B3v). On all 54 development questions, 3 trials each:</p>
 <div class="tablewrap"><table>
 <tr><th>Arm</th><th>luna</th><th>terra</th><th>Tokens per correct vs Bv2</th></tr>
@@ -211,7 +211,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;font
 <tr><td>B3t (unit helpers)</td><td>162/162 (100%)</td><td>162/162 (100%)</td><td>1.6×</td></tr>
 <tr><td>B3v (verify step)</td><td>162/162 (100%)</td><td>162/162 (100%)</td><td>2.2×</td></tr>
 </table></div>
-<p>Rewording the ambiguous "2 percent" question in the benchmark took the tool setup from 0 of 6 to 6 of 6 (luna) and 5 of 6 (terra). Because the fixes were designed from these questions, the 100% is a ceiling, not a claim: a pre-registered check of Bv2 vs B3t on 54 freshly generated held-out questions (new seed, tagged code <code>pivot-b3t-heldout-v1</code>) is running.</p>
+<p>Rewording the ambiguous "2 percent" question in the benchmark took the tool setup from 0 of 6 to 6 of 6 (luna) and 5 of 6 (terra). Because the fixes were designed from these questions, the 100% is a ceiling, not a claim. So we ran a pre-registered check of Bv2 vs B3t on 54 freshly generated held-out questions (new seed, tagged code <code>pivot-b3t-heldout-v1</code>, 648 runs, <code>pivot/close_the_gap/RESULTS_heldout_v2.md</code>). B3t got 161 of 162 with both models (99.4%), above the 98% bar we set in advance; Bv2 got 159 and 157 of 162. The gain of B3t over Bv2 (+1.9 points, 95% CI −0.9 to +5.9) is too small to show with this many questions. B3t got right every inches-of-mercury conversion that Bv2 missed; its two misses were reasoning slips on questions that need no steam property at all.</p>
 <p><strong>17 more models</strong> (branch <code>pivot/multi-provider</code>, <code>pivot/RESULTS_smoke_dev.md</code>). The harness now runs on Anthropic and OpenAI-compatible providers. A quick test on 20 development questions, one trial, original arms:</p>
 <div class="tablewrap"><table>
 <tr><th>Model</th><th>+ Python (A1)</th><th>+ Steam tool (B)</th><th>Tool runs never submitted</th></tr>

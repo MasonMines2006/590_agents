@@ -80,7 +80,8 @@ svg .step.in{transform:none}
 .qcard{position:absolute;width:30cqw;padding:1.4cqw 1.6cqw;background:#fff;border:1px solid var(--line);border-radius:1cqw;
   box-shadow:0 .6cqw 1.6cqw rgba(15,23,42,.08);font-size:1.25cqw;line-height:1.4;color:var(--ink2);
   transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s ease}
-.qcard .tag{font-family:var(--mono);font-size:.8cqw;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-bottom:.5cqw}
+.qcard .tag{font-family:var(--mono);font-size:.8cqw;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-bottom:.5cqw;display:flex;align-items:center;gap:.6cqw}
+.qcard .ico{width:2.4cqw;height:2.4cqw;flex:none;color:var(--b);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .qcard .num{font-family:var(--mono);font-weight:600;color:var(--b);display:inline-block;min-width:3.2cqw;text-align:center;
   border-bottom:.12cqw solid var(--steam)}
 .qcard .key{margin-top:.8cqw;font-family:var(--mono);font-size:1.05cqw;color:var(--ink)}
@@ -230,18 +231,6 @@ svg .step.in{transform:none}
 .emat td{text-align:center;border-radius:.6cqw;padding:.7cqw .4cqw;width:9cqw}
 .emat td b{display:block;font-family:var(--display);font-size:2.4cqw;line-height:1} .emat td small{font-family:var(--mono);font-size:.8cqw;opacity:.8}
 .emat .take{font-size:1.5cqw;line-height:1.45;color:var(--ink2);padding:1.2cqw 1.4cqw;border-left:.35cqw solid var(--b);background:#f5f3ff}
-.fair{position:absolute;inset:.4cqw 0 0;display:grid;grid-template-columns:1fr 1.35fr;grid-template-rows:1fr auto;gap:1.4cqw 3.4cqw}
-.fair .lhead{font-family:var(--mono);font-size:.9cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:.4cqw}
-.fair .lanes,.fair .pipe{display:flex;flex-direction:column;gap:.8cqw;position:relative}
-.fair .lane{display:flex;justify-content:space-between;align-items:center;padding:1cqw 1.4cqw;border-radius:.8cqw;background:#fff;border:1px solid var(--line);border-left:.6cqw solid var(--c)}
-.fair .lane b{font-family:var(--display);font-size:2cqw;color:var(--c)} .fair .lane span{font-family:var(--mono);font-size:.95cqw;color:var(--ink2)}
-.fair .lanes::after{content:"→";position:absolute;right:-2.7cqw;top:50%;font-size:2.6cqw;color:var(--faint)}
-.fair .stage{padding:.85cqw 1.4cqw;border-radius:.8cqw;background:var(--wash);border:1px solid var(--line)}
-.fair .stage b{display:block;font-family:var(--display);font-size:1.75cqw;color:var(--ink)} .fair .stage span{font-size:1.15cqw;color:var(--ink2)}
-.fair .stage.grade{background:#ecfdf5;border-color:#a7f3d0}
-.fair .chips{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
-.fair .chips div{background:#fff;border:1px solid var(--line);border-radius:.8cqw;padding:.8cqw 1.2cqw;font-size:1.15cqw;color:var(--ink2);display:flex;gap:1cqw;align-items:center}
-.fair .chips b{font-family:var(--display);font-size:2.6cqw;color:var(--b)}
 .zoom{position:absolute;inset:.4cqw 0 0;display:grid;grid-template-columns:1.15fr 1fr;gap:2.4cqw;align-items:center}
 .zoom svg{width:100%;height:100%}
 .zmiss .k{font-family:var(--mono);font-size:.9cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:.6cqw}
@@ -253,13 +242,27 @@ svg .step.in{transform:none}
 /* Zoom slide without its side table: the chart takes the whole width. */
 .zoom.solo{display:flex;justify-content:center}
 .zoom.solo svg{height:100%;width:auto;max-width:100%}
-/* Importance slide: tile strip on top, three columns, one takeaway line. */
-.imp{position:absolute;inset:.4cqw 0 0;display:grid;grid-template-rows:auto 1fr auto;gap:1.3cqw}
-.imp svg{width:100%;height:auto}
-.imp .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;min-height:0}
-.imp .wcol{padding:1.4cqw 1.8cqw}
-.imp .wcol ul{font-size:1.5cqw;line-height:1.45}
-.imp .take{font-size:1.4cqw;line-height:1.45;color:var(--ink2)}
+/* Slide 11: four tool tiles on top; the shared setup spans all four underneath. */
+.ctrl{position:absolute;inset:.4cqw 0 0;display:grid;grid-template-columns:8cqw 1fr;grid-template-rows:auto 1fr auto;gap:1.2cqw 1.4cqw}
+.ctrl .cside{font-family:var(--mono);font-size:.85cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-right:.25cqw solid var(--line);padding-right:1cqw;display:flex;align-items:center;justify-content:flex-end;text-align:right;line-height:1.5}
+.ctrl .cside.vary{color:var(--b);border-color:var(--b)}
+.ctrl .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw}
+.ctrl .tl{background:#fff;border:1px solid var(--line);border-top:.6cqw solid var(--c);border-radius:.8cqw;padding:1cqw 1.2cqw}
+.ctrl .tl b{display:block;font-family:var(--display);font-size:2cqw;color:var(--c)}
+.ctrl .tl span{font-family:var(--mono);font-size:.95cqw;color:var(--ink2)}
+.ctrl .shared{display:grid;grid-template-rows:repeat(4,1fr);gap:.7cqw;min-height:0}
+.ctrl .sh{display:flex;align-items:center;gap:1.6cqw;padding:0 1.6cqw;border-radius:.8cqw;background:var(--wash);border:1px solid var(--line)}
+.ctrl .sh b{font-family:var(--display);font-size:1.75cqw;color:var(--ink);min-width:13cqw}
+.ctrl .sh span{font-size:1.2cqw;color:var(--ink2)}
+.ctrl .sh.grade{background:#ecfdf5;border-color:#a7f3d0}
+.ctrl .facts{grid-column:2;display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw}
+.ctrl .facts div{background:#fff;border:1px solid var(--line);border-radius:.8cqw;padding:.7cqw 1.1cqw;font-size:1.1cqw;color:var(--ink2);display:flex;gap:.9cqw;align-items:center}
+.ctrl .facts b{font-family:var(--display);font-size:2.4cqw;color:var(--b)}
+/* Benchmark slide: three columns and one takeaway line. */
+.bench{position:absolute;inset:1cqw 0 0;display:grid;grid-template-rows:1fr auto;gap:1.3cqw}
+.bench .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;min-height:0}
+.bench .wcol ul{font-size:1.5cqw;line-height:1.45}
+.bench .take{font-size:1.4cqw;line-height:1.45;color:var(--ink2)}
 .pert{position:absolute;inset:1.4cqw 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:1cqw;padding:1.6cqw 2cqw}
 .pcard .k{font-family:var(--mono);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
@@ -406,12 +409,11 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <h1>Same exam question, <em>many varieties</em></h1>
   <div class="viz" id="morph">
     <div class="qcard parent" id="parent-card">
-      <div class="tag">NRC GFE · P1275 · printed key</div>
+      <div class="tag" data-icon="exam">NRC GFE · P1275 · real exam question</div>
       For steam at <span class="num">230</span> psia and <span class="num">900</span>°F, what is the approximate amount of superheat?
-      <div class="key">key: <span id="parent-key">506 °F (C)</span></div>
     </div>
   </div>
-  <aside class="notes" data-who="Yewon">The exam's question bank is public, so a model may have memorized the printed answers. That's test-set contamination. So PIE turns each real question into new ones: new numbers, a new scenario, a follow-up after conditions change, or an inverse question that gives the answer and asks for the input. Every key is computed with physics code, so a model that only remembers 506 gets them wrong. We built 27 templates and kept fresh questions aside as held-out sets. (≈33 s)</aside>
+  <aside class="notes" data-who="Yewon">The exam's question bank is public, so a model may have memorized the printed answers. That's test-set contamination. So PIE turns each real question into new ones: new numbers, a new scenario, a follow-up after conditions change, or an inverse question that gives the answer and asks for the input. Every key is computed with physics code, so a model that memorized the printed answer, 506, gets them wrong. We built 27 templates and kept fresh questions aside as held-out sets. (≈33 s)</aside>
 </section>
 
 <!-- SETUPS ================================================================== -->
@@ -444,28 +446,28 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
 <!-- DETAILS (all the fine print on one slide) =============================== -->
 <section class="slide" data-title="Details">
   <h1>Only the tools change</h1>
-  <div class="viz"><div class="fair">
-    <div class="lanes">
-      <div class="lhead">tools (the only difference)</div>
-      <div class="lane" style="--c:var(--a0)"><b>Memory only</b><span>submit_answer</span></div>
-      <div class="lane" style="--c:var(--a1)"><b>+ Python</b><span>+ shell, no steam data</span></div>
-      <div class="lane" style="--c:var(--a2)"><b>+ Steam tables</b><span>+ printed table files</span></div>
-      <div class="lane" style="--c:var(--b)"><b>+ Steam tool</b><span>+ steam_properties</span></div>
+  <div class="viz"><div class="ctrl">
+    <div class="cside vary">changes</div>
+    <div class="tools">
+      <div class="tl step" style="--c:var(--a0)"><b>Memory only</b><span>submit_answer</span></div>
+      <div class="tl step" style="--c:var(--a1)"><b>+ Python</b><span>+ shell, no steam data</span></div>
+      <div class="tl step" style="--c:var(--a2)"><b>+ Steam tables</b><span>+ printed table files</span></div>
+      <div class="tl step" style="--c:var(--b)"><b>+ Steam tool</b><span>+ steam_properties</span></div>
     </div>
-    <div class="pipe">
-      <div class="lhead">the same for every setup</div>
-      <div class="stage"><b>One harness</b><span>Mason's agent loop + Yewon's limits, status checks, secret redaction</span></div>
-      <div class="stage"><b>One budget</b><span>15 turns · ~8k output tokens per call · 5 min</span></div>
-      <div class="stage"><b>Fresh sandbox</b><span>a new Docker container per run; can't install packages</span></div>
-      <div class="stage grade"><b>Physics grader</b><span>IAPWS-95 via CoolProp, not the tool's IF97 · within 1% · no LLM judge</span></div>
+    <div class="cside same">same in every run</div>
+    <div class="shared">
+      <div class="sh step"><b>One harness</b><span>Mason's agent loop + Yewon's limits, status checks, secret redaction</span></div>
+      <div class="sh step"><b>One budget</b><span>15 turns · ~8k output tokens per call · 5 min</span></div>
+      <div class="sh step"><b>Fresh sandbox</b><span>a new Docker container per run; can't install packages</span></div>
+      <div class="sh step grade"><b>Physics grader</b><span>IAPWS-95 via CoolProp, not the tool's IF97 · within 1% · no LLM judge</span></div>
     </div>
-    <div class="chips">
-      <div><b>0</b> of 360 runs in the other setups could import a steam library</div>
-      <div><b>1</b> held-out run, on frozen, tagged code</div>
-      <div><b>480</b> scored runs: 20 questions × 3 tries × 4 setups × 2 models</div>
+    <div class="facts">
+      <div class="step"><b>0</b> of 360 runs in the other setups could import a steam library</div>
+      <div class="step"><b>1</b> held-out run, on frozen, tagged code</div>
+      <div class="step"><b>480</b> scored runs: 20 questions × 3 tries × 4 setups × 2 models</div>
     </div>
   </div></div>
-  <aside class="notes" data-who="Yewon">This is how we kept it fair. On the left are the four setups, and the tools are the only thing that differs. Everything on the right is the same for all of them: one merged harness, one budget, a fresh sandbox for every run, and a grader that uses a different steam formulation from the tool, so the tool never grades itself. We checked every run for a steam library, and the held-out set ran once on frozen code. (≈35 s)</aside>
+  <aside class="notes" data-who="Yewon">This is how we kept it fair. Across the top are the four setups, and the tools are the only thing that differs. Everything underneath is shared by all four: one merged harness, one budget, a fresh sandbox for every run, and a grader that uses a different steam formulation from the tool, so the tool never grades itself. We checked every run for a steam library, and the held-out set ran once on frozen code. (≈35 s)</aside>
 </section>
 
 <!-- SECTION 03 · RESULTS ================================================== -->
@@ -493,19 +495,11 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <aside class="notes" data-who="Mason">Here are four models up close, all four setups each. The pattern repeats on every model: memory and Python are close, the printed tables help, and the tool is best. (≈15 s)</aside>
 </section>
 
-<!-- RESULTS · EXACT vs EXAM-STYLE GRADING (one click reveals all 20 questions) ======= -->
+<!-- RESULTS · ONE QUESTION GRADED TWO WAYS, THEN WITH THE TOOL (one click) ======= -->
 <section class="slide" data-title="Grading">
-  <h1>Right letter, wrong number</h1>
-  <div class="viz"><svg id="grading-viz" viewBox="0 0 1000 440" role="img" aria-label="One question graded two ways: exact within 1% versus the nearest printed option; then all 20 held-out questions graded both ways"></svg></div>
-  <aside class="notes" data-who="Mason">The real exam is multiple choice, so we also graded it the way the exam does. Same question as before. The options are 50, 89, 115 and 128, so any answer from about 70 to 102 picks B, the right letter. With Python, the models got zero of six exact, but five of six would pick B. Click: across all twenty questions, graded like the exam, memory alone already passes, at 88 percent. The gap between the two dots is the right letter with the wrong number: 21 of 120 runs from memory, 3 with the tool. (≈32 s)</aside>
-</section>
-
-<!-- PAYOFF: the same question, with the tool ============================== -->
-<section class="slide" data-title="Payoff" data-results>
-  <div class="stamp">PLACEHOLDER</div>
-  <h1>With the tool, every answer landed on the key</h1>
-  <div class="viz"><svg id="payoff-viz" viewBox="0 0 1000 430" role="img" aria-label="The same question: memory and Python scatter, the steam tool lands on the key in all six runs"></svg></div>
-  <aside class="notes" data-who="Mason">Now the same question with the steam tool, at the bottom. All six runs land on the key, the exact number. (≈10 s)</aside>
+  <h1>Right letter, wrong number, until the tool</h1>
+  <div class="viz"><svg id="grading-viz" viewBox="0 0 1000 430" role="img" aria-label="One question: memory and Python answers mostly pick the right option but miss the exact key; with the steam tool all six land on the key"></svg></div>
+  <aside class="notes" data-who="Mason">The real exam is multiple choice, so we also graded it the way the exam does. Same question as before. The options are 50, 89, 115 and 128, so any answer from about 70 to 102 picks B, the right letter. From memory, three of six are exact but five of six pick B. With Python, none are exact, yet five of six still pick B. Click: with the steam tool, all six land on the key itself. Across all twenty questions, memory picks the right letter 88 percent of the time but gives the exact number only 71 percent; with the tool, 91 percent are exact. (≈35 s)</aside>
 </section>
 
 <!-- COST ==================================================================== -->
@@ -546,35 +540,23 @@ body.still *,body.still *::before,body.still *::after{animation:none!important;t
   <div class="viz"><div class="wrap3">
     <div class="wcol"><div class="k">what we learned</div><ul><li>About +20 points over Python alone.</li><li>More tokens than Python, far fewer than tables.</li><li>We missed 95% in the main study.</li><li>The tool helped 15 of 17 other models.</li></ul></div>
     <div class="wcol"><div class="k">what we can't claim</div><ul><li>Main study: one model family; the 17-model check is a quick test.</li><li>Steam thermodynamics only, 27 templates.</li><li>20 held-out questions, so wide intervals.</li><li>The tool and the tables share the IF97 code.</li></ul></div>
-    <div class="wcol"><div class="k">next</div><ul><li>Held-out check of the fixes (running now), then full runs on the best models for the NURETH-22 paper in January.</li><li>CORA, NC State's reactor-course tutor: the tool for answers, the grader to check quiz keys.</li></ul></div>
+    <div class="wcol"><div class="k">next</div><ul><li>After fixes: 99% on 54 new questions, both models.</li><li>Full runs on the best models for the NURETH-22 paper in January.</li><li>CORA, NC State's reactor-course tutor: the tool for answers, the grader to check quiz keys.</li></ul></div>
   </div></div>
-  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of seven in ten, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and the tool helped fifteen of seventeen other models. Next, we fix the test and the agent's habits, check that on fresh held-out questions, and run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈55 s)</aside>
-</section>
-
-<!-- CONCLUSION · WHY ONE SMALL SLICE MATTERS =================================== -->
-<section class="slide" data-title="Importance">
-  <h1>Steam tables are a small slice. Why care?</h1>
-  <div class="viz"><div class="imp">
-    <svg id="imp-viz" viewBox="0 0 1000 150" role="img" aria-label="A 50-topic benchmark as 50 tiles; a 20-point gain on the steam-table tile moves the average by 0.4 points"></svg>
-    <div class="cols">
-      <div class="wcol"><div class="k">small by weight</div><ul><li>In a 50-topic benchmark, our +20 points moves the average by 0.4.</li><li>The overall score can look fine while memory misses nearly 1 steam number in 3.</li></ul></div>
-      <div class="wcol"><div class="k">high stakes</div><ul><li>For an operator or a tutor, this slice is the whole job.</li><li>Errors compound: one wrong lookup feeds every later step.</li></ul></div>
-      <div class="wcol"><div class="k">what carries over</div><ul><li>Given Python, 2 runs in 3 never used it. Knowing when to compute matters for every agent.</li><li>Physics code writes and grades the questions, so any field with trusted code can do this.</li></ul></div>
-    </div>
-    <div class="take"><b>Precision gets hidden twice</b>Multiple choice hides it (right letter, wrong number), and averaging hides the topic. Report the slice on its own.</div>
-  </div></div>
-  <aside class="notes" data-who="Mason">If steam tables are one topic in a big benchmark, does this matter? By weight, barely: in a fifty-topic benchmark, our twenty-point gain moves the average by less than half a point. That's the problem. Like multiple choice, an average hides imprecision. For an operator or a tutor, this slice is the whole job, and one wrong lookup feeds every later step. Two things carry over: given Python, two runs in three never used it, so knowing when to compute is a skill every agent needs, and the recipe works in any field with trusted physics code. (≈35 s)</aside>
+  <aside class="notes" data-who="Mason">Back to Yewon. With the tool, the quizzes she studies from are right about nine times in ten instead of seven in ten, and the grader can flag a bad key before she ever sees it. Did we hit our target? No. We aimed for 95 and got 90 and 92, and the smaller model didn't gain more than the larger one, so our hypothesis isn't supported. What we learned: the misses weren't physics, and the tool helped fifteen of seventeen other models. Since then we fixed the test and the agent's habits, and on 54 new questions the fixed agent was right 99 percent of the time with both models. Next, we run the best models for my NURETH paper in January. After that, the tool and grader go into CORA, a tutor for NC State's reactor course. Yewon, optional aside: "For the record, I would have passed." (≈58 s)</aside>
 </section>
 
 <!-- CONCLUSION · BENCHMARK vs FRONTIER-LAB PRACTICE ============================ -->
 <section class="slide" data-title="Benchmark">
-  <h1>PIE next to how frontier labs build benchmarks</h1>
-  <div class="viz"><div class="wrap3">
-    <div class="wcol"><div class="k">what PIE already does</div><ul><li>Fresh numbers, so models can't have memorized the keys.</li><li>Keys computed by physics code, answers graded by code.</li><li>Held-out set run once, on frozen, tagged code.</li><li>A sandbox per question, with every trace saved.</li></ul></div>
-    <div class="wcol"><div class="k">what labs add that we don't have yet</div><ul><li>Hundreds to thousands of items. We have 20 held out.</li><li>Experts review each item. That would have caught our vague question.</li><li>A human baseline and many model families.</li><li>Difficulty levels (we started: follow-up and inverse questions) and a datasheet.</li></ul></div>
-    <div class="wcol"><div class="k">key takeaway</div><ul><li>Most lab benchmarks need people to write and check every answer.</li><li>Physics lets PIE generate unlimited fresh, correct questions.</li><li>So scale is a compute problem for us. Expert review and more models come next.</li></ul></div>
+  <h1>PIE next to frontier-lab benchmarks</h1>
+  <div class="viz"><div class="bench">
+    <div class="cols">
+      <div class="wcol"><div class="k">what PIE already does</div><ul><li>Fresh numbers, so models can't have memorized the keys.</li><li>Keys computed by physics code, answers graded by code.</li><li>Held-out set run once, on frozen, tagged code.</li><li>A sandbox per question, with every trace saved.</li></ul></div>
+      <div class="wcol"><div class="k">what labs add that we don't have yet</div><ul><li>Thousands of items. We have 20 held out.</li><li>Expert review of each item; it would have caught our vague question.</li><li>Human baselines and many model families.</li><li>Difficulty levels and a datasheet.</li></ul></div>
+      <div class="wcol"><div class="k">our advantage</div><ul><li>Most lab benchmarks need people to write and check every answer.</li><li>Physics lets PIE generate unlimited fresh, correct questions.</li><li>So scale is a compute problem for us. Expert review and more models come next.</li></ul></div>
+    </div>
+    <div class="take"><b>Takeaway: score a topic like this on its own</b>In a 50-topic benchmark, our +20 points would move the average by only 0.4, and multiple choice would hide most of the misses. Physics code makes an exact, separately scored test possible for any field that has it.</div>
   </div></div>
-  <aside class="notes" data-who="Mason">How does PIE compare to how frontier labs build benchmarks? On method we match good practice: questions a model can't have memorized, keys graded by code, a frozen held-out set, and every trace saved. Labs add scale, thousands of questions where we have twenty, expert review of each item, which would have caught our vague question, and human baselines. Because physics code writes our questions, scale is just compute for us. (≈27 s)</aside>
+  <aside class="notes" data-who="Mason">How does PIE compare to how frontier labs build benchmarks? On method we match good practice: questions a model can't have memorized, keys graded by code, a frozen held-out set, and every trace saved. Labs add scale, thousands of questions where we have twenty, expert review of each item, which would have caught our vague question, and human baselines. Because physics code writes our questions, scale is just compute for us. The takeaway: inside a fifty-topic benchmark our gain would move the average by less than half a point, and multiple choice would hide most misses, so a topic like this deserves its own exact score. (≈35 s)</aside>
 </section>
 
 <!-- QUESTIONS =============================================================== -->
@@ -3147,12 +3129,16 @@ function countUp(node, to, fmt, ms=1400){
 }
 // Grow an SVG attribute (e.g. a bar's height) from a start to an end value.
 function grow(node, attr, from, to, ms=900, delay=0, also=null){
+  // A bar for a value of 0 can come out as a tiny negative size (like -2e-8) from rounding,
+  // and SVG rejects negative width/height; floor sizes at 0.
+  if (attr === "height" || attr === "width") { from = Math.max(0, from); to = Math.max(0, to); }
   if (still) { node.setAttribute(attr, to); if (also) also(1); return; }
   node.setAttribute(attr, from);
   later(() => {
     const start = performance.now();
     function frame(now){
-      const t = Math.min(1,(now-start)/ms), e = 1 - Math.pow(1-t,3);
+      // A frame's timestamp can be slightly earlier than `start`; clamp so progress never goes negative.
+      const t = Math.min(1, Math.max(0, (now-start)/ms)), e = 1 - Math.pow(1-t,3);
       node.setAttribute(attr, from + (to-from)*e); if (also) also(e);
       if (t < 1) requestAnimationFrame(frame);
     }
@@ -3204,24 +3190,40 @@ BUILD["Questions"] = s => drawDome(s.querySelector("#dome-end"));
 
 // --- 2: a question morphing into seeded variants --------------------------
 // Four kinds of new question built from one exam item (real items: seed-22 variant and Yewon's perturbation set).
+// [kind, icon name, question]
 const VARIETIES = [
-  ["new numbers", 'For steam at <span class="num">310</span> psia and <span class="num">630</span>°F, what is the approximate amount of superheat?', "209.6 °F"],
-  ["new scenario", 'A steam-line operating point is <span class="num">300</span> psia and <span class="num">557</span>°F. What is the steam superheat?', "139.6 °F"],
-  ["follow-up", 'Then pressure drops to <span class="num">260</span> psia at the same temperature. What is the change in superheat?', "+12.9 °F"],
-  ["inverse", 'Steam at <span class="num">680</span> psia has <span class="num">70.1</span>°F of superheat. What is its temperature?', "570.0 °F"]];
+  ["new numbers", "dice", 'For steam at <span class="num">310</span> psia and <span class="num">630</span>°F, what is the approximate amount of superheat?'],
+  ["new scenario", "valve", 'A steam-line operating point is <span class="num">300</span> psia and <span class="num">557</span>°F. What is the steam superheat?'],
+  ["follow-up", "chain", 'Then pressure drops to <span class="num">260</span> psia at the same temperature. What is the change in superheat?'],
+  ["inverse", "reverse", 'Steam at <span class="num">680</span> psia has <span class="num">70.1</span>°F of superheat. What is its temperature?']];
+// Small line icons (24x24, drawn in currentColor) for what each card does.
+const VARIETY_ICONS = {
+  // printed exam sheet: a page with text lines and a checked answer bubble
+  exam: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8"/><circle cx="9" cy="16.5" r="1.4"/><path d="M12 16.5h4"/>',
+  // a die: fresh random numbers
+  dice: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/>',
+  // a pipe with a valve: the same physics in a plant setting
+  valve: '<path d="M2 14h5M17 14h5"/><path d="M7 10l10 8v-8L7 18z"/><path d="M12 14V6M9 6h6"/>',
+  // two linked steps: a second question that builds on the first
+  chain: '<rect x="2.5" y="3.5" width="9" height="7" rx="1.5"/><rect x="12.5" y="13.5" width="9" height="7" rx="1.5"/><path d="M7 10.5v3a3.5 3.5 0 0 0 3.5 3.5h2"/><path d="M10.5 15l2 2-2 2"/>',
+  // an undo arrow: work backwards from the answer to the input
+  reverse: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+};
+const iconSVG = name => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${VARIETY_ICONS[name]}</svg>`;
 const VARIANTS = [["310","630","209.6 °F"],["850","940","414.7 °F"],["650","940","445.1 °F"],["580","800","317.4 °F"]];
 BUILD["Variants"] = s => {
   const box = s.querySelector("#morph");
   box.querySelectorAll(".child").forEach(c => c.remove());
   const parent = s.querySelector("#parent-card");
   parent.classList.remove("moved");
-  s.querySelector("#parent-key").innerHTML = "506 °F (C)";
+  const ptag = parent.querySelector(".tag");
+  if (!ptag.querySelector(".ico")) ptag.insertAdjacentHTML("afterbegin", iconSVG(ptag.dataset.icon));
   const nums = parent.querySelectorAll(".num");
   // Make 4 variant cards that fan out to the right, each with new numbers.
-  const cards = VARIETIES.map(([kind, html, key], i) => {
+  const cards = VARIETIES.map(([kind, icon, html]) => {
     const c = document.createElement("div");
     c.className = "qcard child";
-    c.innerHTML = `<div class="tag">${kind}</div>${html}<div class="key">key (physics code): <b>${key}</b></div>`;
+    c.innerHTML = `<div class="tag">${iconSVG(icon)}${kind}</div>${html}`;
     box.appendChild(c); return c;
   });
   // Roll the parent's numbers like a slot machine, then fan out the variants.
@@ -3234,7 +3236,6 @@ BUILD["Variants"] = s => {
       const dx = 4 + (i % 2) * 26.5, dy = (Math.floor(i / 2) - 0.5) * 15;  // 2 x 2 grid
       later(() => { c.style.opacity = 1; c.style.transform = `translate(-50%,-50%) translate(${dx}cqw,${dy}cqw) scale(1)`; }, i*180);
     });
-    later(() => { s.querySelector("#parent-key").innerHTML = "<s>506 °F</s> → a model that answers 506 is replaying memory"; }, 1100);
   }, 1500);
 };
 
@@ -3813,9 +3814,15 @@ BUILD["Zoom"] = s => {
   ZOOM.forEach(([name, set, vals], gi) => {
     const x0 = 55 + gi*gw;
     vals.forEach((v, i) => {
-      const arm = ARMS[i], x = x0 + i*(bw+3), bar = el("rect", {x, width:bw, y:base, height:0, rx:3, fill:ARM_COLOR[arm]}, svg);
-      grow(bar, "height", 0, base - Y(v), 800, 150 + gi*250 + i*90, e => bar.setAttribute("y", base - (base - Y(v))*e));
-      el("text", {x:x+bw/2, y:Y(v)-6, "text-anchor":"middle", class:"label-ink", "font-size":11, "font-weight":i === 3 ? 700 : 400}, svg, v);
+      const arm = ARMS[i], x = x0 + i*(bw+3), h = base - Y(v);
+      const bar = el("rect", {x, width:bw, y:base, height:0, rx:3, fill:ARM_COLOR[arm]}, svg);
+      // The value label rides the top of its bar while it grows, so each bar visibly rises to its number.
+      const label = el("text", {x:x+bw/2, y:base-6, "text-anchor":"middle", class:"label-ink", "font-size":11, "font-weight":i === 3 ? 700 : 400, opacity:0}, svg, v);
+      grow(bar, "height", 0, h, 800, 150 + gi*250 + i*90, e => {
+        bar.setAttribute("y", base - h*e);
+        label.setAttribute("y", base - h*e - 6);
+        label.setAttribute("opacity", e > 0 ? 1 : 0);
+      });
     });
     el("text", {x:x0+66, y:base+22, "text-anchor":"middle", class:"label-ink", "font-weight":700}, svg, name);
     el("text", {x:x0+66, y:base+38, "text-anchor":"middle", class:"label"}, svg, set);
@@ -3883,85 +3890,53 @@ function answerStrips(svg, arms, names){
   });
 }
 BUILD["Problem"] = s => answerStrips(s.querySelector("#problem-viz"), ["A0","A1"], {A0:"Memory only", A1:"With Python"});
-BUILD["Payoff"] = s => answerStrips(s.querySelector("#payoff-viz"), ["A0","A1","B"], {A0:"Memory only", A1:"+ Python", B:"+ Steam tool"});
-
-// ---------- exact vs exam-style grading: one question, then (one click) all 20 ----------
+// ---------- one question graded two ways (exact vs nearest option); the tool row on click ----------
 // p2475's printed options; B is right. Exam style counts a run as right when its number is nearest B.
 const P2475_OPTIONS = {A:50, B:89, C:115, D:128};
-// Held-out main study, luna + terra pooled (120 runs per setup), from pivot/exam_style/.
-// [arm, label, exact %, exam-style %, runs with the right letter but the wrong number].
-// No run was exact yet nearest a wrong option, so the gap is exactly "right letter, wrong number".
-const GRADING = [["A0","Memory",70.8,88.3,21],["A1","+ Python",71.7,85.8,17],["A2","+ Tables",84.2,92.5,10],["B","+ Tool",90.8,93.3,3]];
 BUILD["Grading"] = s => {
   const svg = s.querySelector("#grading-viz"); clear(svg);
-  const key = 89.47, lo = 40, hi = 135, X = v => 150 + (v-lo)/(hi-lo)*420, top = 100, bottom = 320;
+  const key = 89.47, lo = 40, hi = 135, X = v => 270 + (v-lo)/(hi-lo)*680, top = 80, rowH = 86;
+  const rows = [["A0","Memory only"],["A1","+ Python"],["B","+ Steam tool"]], bottom = top + rows.length*rowH;
   // Any answer between the midpoints of A|B and B|C is nearest to B.
   const zoneLo = (P2475_OPTIONS.A + P2475_OPTIONS.B)/2, zoneHi = (P2475_OPTIONS.B + P2475_OPTIONS.C)/2;
-  el("text", {x:20, y:24, class:"label-ink", "font-weight":700}, svg, "The question from before, graded two ways");
+  el("text", {x:270, y:20, class:"label-ink"}, svg, "Same question: how much heat can the steam lose before moisture forms? (Btu/lbm)");
   el("rect", {x:X(zoneLo), width:X(zoneHi)-X(zoneLo), y:top, height:bottom-top, fill:"#ede9fe"}, svg);
   el("rect", {x:X(key*0.99), width:X(key*1.01)-X(key*0.99), y:top, height:bottom-top, fill:"#bbf7d0"}, svg);
   el("line", {x1:X(key), x2:X(key), y1:top, y2:bottom, stroke:"var(--good)", "stroke-width":2.5}, svg);
-  // Legend under the number line, so no label crosses the key line.
-  el("rect", {x:150, y:bottom+16, width:14, height:14, rx:2, fill:"var(--good)"}, svg);
-  el("text", {x:172, y:bottom+28, class:"label-ink", "font-weight":700}, svg, "exact: within 1% of the key, 89.5");
-  el("rect", {x:150, y:bottom+42, width:14, height:14, rx:2, fill:"#ede9fe", stroke:"var(--b)"}, svg);
-  el("text", {x:172, y:bottom+54, class:"label-ink", "font-weight":700}, svg, `exam style: nearest option is B (${zoneLo} to ${zoneHi})`);
+  // The four printed options along the top; B is the right one.
   Object.entries(P2475_OPTIONS).forEach(([letter, v]) => {
     const right = letter === "B";
-    el("circle", {cx:X(v), cy:58, r:14, fill:right ? "#dcfce7" : "#fff", stroke:right ? "var(--good)" : "var(--faint)", "stroke-width":2}, svg);
-    el("text", {x:X(v), y:63, "text-anchor":"middle", class:"label-ink", "font-weight":700}, svg, letter);
-    el("text", {x:X(v), y:90, "text-anchor":"middle", class:"label"}, svg, v);
+    el("circle", {cx:X(v), cy:52, r:14, fill:right ? "#dcfce7" : "#fff", stroke:right ? "var(--good)" : "var(--faint)", "stroke-width":2}, svg);
+    el("text", {x:X(v), y:57, "text-anchor":"middle", class:"label-ink", "font-weight":700}, svg, letter);
+    el("text", {x:X(v)+20, y:57, class:"label"}, svg, v);
   });
-  [["A0","Memory only"],["A1","+ Python"]].forEach(([arm, name], r) => {
-    const vals = P2475[arm], y = 170 + r*95;
+  rows.forEach(([arm, name], r) => {
+    const vals = P2475[arm], y = top + rowH/2 + r*rowH;
     const exact = vals.filter(v => Math.abs(v-key) <= key*0.01).length;
     const exam = vals.filter(v => v > zoneLo && v < zoneHi).length;
-    el("text", {x:135, y:y-2, "text-anchor":"end", class:"big", "font-size":24, fill:ARM_COLOR[arm]}, svg, name);
-    el("text", {x:135, y:y+18, "text-anchor":"end", class:"label", style:"fill:var(--good)"}, svg, `exact ${exact} of ${vals.length}`);
-    el("text", {x:135, y:y+34, "text-anchor":"end", class:"label", style:"fill:var(--b)"}, svg, `exam ${exam} of ${vals.length}`);
+    const g = el("g", arm === "B" ? {class:"click"} : {}, svg);  // the tool row waits for a click
+    el("text", {x:250, y:y-2, "text-anchor":"end", class:"big", "font-size":26, fill:ARM_COLOR[arm]}, g, name);
+    const score = el("text", {x:250, y:y+20, "text-anchor":"end", class:"label"}, g);
+    el("tspan", {style:"fill:var(--good)"}, score, `exact ${exact}/${vals.length}`);
+    el("tspan", {}, score, " · ");
+    el("tspan", {style:"fill:var(--b)"}, score, `exam ${exam}/${vals.length}`);
+    el("line", {x1:270, x2:950, y1:y, y2:y, stroke:"var(--line)"}, g);
     vals.forEach((v, i) => {
-      const g = el("g", {class:"step"}, svg);
-      el("circle", {cx:X(v), cy:y + (i - 2.5)*9, r:9, fill:ARM_COLOR[arm], opacity:.85, stroke:"#fff", "stroke-width":2}, g);
-      later(() => g.classList.add("in"), 300 + r*700 + i*100);
+      const dot = el("g", {class:"step"}, g);
+      el("circle", {cx:X(v), cy:y + (i - 2.5)*9, r:10, fill:ARM_COLOR[arm], opacity:.85, stroke:"#fff", "stroke-width":2}, dot);
+      later(() => dot.classList.add("in"), 300 + r*700 + i*100);
     });
   });
-  // Right side, revealed on click: every held-out question graded both ways.
-  const g = el("g", {class:"click"}, svg), XR = v => 720 + (v-60)/40*250;
-  el("text", {x:640, y:24, class:"label-ink", "font-weight":700}, g, "All 20 held-out questions, both models");
-  el("text", {x:640, y:44, class:"label"}, g, "share of 120 runs right");
-  [60,80,100].forEach(v => {
-    el("line", {x1:XR(v), x2:XR(v), y1:72, y2:310, stroke:"var(--line)"}, g);
-    el("text", {x:XR(v), y:330, "text-anchor":"middle", class:"label"}, g, v + "%");
-  });
-  GRADING.forEach(([arm, name, exact, exam, gap], i) => {
-    const y = 100 + i*62;
-    el("text", {x:705, y:y+6, "text-anchor":"end", class:"big", "font-size":20, fill:ARM_COLOR[arm]}, g, name);
-    el("line", {x1:XR(exact), x2:XR(exam), y1:y, y2:y, stroke:ARM_COLOR[arm], "stroke-width":5, opacity:.3}, g);
-    el("circle", {cx:XR(exact), cy:y, r:8, fill:"#fff", stroke:ARM_COLOR[arm], "stroke-width":3}, g);
-    el("circle", {cx:XR(exam), cy:y, r:8, fill:ARM_COLOR[arm]}, g);
-    el("text", {x:XR(exact)-13, y:y+5, "text-anchor":"end", class:"label-ink"}, g, Math.round(exact));
-    el("text", {x:XR(exam)+13, y:y+5, class:"label-ink", "font-weight":700}, g, Math.round(exam));
-    el("text", {x:(XR(exact)+XR(exam))/2, y:y+25, "text-anchor":"middle", class:"label"}, g, `${gap} runs`);
-  });
-  el("circle", {cx:648, cy:370, r:7, fill:"#fff", stroke:"var(--ink2)", "stroke-width":2.5}, g);
-  el("text", {x:662, y:375, class:"label-ink"}, g, "exact (within 1%)");
-  el("circle", {cx:830, cy:370, r:7, fill:"var(--ink2)"}, g);
-  el("text", {x:844, y:375, class:"label-ink"}, g, "exam style");
-  el("text", {x:640, y:404, class:"label"}, g, "runs = right letter, wrong number");
+  // Legend for the two ways of grading.
+  const ly = bottom + 30;
+  el("rect", {x:270, y:ly-12, width:14, height:14, rx:2, fill:"var(--good)"}, svg);
+  el("text", {x:292, y:ly, class:"label-ink"}, svg, "exact: within 1% of the key, 89.5");
+  el("rect", {x:590, y:ly-12, width:14, height:14, rx:2, fill:"#ede9fe", stroke:"var(--b)"}, svg);
+  el("text", {x:612, y:ly, class:"label-ink"}, svg, `exam style: nearest option is B (${zoneLo} to ${zoneHi})`);
 };
 
-// ---------- importance: one topic of a 50-topic benchmark ----------
-BUILD["Importance"] = s => {
-  const svg = s.querySelector("#imp-viz"); clear(svg);
-  const n = 50, w = 15, gap = 3, x0 = 20, pick = 20;  // pick = which tile stands for steam tables
-  el("text", {x:x0, y:22, class:"label"}, svg, "A BENCHMARK WITH 50 TOPICS OF EQUAL WEIGHT");
-  for (let i = 0; i < n; i++) {
-    const tile = el("rect", {x:x0 + i*(w+gap), y:36, width:w, height:56, rx:3, fill:i === pick ? "var(--b)" : "var(--line)", class:"step"}, svg);
-    later(() => tile.classList.add("in"), 100 + i*18);
-  }
-  el("text", {x:x0 + pick*(w+gap) + w/2, y:120, "text-anchor":"middle", class:"label-ink", "font-weight":700, style:"fill:var(--b)"}, svg, "steam tables: +20 points");
-  el("text", {x:x0 + n*(w+gap) - gap, y:120, "text-anchor":"end", class:"label-ink"}, svg, "overall: +20 ÷ 50 = +0.4 points");
-};
+// ---------- slide 11: tools first, then the shared setup, then the checks ----------
+BUILD["Details"] = s => { reveal(s, ".tl", 220, 200); reveal(s, ".sh", 220, 1300); reveal(s, ".facts div", 220, 2300); };
 
 // ---------- nested rings: LLM, harness, tool, eval suite; one ring per click ----------
 BUILD["Mission"] = s => {
